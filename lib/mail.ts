@@ -15,10 +15,13 @@ const layout = (title: string, content: string) => `<!doctype html>
 <h1 style="margin:0 0 20px;font-size:24px;line-height:1.2">${title}</h1>${content}</td></tr>
 </table></body></html>`;
 
+/** Reads a setting, forgiving spaces or quotes picked up when it was pasted. */
+const setting = (key: string) => process.env[key]?.trim().replace(/^(["'])(.*)\1$/, "$2");
+
 /** Sends the enquiry to the studio inbox, then a separate thank-you to the visitor. */
 export async function sendEnquiry(enquiry: Enquiry) {
-  const user = process.env.ZOHO_USER;
-  const pass = process.env.ZOHO_APP_PASSWORD;
+  const user = setting("ZOHO_USER");
+  const pass = setting("ZOHO_APP_PASSWORD");
   if (!user || !pass) throw new Error("ZOHO_USER and ZOHO_APP_PASSWORD are not set");
 
   const transport = nodemailer.createTransport({

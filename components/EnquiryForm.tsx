@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
-import { enquiry } from "@/lib/content";
+import { links } from "@/lib/config";
+import { enquiry, sendFailed, thankYou } from "@/lib/content";
 import {
   MESSAGE_LIMIT,
   composeEmail,
@@ -12,6 +13,7 @@ import {
   type Errors,
   type MailClient,
 } from "@/lib/enquiry";
+import { EnquiryDialog, dialogPrimary, dialogSecondary } from "./EnquiryDialog";
 
 const empty: Enquiry = { name: "", email: "", whatsapp: "", type: "", timing: "", message: "" };
 
@@ -24,6 +26,15 @@ const clients: { id: MailClient; label: string }[] = [
   { id: "outlook", label: "Outlook" },
   { id: "app", label: "Mail app" },
 ];
+
+const reply = ({ email, confirmed }: { email: string; confirmed: boolean }) =>
+  confirmed
+    ? `We've sent a confirmation to ${email}, and we'll reply there.`
+    : `We'll reply to ${email}.`;
+
+/** Phones and tablets lead with the installed mail app, computers with Gmail. */
+const mailOptions = () =>
+  window.matchMedia("(pointer: coarse)").matches ? [clients[2], clients[0], clients[1]] : clients;
 
 export function EnquiryForm() {
   const [values, setValues] = useState(empty);
@@ -202,19 +213,17 @@ export function EnquiryForm() {
                 Your enquiry is in our inbox.
               </p>
               <p className="mt-2 text-[1rem] leading-[1.4] text-stone [overflow-wrap:anywhere]">
-                {status.confirmed
-                  ? `We've sent a confirmation to ${status.email}, and we'll reply there.`
-                  : `We'll reply to ${status.email}.`}
+                {reply(status)}
               </p>
             </div>
           )}
           {status.kind === "failed" && (
             <div className="mt-8 border-t border-ink pt-5">
               <p className="text-[1.25rem] leading-[1.2] tracking-[-0.02em] text-ink">
-                We couldn't send that. Your message is still here.
+                There's a server issue on our side. Your message is still here.
               </p>
               <p className="mt-2 text-[1rem] leading-[1.4] text-stone">
-                Try again in a moment, or send it from your own mail:
+                Please send it by email instead. It's already written for you:
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {clients.map(({ id, label }) => (
@@ -242,6 +251,31 @@ export function EnquiryForm() {
       </form>
 
       <Draft values={values} />
+      {status.kind === "sent" && (
+        <EnquiryDialog
+          label="Enquiry sent"
+          title={thankYou.headline}
+          body={`Your enquiry is in our inbox. ${reply(status)}`}
+        >
+          <a href={links.work} className={dialogPrimary}>
+            {thankYou.workTitle}
+          </a>
+        </EnquiryDialog>
+      )}
+      {status.kind === "failed" && (
+        <EnquiryDialog {...sendFailed}>
+          {mailOptions().map(({ id, label }, i) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => open(id)}
+              className={i ? dialogSecondary : dialogPrimary}
+            >
+              {i ? label : `Open in ${label === "Mail app" ? "my mail app" : label}`}
+            </button>
+          ))}
+        </EnquiryDialog>
+      )}
     </div>
   );
 }

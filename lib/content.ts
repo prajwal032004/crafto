@@ -146,16 +146,23 @@ export const enquiry = {
   placeholder: "Your project details will appear here as you type.",
 } as const;
 
+/** Shown when the server can't send an enquiry, so the visitor emails it instead. */
+export const sendFailed = {
+  label: "Server issue",
+  title: "Use email.",
+  body: "There's a server issue on our side, so your enquiry wasn't sent. We've already written the email for you. Open it and press send.",
+};
+
 /** The email a visitor receives after sending the form. */
 export const thankYou = {
   subject: "Thank you for contacting Tevanza",
   preview: "Your enquiry has reached us. Here is what happens next and how we work.",
   headline: "Thank you.",
-  body: "Your enquiry is in our inbox. Prajwal or Pratik will read it and reply to you at this address.",
+  body: "We have received your enquiry and appreciate your interest in working with Tevanza. Our team will review the details and respond by email.",
   selectedLabel: "You told us",
   nextTitle: "What happens next",
   next: [
-    "We read your enquiry and reply to this email.",
+    "We review your enquiry and respond by email.",
     "We talk through your objectives, expectations and project scope.",
     "We define the roadmap, deliverables, milestones and estimated timelines before any work begins.",
   ],
