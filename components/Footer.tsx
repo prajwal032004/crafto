@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between">
           <p className="meta text-white/75">
             {site.name}, {site.descriptor}
-            <span className="mt-1 block">Co-founders {founders.names.join(" and ")}</span>
+            <span className="mt-1 block">Co-founders {founders.people.map((p) => p.name).join(" and ")}</span>
           </p>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-6">

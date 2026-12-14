@@ -201,5 +201,8 @@ export const founders = {
   eyebrow: "Founders",
   headline: "You work directly with the people who build it.",
   role: "Co-founder",
-  names: ["Prajwal A B", "Pratik G"],
+  people: [
+    { name: "Prajwal A B", photo: "/founders/prajwal-a-b.webp" },
+    { name: "Pratik G", photo: "/founders/pratik-g.webp" },
+  ],
 } as const;

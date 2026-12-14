@@ -6,7 +6,7 @@ import { useGsap } from "@/lib/useGsap";
 import { AnimatedText } from "./AnimatedText";
 import { Tag } from "./SectionHeading";
 
-/** Two names at monument scale, drawing together from either side on scroll. */
+/** Two portraits and names at monument scale, drawing together from either side on scroll. */
 export function FoundersSection() {
   const root = useRef<HTMLElement>(null);
 
@@ -36,21 +36,36 @@ export function FoundersSection() {
         <Tag dark>{founders.eyebrow}</Tag>
         <AnimatedText text={founders.headline} className="heading mt-6 max-w-[13em]" />
         <ul data-names className="mt-14 lg:mt-20">
-          {founders.names.map((name, i) => (
+          {founders.people.map(({ name, photo }, i) => (
             <li
               key={name}
               data-name
-              className={`flex w-fit flex-col ${i ? "ml-auto mt-8 items-end lg:mt-4" : "items-start"}`}
+              className={`flex w-fit items-center gap-[clamp(0.875rem,2.4vw,2.75rem)] ${
+                i ? "ml-auto mt-10 flex-row-reverse lg:mt-12" : ""
+              }`}
             >
-              <span className="meta flex items-center gap-2 text-white/75">
-                <span aria-hidden className="size-2 rounded-full bg-ember" />
-                {founders.role}
-              </span>
-              <span className="hero-word mt-2">
-                <span className="display text-[clamp(4.25rem,14.5vw,15rem)] leading-[0.98] [animation:none]">
-                  {name}
+              {/* The name beside it says who this is */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photo}
+                width={640}
+                height={640}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="size-[clamp(4.5rem,18vw,17.5rem)] shrink-0 rounded-full object-cover"
+              />
+              <div className={`flex flex-col ${i ? "items-end" : "items-start"}`}>
+                <span className="meta flex items-center gap-2 text-white/75">
+                  <span aria-hidden className="size-2 rounded-full bg-ember" />
+                  {founders.role}
                 </span>
-              </span>
+                <span className="hero-word mt-2">
+                  <span className="display whitespace-nowrap text-[clamp(2.75rem,12.5vw,11.25rem)] leading-[0.98] [animation:none]">
+                    {name}
+                  </span>
+                </span>
+              </div>
             </li>
           ))}
         </ul>
