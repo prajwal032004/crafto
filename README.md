@@ -1,4 +1,4 @@
-# Crafto website
+# Tevanza website
 
 Static Next.js site: home, work and 404 pages.
 

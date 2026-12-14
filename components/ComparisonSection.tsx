@@ -16,7 +16,7 @@ const wavers = [
 ];
 
 export function ComparisonSection() {
-  const { rows, concernLabel, craftoLabel, eyebrow, headline, body } = standard;
+  const { rows, concernLabel, tevanzaLabel, eyebrow, headline, body } = standard;
 
   return (
     <section id="standard" className="bg-canvas py-20 lg:py-32">
@@ -24,12 +24,12 @@ export function ComparisonSection() {
         <SectionHeading eyebrow={eyebrow} headline={headline} body={body} />
 
         <div className="relative mt-14 lg:mt-20">
-          {/* The Crafto column sits on its own surface */}
+          {/* The Tevanza column sits on its own surface */}
           <div aria-hidden className="absolute inset-y-0 left-1/2 right-0 bg-white max-md:hidden" />
 
           <div aria-hidden className="relative grid grid-cols-2 max-md:hidden">
             <p className="meta py-6 text-stone">{concernLabel}</p>
-            <p className="meta py-6 pl-8 text-ink">{craftoLabel}</p>
+            <p className="meta py-6 pl-8 text-ink">{tevanzaLabel}</p>
           </div>
 
           <ul className="relative max-md:space-y-3">
@@ -76,9 +76,9 @@ export function ComparisonSection() {
 
                 <Reveal className="md:py-9 md:pl-8 md:pr-6" delay={0.2}>
                   <p>
-                    <span className="meta mb-2 block text-ink md:sr-only">{craftoLabel}: </span>
+                    <span className="meta mb-2 block text-ink md:sr-only">{tevanzaLabel}: </span>
                     <span className="block text-[1.5rem] leading-[1.1] tracking-[-0.03em] text-ink lg:text-[2rem]">
-                      {row.crafto}
+                      {row.tevanza}
                     </span>
                   </p>
                 </Reveal>

@@ -1,11 +1,11 @@
 export const hero = {
-  eyebrow: "The Crafto Difference",
+  eyebrow: "The Tevanza Difference",
   headline: "The craftsmanship you deserve.",
-  body: "Crafto combines hands-on technical expertise with a structured approach to project execution. From the initial discussion to final delivery, every project is managed with clarity, accountability and attention to detail.",
+  body: "Tevanza combines hands-on technical expertise with a structured approach to project execution. From the initial discussion to final delivery, every project is managed with clarity, accountability and attention to detail.",
 };
 
 export const why = {
-  eyebrow: "Why Crafto",
+  eyebrow: "Why Tevanza",
   headline: "More Than Just Getting Things Done.",
   body: "We don't just build projects. We bring structure, accountability, transparency and a professional working process to every engagement.",
 };
@@ -98,31 +98,31 @@ export const stages: Stage[] = [
 ];
 
 export const standard = {
-  eyebrow: "The Crafto Standard",
+  eyebrow: "The Tevanza Standard",
   headline: "Not Just Another Freelance Experience.",
   body: "We understand that clients need more than someone who can complete a task. They need a reliable team, a clear process and confidence that their project is being handled responsibly. That is what we aim to provide.",
   concernLabel: "Common Client Concerns",
-  craftoLabel: "The Crafto Approach",
+  tevanzaLabel: "The Tevanza Approach",
   rows: [
     {
       concern: "Unclear project timelines",
-      crafto: "Clearly defined milestones and delivery schedules.",
+      tevanza: "Clearly defined milestones and delivery schedules.",
     },
     {
       concern: "Inconsistent communication",
-      crafto: "Regular updates and scheduled discussions.",
+      tevanza: "Regular updates and scheduled discussions.",
     },
     {
       concern: "Limited visibility into project progress",
-      crafto: "Phase-wise execution and clear progress tracking.",
+      tevanza: "Phase-wise execution and clear progress tracking.",
     },
     {
       concern: "Unclear responsibilities",
-      crafto: "Defined scope, deliverables and expectations.",
+      tevanza: "Defined scope, deliverables and expectations.",
     },
     {
       concern: "Last-minute surprises",
-      crafto: "Transparent communication about changes, dependencies and potential delays.",
+      tevanza: "Transparent communication about changes, dependencies and potential delays.",
     },
   ],
 };
@@ -130,7 +130,7 @@ export const standard = {
 export const closing = {
   eyebrow: "Built on Better Working Relationships",
   headline: "Good Work Starts with a Better Working Relationship.",
-  body: "We believe a successful project requires more than technical capabilities. It takes clear communication, a disciplined approach and a shared commitment to delivering what has been agreed. At Crafto, we bring these principles into every project we undertake.",
+  body: "We believe a successful project requires more than technical capabilities. It takes clear communication, a disciplined approach and a shared commitment to delivering what has been agreed. At Tevanza, we bring these principles into every project we undertake.",
   primary: "Let's Discuss Your Project",
   secondary: "Explore Our Work",
 };

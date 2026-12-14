@@ -6,7 +6,7 @@ import { FoundersSection } from "@/components/FoundersSection";
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { ProcessSection } from "@/components/ProcessSection";
-import { WhyCraftoSection } from "@/components/WhyCraftoSection";
+import { WhyTevanzaSection } from "@/components/WhyTevanzaSection";
 
 export default function Page() {
   return (
@@ -20,7 +20,7 @@ export default function Page() {
       <Navbar />
       <main id="top">
         <HeroSection />
-        <WhyCraftoSection />
+        <WhyTevanzaSection />
         <FoundersSection />
         <ProcessSection />
         <ComparisonSection />

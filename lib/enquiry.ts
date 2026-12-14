@@ -23,7 +23,7 @@ export function composeEmail(e: Enquiry) {
     e.email.trim() && `Reply to: ${e.email.trim()}`,
   ].filter(Boolean);
 
-  const body = ["Hi Crafto,", e.message.trim(), details.join("\n"), name && `Regards,\n${name}`]
+  const body = ["Hi Tevanza,", e.message.trim(), details.join("\n"), name && `Regards,\n${name}`]
     .filter(Boolean)
     .join("\n\n");
 

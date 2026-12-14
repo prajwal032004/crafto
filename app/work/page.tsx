@@ -4,7 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { WorkGallery } from "@/components/WorkGallery";
 import { work } from "@/lib/content";
 
-const title = "Our Work | Crafto";
+const title = "Our Work | Tevanza";
 
 export const metadata: Metadata = {
   title,

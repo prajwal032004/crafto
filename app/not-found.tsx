@@ -3,7 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { NotFoundScene } from "@/components/NotFoundScene";
 
 export const metadata: Metadata = {
-  title: "Page not found | Crafto",
+  title: "Page not found | Tevanza",
   description: "This page does not exist.",
 };
 

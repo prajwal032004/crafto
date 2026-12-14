@@ -85,7 +85,7 @@
 /* White-on-near-white watermark that labels a section. */
 @utility ghost {
   font-family: var(--font-display);
-  font-size: 22.4vw;
+  font-size: 19.8vw;
   line-height: 1;
   letter-spacing: -0.015em;
   text-transform: uppercase;

@@ -3,13 +3,13 @@
  * Values marked PLACEHOLDER must be replaced before launch.
  */
 export const site = {
-  name: "Crafto",
+  name: "Tevanza",
   descriptor: "Founder-Led Digital Studio",
-  title: "Crafto | Founder-Led Digital Studio",
+  title: "Tevanza | Founder-Led Digital Studio",
   description:
-    "Crafto is a founder-led digital development and creative studio. Two founders, a structured process, transparent communication and clear accountability from first discussion to handover.",
-  url: "https://crafto.example", // PLACEHOLDER: production domain, used for Open Graph
-  email: "crafto@zohomail.in", // enquiries from the contact form go here
+    "Tevanza is a founder-led digital development and creative studio. Two founders, a structured process, transparent communication and clear accountability from first discussion to handover.",
+  url: "https://tevanza.example", // PLACEHOLDER: production domain, used for Open Graph
+  email: "tevanza@zohomail.in", // enquiries from the contact form go here
 } as const;
 
 export const links = {
