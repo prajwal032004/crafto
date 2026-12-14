@@ -164,7 +164,7 @@ export const work = {
   headline: "Two websites, live now.",
   body: "Here is the first screen of each. Open either one to see the whole site at work.",
   next: {
-    title: "The next one will be yours.",
+    title: "The next one might be yours.",
     body: "This space is open. Tell us what you want to build and we'll start with a conversation.",
     action: "Start your project",
     domain: "yourwebsite.com",
