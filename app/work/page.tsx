@@ -5,12 +5,20 @@ import { WorkGallery } from "@/components/WorkGallery";
 import { work } from "@/lib/content";
 
 const title = "Our Work | Tevanza";
+const image = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Tevanza, founder-led digital studio: The craftsmanship you deserve.",
+};
 
 export const metadata: Metadata = {
   title,
   description: work.body,
   alternates: { canonical: "/work/" },
-  openGraph: { title, description: work.body, url: "/work/", images: ["/opengraph-image.png"] },
+  openGraph: { title, description: work.body, url: "/work/", images: [image] },
+  twitter: { card: "summary_large_image", title, description: work.body, images: [image] },
 };
 
 export default function WorkPage() {

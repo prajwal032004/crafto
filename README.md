@@ -22,4 +22,4 @@ The form posts to `app/api/enquiry`, which sends two emails through Zoho (`lib/m
 
 It needs `ZOHO_USER` and `ZOHO_APP_PASSWORD`. Copy `.env.example` to `.env.local` for local work, and add both to the host's environment variables. Never commit the password.
 
-Set `site.url` in `lib/config.ts` to the real domain before launch; link previews depend on it.
+Link previews use the production address Vercel provides at build time (`VERCEL_PROJECT_PRODUCTION_URL`), so redeploy after connecting a new domain. On any other host, set that variable to the domain, without `https://`.

@@ -1,7 +1,10 @@
 /**
  * Every URL on the site lives here.
- * Values marked PLACEHOLDER must be replaced before launch.
  */
+
+/** Set by Vercel at build time: the custom domain if there is one, otherwise *.vercel.app */
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const site = {
   name: "Tevanza",
   meaning: "The tech that moves your business ahead.",
@@ -9,7 +12,7 @@ export const site = {
   title: "Tevanza | Founder-Led Digital Studio",
   description:
     "Tevanza is a founder-led digital development and creative studio. Two founders, a structured process, transparent communication and clear accountability from first discussion to handover.",
-  url: "https://tevanza.example", // PLACEHOLDER: production domain, used for Open Graph
+  url: host ? `https://${host}` : "http://localhost:3000", // link previews and canonical URLs
   email: "tevanza@zohomail.in", // enquiries from the contact form go here
 } as const;
 
