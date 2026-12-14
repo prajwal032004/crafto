@@ -16,7 +16,7 @@ const sheet =
   "max-lg:py-16 lg:py-24 pinned:sticky pinned:top-0 pinned:h-svh pinned:pb-12 " +
   "max-lg:group-data-held/work:sticky max-lg:group-data-held/work:top-0 max-lg:group-data-held/work:h-svh " +
   "max-lg:group-data-held/work:pb-5";
-const hold = "hidden h-[75svh] max-lg:h-[50svh] pinned:block max-lg:group-data-held/work:block";
+const hold = "hidden h-[12svh] pinned:block max-lg:group-data-held/work:block";
 /** Navbar clearance plus bottom padding around a held sheet on small screens */
 const HELD_PADDING = 84;
 const row = "shell grid h-full origin-top max-lg:content-center gap-x-10 gap-y-8 lg:grid-cols-12";
