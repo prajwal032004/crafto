@@ -18,21 +18,31 @@ export function ClosingSection() {
   return (
     <section
       data-tone="dark"
-      className="relative overflow-clip bg-onyx pt-20 text-center text-white lg:pt-32"
+      data-fit
+      className="fit relative overflow-clip bg-onyx text-center text-white max-lg:pt-20"
     >
       <div className="shell flex flex-col items-center">
         <Tag dark>{closing.eyebrow}</Tag>
         <AnimatedText
           text={closing.headline}
-          className="display mt-8 max-w-[9.6em] text-[clamp(3.25rem,10.6vw,11rem)] text-[#f1f1f1]"
+          className="display mt-8 max-w-[9.6em] text-[clamp(3.25rem,10.6vw,11rem)] lg:mt-[clamp(0.75rem,3svh,2rem)] lg:max-w-none lg:text-[min(7.4vw,15svh,7.3rem)] lg:[text-wrap:balance] text-[#f1f1f1]"
         />
-        <Reveal className="mt-8 lg:mt-10">
+        <Reveal className="mt-8 lg:mt-[clamp(0.75rem,3svh,2rem)]">
           <p className="lede max-w-[42em] text-white/75">{closing.body}</p>
         </Reveal>
       </div>
 
-      <div ref={band} aria-hidden className="relative mt-4 h-40 lg:h-56">
-        <svg viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none" className="size-full">
+      <div
+        ref={band}
+        aria-hidden
+        className="relative mt-4 h-40 lg:mt-0 lg:h-auto lg:min-h-8 lg:grow lg:basis-0"
+      >
+        <svg
+          viewBox="0 0 1440 220"
+          preserveAspectRatio="none"
+          fill="none"
+          className="size-full lg:absolute lg:inset-0"
+        >
           <m.path
             d="M0 30C420 30 712 40 712 220"
             stroke="#f1f1f1"
@@ -48,7 +58,7 @@ export function ClosingSection() {
         </svg>
       </div>
 
-      <div className="shell flex flex-col items-center gap-4 pb-20 lg:pb-28">
+      <div className="shell flex flex-col items-center gap-4 max-lg:pb-20 lg:gap-1">
         <a
           href={links.discuss}
           className="group flex items-center gap-5 rounded-full bg-[#f1f1f1] py-2.5 pl-7 pr-2.5 text-[1.125rem] tracking-[-0.02em] text-onyx transition-colors duration-300 hover:bg-white sm:text-[1.375rem]"

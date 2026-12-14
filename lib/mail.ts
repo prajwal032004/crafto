@@ -2,6 +2,7 @@ import "server-only";
 import nodemailer from "nodemailer";
 import { site } from "./config";
 import { composeEmail, type Enquiry } from "./enquiry";
+import { legal } from "./legal";
 import { thankYouEmail } from "./thankYouEmail";
 
 const escape = (s: string) =>
@@ -40,6 +41,7 @@ export async function sendEnquiry(enquiry: Enquiry) {
     ["WhatsApp", enquiry.whatsapp],
     ["Project", enquiry.type],
     ["Timing", enquiry.timing],
+    ["Terms", `Agreed to the Terms of Service dated ${legal.updated}`],
   ].filter(([, value]) => value);
 
   // WhatsApp links only work with a country code.
@@ -71,7 +73,7 @@ export async function sendEnquiry(enquiry: Enquiry) {
       from: { name: site.name, address: user },
       to: enquiry.email,
       replyTo: site.email,
-      ...thankYouEmail(enquiry),
+      ...thankYouEmail(),
       headers: { "Auto-Submitted": "auto-replied" },
     });
     return { confirmed: true };

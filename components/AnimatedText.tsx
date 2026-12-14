@@ -12,7 +12,7 @@ export function AnimatedText({ text, className }: { text: string; className?: st
         aria-hidden
         initial="hidden"
         whileInView="shown"
-        viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+        viewport={{ once: true, margin: "0px 0px -4% 0px" }}
       >
         {text.split(" ").map((word, i) => (
           <span key={i}>

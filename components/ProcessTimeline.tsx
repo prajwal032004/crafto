@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import * as m from "framer-motion/m";
-import { stages } from "@/lib/content";
+import { approach, stages } from "@/lib/content";
+import { Tag } from "./SectionHeading";
 import { StageDrawing } from "./StageDrawing";
 
 const count = stages.length;
@@ -31,7 +32,19 @@ export function ProcessTimeline() {
 
   return (
     <div ref={track} className="hidden h-[420vh] pinned:block">
-      <div className="sticky top-0 flex h-svh flex-col overflow-clip pb-8 pt-20">
+      <div
+        data-fit
+        className="sticky top-0 flex h-svh flex-col overflow-clip pb-[clamp(0.75rem,3svh,2rem)] pt-[calc(4rem+clamp(0.75rem,3svh,2.5rem))]"
+      >
+        <div className="shell grid shrink-0 grid-cols-12 items-end gap-x-10">
+          <div className="col-span-8">
+            <Tag>{approach.eyebrow}</Tag>
+            <h2 className="mt-3 text-[clamp(1.5rem,min(2.4vw,5.4svh),2.75rem)] leading-[1.05] tracking-[-0.035em] text-graphite">
+              {approach.headline}
+            </h2>
+          </div>
+          <p className="col-span-4 text-[0.9375rem] leading-[1.4] text-stone">{approach.body}</p>
+        </div>
         <div className="shell grid min-h-0 grow grid-cols-12 items-center gap-3">
           <div className="relative col-span-5 h-full">
             {stages.map((stage, i) => (
@@ -44,15 +57,17 @@ export function ProcessTimeline() {
                     : `opacity-0 duration-300 ${i < active ? "-translate-y-6" : "translate-y-6"}`
                 }`}
               >
-                <span className="display text-[min(17vw,32svh)] text-ink">{stage.number}</span>
-                <h3 className="mt-4 max-w-[12em] text-[clamp(1.75rem,2.9vw,2.75rem)] leading-none tracking-[-0.035em] text-graphite">
+                <span className="display text-[min(15vw,25svh)] text-ink">{stage.number}</span>
+                <h3 className="mt-[clamp(0.5rem,2svh,1rem)] max-w-[14em] text-[clamp(1.5rem,min(2.9vw,5svh),2.75rem)] leading-none tracking-[-0.035em] text-graphite">
                   {stage.title}
                 </h3>
-                <p className="lede mt-4 max-w-[27em] text-stone">{stage.body}</p>
+                <p className="lede mt-[clamp(0.5rem,1.6svh,1rem)] max-w-[27em] text-stone">
+                  {stage.body}
+                </p>
               </div>
             ))}
           </div>
-          <div className="col-span-7 flex h-full min-h-0 items-center justify-end py-6">
+          <div className="col-span-7 flex h-full min-h-0 items-center justify-end py-[clamp(0.5rem,2.4svh,1.5rem)]">
             <StageDrawing stage={active} className="max-h-full w-full" />
           </div>
         </div>

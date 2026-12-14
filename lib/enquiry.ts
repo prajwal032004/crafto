@@ -1,4 +1,5 @@
-import { site } from "./config";
+import { links, site } from "./config";
+import { legal } from "./legal";
 
 export type Enquiry = {
   name: string;
@@ -8,10 +9,12 @@ export type Enquiry = {
   type: string;
   timing: string;
   message: string;
+  /** Ticked "I agree to the Terms of Service" */
+  agreed: boolean;
 };
 export type MailClient = "gmail" | "outlook" | "app";
 
-export type Errors = Partial<Record<"name" | "email" | "whatsapp" | "message", string>>;
+export type Errors = Partial<Record<"name" | "email" | "whatsapp" | "message" | "agreed", string>>;
 
 /** Used by the form and again on the server. The email pattern allows one plain address only. */
 export function validate(v: Enquiry): Errors {
@@ -26,6 +29,7 @@ export function validate(v: Enquiry): Errors {
     errors.whatsapp = "Enter a number like +91 98765 43210, or leave this empty.";
   }
   if (!v.message.trim()) errors.message = "Tell us a little about the project.";
+  if (!v.agreed) errors.agreed = "Please tick this box to agree before sending.";
   return errors;
 }
 
@@ -42,6 +46,8 @@ export function composeEmail(e: Enquiry) {
     e.timing && `Timing: ${e.timing}`,
     e.email.trim() && `Reply to: ${e.email.trim()}`,
     e.whatsapp.trim() && `WhatsApp: ${e.whatsapp.trim()}`,
+    e.agreed &&
+      `I agree to the Terms of Service (${legal.updated}): ${new URL(links.terms, site.url).href}`,
   ].filter(Boolean);
 
   const body = ["Hi Tevanza,", e.message.trim(), details.join("\n"), name && `Regards,\n${name}`]

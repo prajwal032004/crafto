@@ -50,6 +50,7 @@ export async function POST(request: Request) {
     type: pick("type", copy.types),
     timing: pick("timing", copy.timings),
     message: String(data.message ?? "").trim().slice(0, MESSAGE_LIMIT),
+    agreed: data.agreed === true,
   };
   if (Object.keys(validate(values)).length) return fail(400, "invalid");
 

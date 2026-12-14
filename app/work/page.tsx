@@ -28,9 +28,9 @@ export default function WorkPage() {
       <main id="top">
         <section
           data-tone="dark"
-          className="hero-sky flex min-h-[72svh] flex-col justify-end text-white"
+          className="hero-sky flex min-h-[72svh] flex-col lg:min-h-svh justify-end text-white"
         >
-          <h1 className="display px-2 pt-24 text-center text-[24.5vw] leading-[0.98]">
+          <h1 className="display px-2 pt-24 text-center text-[24.5vw] lg:text-[min(24.5vw,56svh)] leading-[0.98]">
             <span className="sr-only">{work.title}</span>
             <span aria-hidden>
               {work.title.split(" ").map((word, i) => (

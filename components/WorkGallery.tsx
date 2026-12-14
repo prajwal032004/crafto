@@ -22,7 +22,8 @@ const HELD_PADDING = 84;
 const row = "shell grid h-full origin-top max-lg:content-center gap-x-10 gap-y-8 lg:grid-cols-12";
 const copy = "flex flex-col lg:col-span-4 lg:justify-between";
 const title = "display text-[clamp(3.5rem,6.6vw,7.25rem)]";
-const frame = "relative block text-[clamp(11px,1vw,16px)] lg:col-span-8 lg:self-center";
+const frame =
+  "relative block text-[clamp(11px,1vw,16px)] lg:col-span-8 lg:self-center lg:ml-auto lg:w-full pinned:max-w-[calc((100svh-12rem)*1.5)]";
 
 export function WorkGallery() {
   const root = useRef<HTMLDivElement>(null);

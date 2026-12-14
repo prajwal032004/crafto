@@ -158,7 +158,7 @@ export function HeroMonitor() {
   return (
     <div
       ref={root}
-      className="relative text-[0.88vw] sm:text-[0.66vw] lg:text-[min(0.46vw,0.62svh,8.6px)] pb-[12em]"
+      className="relative text-[0.88vw] sm:text-[0.66vw] lg:text-[min(0.46vw,0.62svh,0.54rem)] pb-[12em]"
     >
       {/* Soft contact shadow on the backdrop */}
       <div

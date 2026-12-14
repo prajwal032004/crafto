@@ -16,7 +16,7 @@ export function Reveal({ children, className, delay }: RevealProps) {
       className={className}
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      viewport={{ once: true, margin: "0px 0px -2% 0px" }}
       transition={delay ? { delay, inherit: true } : undefined}
     >
       {children}
@@ -33,7 +33,7 @@ export function DrawnLine({ className = "" }: { className?: string }) {
       className={`block h-px origin-left ${className}`}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      viewport={{ once: true, margin: "0px 0px -2% 0px" }}
     />
   );
 }

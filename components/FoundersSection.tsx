@@ -30,18 +30,24 @@ export function FoundersSection() {
       ref={root}
       id="founders"
       data-tone="dark"
-      className="overflow-clip bg-onyx py-20 text-white lg:py-28"
+      data-fit
+      className="fit overflow-clip bg-onyx text-white max-lg:py-20"
     >
-      <div className="shell">
-        <Tag dark>{founders.eyebrow}</Tag>
-        <AnimatedText text={founders.headline} className="heading mt-6 max-w-[13em]" />
-        <ul data-names className="mt-14 lg:mt-20">
+      <div className="shell lg:flex lg:grow lg:flex-col lg:justify-between">
+        <div>
+          <Tag dark>{founders.eyebrow}</Tag>
+          <AnimatedText
+            text={founders.headline}
+            className="heading mt-6 max-w-[13em] lg:mt-4 lg:max-w-none"
+          />
+        </div>
+        <ul data-names className="mt-14 lg:mt-6">
           {founders.people.map(({ name, photo }, i) => (
             <li
               key={name}
               data-name
               className={`flex w-fit items-center gap-[clamp(0.875rem,2.4vw,2.75rem)] ${
-                i ? "ml-auto mt-10 flex-row-reverse lg:mt-12" : ""
+                i ? "ml-auto mt-10 flex-row-reverse lg:mt-[clamp(1rem,4svh,3rem)]" : ""
               }`}
             >
               {/* The name beside it says who this is */}
@@ -53,7 +59,7 @@ export function FoundersSection() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="size-[clamp(4.5rem,18vw,17.5rem)] shrink-0 rounded-full object-cover"
+                className="size-[clamp(4.5rem,18vw,17.5rem)] lg:size-[min(18vw,27svh,17.5rem)] shrink-0 rounded-full object-cover"
               />
               <div className={`flex flex-col ${i ? "items-end" : "items-start"}`}>
                 <span className="meta flex items-center gap-2 text-white/75">
@@ -61,7 +67,7 @@ export function FoundersSection() {
                   {founders.role}
                 </span>
                 <span className="hero-word mt-2">
-                  <span className="display whitespace-nowrap text-[clamp(2.75rem,12.5vw,11.25rem)] leading-[0.98] [animation:none]">
+                  <span className="display whitespace-nowrap text-[clamp(2.75rem,12.5vw,11.25rem)] lg:text-[min(12.5vw,21svh,11.25rem)] leading-[0.98] [animation:none]">
                     {name}
                   </span>
                 </span>

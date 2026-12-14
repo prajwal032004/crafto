@@ -19,6 +19,7 @@ export const site = {
 export const links = {
   discuss: "/#contact",
   work: "/work/",
+  terms: "/terms/",
 } as const;
 
 export const navigation = [

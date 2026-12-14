@@ -46,7 +46,10 @@ export function EnquiryDialog({ label, title, body, children }: Props) {
             </span>
           </span>
         </h2>
-        <p id="result-body" className="lede mt-5 max-w-[30em] text-white/80 [overflow-wrap:anywhere]">
+        <p
+          id="result-body"
+          className="lede mt-5 max-w-[30em] text-white/80 [overflow-wrap:anywhere]"
+        >
           {body}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-2">{children}</div>

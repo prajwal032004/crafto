@@ -15,11 +15,18 @@ import {
 } from "@/lib/enquiry";
 import { EnquiryDialog, dialogPrimary, dialogSecondary } from "./EnquiryDialog";
 
-const empty: Enquiry = { name: "", email: "", whatsapp: "", type: "", timing: "", message: "" };
+const empty: Enquiry = {
+  name: "",
+  email: "",
+  whatsapp: "",
+  type: "",
+  timing: "",
+  message: "",
+  agreed: false,
+};
 
 type Status =
-  | { kind: "idle" | "sending" | "failed" }
-  | { kind: "sent"; email: string; confirmed: boolean };
+  { kind: "idle" | "sending" | "failed" } | { kind: "sent"; email: string; confirmed: boolean };
 
 const clients: { id: MailClient; label: string }[] = [
   { id: "gmail", label: "Gmail" },
@@ -43,7 +50,7 @@ export function EnquiryForm() {
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
   const form = useRef<HTMLFormElement>(null);
 
-  const set = (key: keyof Enquiry, value: string) => {
+  const set = <K extends keyof Enquiry>(key: K, value: Enquiry[K]) => {
     const next = { ...values, [key]: value };
     setValues(next);
     setCopied(null);
@@ -99,9 +106,9 @@ export function EnquiryForm() {
   };
 
   return (
-    <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
-      <form ref={form} onSubmit={submit} noValidate className="lg:col-span-7">
-        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+    <div>
+      <form ref={form} onSubmit={submit} noValidate>
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1.1fr] lg:items-start">
           <Field label="Your name" name="name" error={errors.name}>
             {(props) => (
               <input
@@ -127,13 +134,8 @@ export function EnquiryForm() {
               />
             )}
           </Field>
-          <div className="sm:col-span-2">
-            <Field
-              label="WhatsApp number, with country code (optional)"
-              name="whatsapp"
-              error={errors.whatsapp}
-              optional
-            >
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Field label="WhatsApp (optional)" name="whatsapp" error={errors.whatsapp} optional>
               {(props) => (
                 <input
                   {...props}
@@ -141,6 +143,7 @@ export function EnquiryForm() {
                   inputMode="tel"
                   autoComplete="tel"
                   maxLength={24}
+                  placeholder="e.g. +91 98765 43210"
                   value={values.whatsapp}
                   onChange={(e) => set("whatsapp", e.target.value)}
                 />
@@ -149,31 +152,33 @@ export function EnquiryForm() {
           </div>
         </div>
 
-        <Choice
-          legend="What do you need?"
-          name="type"
-          options={enquiry.types}
-          value={values.type}
-          onChange={(v) => set("type", v)}
-        />
-        <Choice
-          legend="When would you like to start?"
-          name="timing"
-          options={enquiry.timings}
-          value={values.timing}
-          onChange={(v) => set("timing", v)}
-        />
+        <div className="lg:grid lg:grid-cols-2 lg:gap-x-6">
+          <Choice
+            legend="What do you need?"
+            name="type"
+            options={enquiry.types}
+            value={values.type}
+            onChange={(v) => set("type", v)}
+          />
+          <Choice
+            legend="When would you like to start?"
+            name="timing"
+            options={enquiry.timings}
+            value={values.timing}
+            onChange={(v) => set("timing", v)}
+          />
+        </div>
 
-        <div className="mt-9">
+        <div className="mt-9 lg:mt-[clamp(0.625rem,2.8svh,2.25rem)]">
           <Field label="About the project" name="message" error={errors.message}>
             {(props) => (
               <textarea
                 {...props}
-                rows={5}
+                rows={3}
                 maxLength={MESSAGE_LIMIT}
                 value={values.message}
                 onChange={(e) => set("message", e.target.value)}
-                className={`${props.className} block min-h-36 resize-y leading-[1.4]`}
+                className={`${props.className} block min-h-36 resize-y lg:min-h-[clamp(4rem,15svh,11rem)] leading-[1.4]`}
               />
             )}
           </Field>
@@ -187,7 +192,57 @@ export function EnquiryForm() {
           </label>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div className="mt-7 lg:mt-[clamp(0.5rem,2svh,1.5rem)]">
+          <div className="relative flex items-center gap-3">
+            <input
+              id="enquiry-agreed"
+              name="agreed"
+              type="checkbox"
+              required
+              checked={values.agreed}
+              onChange={(e) => set("agreed", e.target.checked)}
+              aria-invalid={Boolean(errors.agreed)}
+              aria-describedby={errors.agreed ? "enquiry-agreed-error" : undefined}
+              className={`peer size-6 shrink-0 cursor-pointer appearance-none border bg-transparent transition-colors duration-300 checked:border-onyx checked:bg-onyx hover:border-ink ${
+                errors.agreed ? "border-ember" : "border-[#8d8c8f]"
+              }`}
+            />
+            <Check
+              size={16}
+              strokeWidth={3}
+              aria-hidden
+              className="pointer-events-none absolute left-1 text-white opacity-0 peer-checked:opacity-100"
+            />
+            <label
+              htmlFor="enquiry-agreed"
+              className="flex min-h-11 cursor-pointer items-center text-[1.0625rem] leading-[1.3] text-ink lg:min-h-8"
+            >
+              <span>
+                I agree to the{" "}
+                <a
+                  href={`${links.terms}#terms`}
+                  target="_blank"
+                  className="border-b border-graphite/40 transition-colors duration-300 hover:border-ink"
+                >
+                  Terms of Service
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                .
+              </span>
+            </label>
+          </div>
+          {errors.agreed && (
+            <p
+              id="enquiry-agreed-error"
+              className="mt-1 flex items-center gap-2 text-[0.9375rem] text-ink"
+            >
+              <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
+              {errors.agreed}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-9 flex flex-wrap items-center lg:mt-[clamp(0.625rem,2.8svh,2.25rem)] gap-x-6 gap-y-4">
           <button
             type="submit"
             aria-disabled={status.kind === "sending"}
@@ -202,7 +257,16 @@ export function EnquiryForm() {
               />
             </span>
           </button>
-          <p className="max-w-[22em] text-[0.9375rem] leading-[1.35] text-stone">{enquiry.note}</p>
+          <p className="max-w-[22em] text-[0.9375rem] leading-[1.35] text-stone">
+            {enquiry.note}{" "}
+            <a
+              href={`${links.terms}#privacy`}
+              target="_blank"
+              className="border-b border-graphite/40 text-ink transition-colors duration-300 hover:border-ink"
+            >
+              Privacy policy
+            </a>
+          </p>
         </div>
 
         <div role="status">
@@ -250,7 +314,6 @@ export function EnquiryForm() {
         </div>
       </form>
 
-      <Draft values={values} />
       {status.kind === "sent" && (
         <EnquiryDialog
           label="Enquiry sent"
@@ -317,7 +380,7 @@ function Field({
         required: !optional,
         "aria-invalid": Boolean(error),
         "aria-describedby": error ? `${id}-error` : undefined,
-        className: `mt-1 w-full rounded-none border-b bg-transparent py-2.5 text-[1.25rem] tracking-[-0.02em] text-ink outline-none transition-[border-color,box-shadow] duration-300 focus:border-ink focus:shadow-[inset_0_-1px_0_var(--color-ink)] ${
+        className: `mt-1 w-full rounded-none border-b bg-transparent py-2.5 text-[1.25rem] tracking-[-0.02em] text-ink outline-none placeholder:text-[#737274] lg:py-[clamp(0.25rem,1.2svh,0.625rem)] lg:text-[1.125rem] transition-[border-color,box-shadow] duration-300 focus:border-ink focus:shadow-[inset_0_-1px_0_var(--color-ink)] ${
           error ? "border-ember" : "border-[#8d8c8f] hover:border-ink"
         }`,
       })}
@@ -345,9 +408,9 @@ function Choice({
   onChange: (value: string) => void;
 }) {
   return (
-    <fieldset className="mt-9">
+    <fieldset className="mt-9 lg:mt-[clamp(0.625rem,2.8svh,2.25rem)]">
       <legend className="text-[0.9375rem] text-stone">{legend} (optional)</legend>
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <div className="mt-3 flex flex-wrap gap-1.5 lg:mt-2">
         {options.map((option) => (
           <Pill
             key={option}
@@ -374,7 +437,7 @@ function Pill({
   onChange: () => void;
 }) {
   return (
-    <label className="meta relative flex min-h-11 cursor-pointer items-center rounded-full border border-graphite/25 px-4 text-graphite transition-colors duration-300 hover:border-ink has-checked:border-onyx has-checked:bg-onyx has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ember">
+    <label className="meta relative flex min-h-11 cursor-pointer items-center rounded-full border border-graphite/25 px-4 lg:min-h-9 lg:px-3.5 text-graphite transition-colors duration-300 hover:border-ink has-checked:border-onyx has-checked:bg-onyx has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ember">
       <input
         type="radio"
         name={name}
@@ -385,44 +448,5 @@ function Pill({
       />
       {label}
     </label>
-  );
-}
-
-/** The email as it will arrive, updating while the visitor types. */
-function Draft({ values }: { values: Enquiry }) {
-  const { to, subject } = composeEmail(values);
-  const { body } = composeEmail({
-    ...values,
-    message: values.message.trim() || enquiry.placeholder,
-  });
-
-  return (
-    <div aria-hidden className="max-lg:hidden lg:col-span-5">
-      <div className="sticky top-24 p-5">
-        {[
-          "left-0 top-0 border-l border-t",
-          "right-0 top-0 border-r border-t",
-          "bottom-0 left-0 border-b border-l",
-          "bottom-0 right-0 border-b border-r",
-        ].map((corner) => (
-          <span key={corner} className={`absolute size-3 border-graphite ${corner}`} />
-        ))}
-        <div className="bg-canvas p-6">
-          <dl className="space-y-2 border-b border-mist pb-4 text-[0.9375rem] leading-[1.3]">
-            <div className="flex gap-3">
-              <dt className="w-14 shrink-0 text-stone">To</dt>
-              <dd className="text-ink">{to}</dd>
-            </div>
-            <div className="flex gap-3">
-              <dt className="w-14 shrink-0 text-stone">Subject</dt>
-              <dd className="min-w-0 text-ink [overflow-wrap:anywhere]">{subject}</dd>
-            </div>
-          </dl>
-          <p className="max-h-[26rem] min-h-72 overflow-hidden whitespace-pre-wrap pt-4 text-[1.0625rem] leading-[1.45] tracking-[-0.01em] text-graphite [overflow-wrap:anywhere]">
-            {body}
-          </p>
-        </div>
-      </div>
-    </div>
   );
 }

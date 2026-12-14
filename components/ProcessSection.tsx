@@ -5,8 +5,8 @@ import { SectionHeading } from "./SectionHeading";
 
 export function ProcessSection() {
   return (
-    <section id="approach" className="bg-white pt-20 lg:pt-32">
-      <div className="shell">
+    <section id="approach" className="bg-white pt-20 lg:pt-32 pinned:pt-0">
+      <div className="shell pinned:hidden">
         <SectionHeading {...approach} />
       </div>
       {/* CSS shows exactly one of these; see the `pinned` variant in globals.css. */}

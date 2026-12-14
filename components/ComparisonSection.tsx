@@ -19,29 +19,33 @@ export function ComparisonSection() {
   const { rows, concernLabel, tevanzaLabel, eyebrow, headline, body } = standard;
 
   return (
-    <section id="standard" className="bg-canvas py-20 lg:py-32">
-      <div className="shell">
+    <section id="standard" data-fit className="fit bg-canvas max-lg:py-20">
+      <div className="shell lg:flex lg:grow lg:flex-col">
         <SectionHeading eyebrow={eyebrow} headline={headline} body={body} />
 
-        <div className="relative mt-14 lg:mt-20">
+        <div className="relative mt-14 lg:mt-[clamp(0.75rem,3svh,3rem)] lg:flex lg:grow lg:flex-col">
           {/* The Tevanza column sits on its own surface */}
           <div aria-hidden className="absolute inset-y-0 left-1/2 right-0 bg-white max-md:hidden" />
 
           <div aria-hidden className="relative grid grid-cols-2 max-md:hidden">
-            <p className="meta py-6 text-stone">{concernLabel}</p>
-            <p className="meta py-6 pl-8 text-ink">{tevanzaLabel}</p>
+            <p className="meta py-6 text-stone lg:py-[clamp(0.5rem,1.8svh,1.5rem)]">
+              {concernLabel}
+            </p>
+            <p className="meta py-6 pl-8 text-ink lg:py-[clamp(0.5rem,1.8svh,1.5rem)]">
+              {tevanzaLabel}
+            </p>
           </div>
 
-          <ul className="relative max-md:space-y-3">
+          <ul className="relative max-md:space-y-3 lg:flex lg:grow lg:flex-col">
             {rows.map((row, i) => (
               <li
                 key={row.concern}
-                className="relative grid max-md:bg-white max-md:p-5 md:grid-cols-2"
+                className="relative grid max-md:bg-white max-md:p-5 md:grid-cols-2 lg:grow lg:items-center"
               >
-                <Reveal className="md:py-9 md:pr-10">
+                <Reveal className="md:py-9 md:pr-10 lg:py-[clamp(0.375rem,1.3svh,1.75rem)]">
                   <p>
                     <span className="meta mb-2 block text-stone md:sr-only">{concernLabel}: </span>
-                    <span className="block text-[1.25rem] leading-[1.15] tracking-[-0.02em] text-stone lg:text-[1.5rem]">
+                    <span className="block text-[1.25rem] leading-[1.15] tracking-[-0.02em] text-stone lg:text-[clamp(1.0625rem,2.6svh,1.5rem)]">
                       {row.concern}
                     </span>
                   </p>
@@ -54,7 +58,7 @@ export function ComparisonSection() {
                   className="relative my-3 h-10 md:absolute md:inset-x-0 md:-top-5 md:my-0"
                   initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
                   whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                  viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                  viewport={{ once: true, margin: "0px 0px -2% 0px" }}
                   transition={{ duration: 1.3, ease: weighted }}
                 >
                   <svg
@@ -74,10 +78,13 @@ export function ComparisonSection() {
                   <span className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember" />
                 </m.div>
 
-                <Reveal className="md:py-9 md:pl-8 md:pr-6" delay={0.2}>
+                <Reveal
+                  className="md:py-9 md:pl-8 md:pr-6 lg:py-[clamp(0.375rem,1.3svh,1.75rem)]"
+                  delay={0.2}
+                >
                   <p>
                     <span className="meta mb-2 block text-ink md:sr-only">{tevanzaLabel}: </span>
-                    <span className="block text-[1.5rem] leading-[1.1] tracking-[-0.03em] text-ink lg:text-[2rem]">
+                    <span className="block text-[1.5rem] leading-[1.1] tracking-[-0.03em] text-ink lg:text-[clamp(1.125rem,3svh,2rem)]">
                       {row.tevanza}
                     </span>
                   </p>

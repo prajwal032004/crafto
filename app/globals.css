@@ -21,7 +21,7 @@
 
 /* The pinned process stage needs room and motion; everyone else gets the full list. */
 @custom-variant pinned {
-  @media (min-width: 64rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 64rem) and (min-height: 33rem) and (prefers-reduced-motion: no-preference) {
     @slot;
   }
 }
@@ -54,6 +54,7 @@
   width: 100%;
   max-width: 84rem;
   padding-inline: clamp(1rem, 3.4vw, 3rem);
+  @media (min-width: 64rem) { max-width: 94rem; }
 }
 
 @utility meta {
@@ -95,6 +96,24 @@
   color: #fff;
   pointer-events: none;
   user-select: none;
+}
+
+/* On desktop a section fills one window below the navbar, and grows only if it must. */
+@utility fit {
+  @media (min-width: 64rem) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding-block: calc(4rem + clamp(0.75rem, 3svh, 2.5rem)) clamp(1rem, 4.5svh, 3.5rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Large monitors scale the whole page up so it fills the window. */
+  html { font-size: max(100%, min(100vw / 96, 100svh / 54)); scroll-padding-top: 0; }
+  .lede { font-size: clamp(1rem, min(1.35vw, 2.4svh), 1.25rem); }
+  .heading { font-size: clamp(2.25rem, min(4.9vw, 8svh), 4.5rem); }
 }
 
 /* ---------- Hero ---------- */
@@ -168,6 +187,32 @@
   background-size: 100% 10px;
   background-repeat: no-repeat;
   background-position: bottom;
+}
+
+/* ---------- Footer ---------- */
+/* Sized against its container so the name and dot always span the page margins. */
+.footer-mark {
+  display: flex;
+  gap: 0.06em;
+  align-items: flex-end;
+  font-family: var(--font-display);
+  font-size: min(30cqw, 100svh - 23rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.footer-mark > span {
+  background: linear-gradient(#f1f1f1 16%, #5d5b60 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.footer-mark > i {
+  width: 0.13em;
+  height: 0.13em;
+  margin-bottom: 0.075em;
+  border-radius: 50%;
+  background: var(--color-ember);
 }
 
 /* ---------- Mobile menu ---------- */

@@ -143,7 +143,6 @@ export const enquiry = {
   timings: ["As soon as possible", "In 1 to 3 months", "Still planning"],
   submit: "Send enquiry",
   note: "Your details are only used to answer your enquiry.",
-  placeholder: "Your project details will appear here as you type.",
 } as const;
 
 /** Shown when the server can't send an enquiry, so the visitor emails it instead. */
@@ -153,54 +152,17 @@ export const sendFailed = {
   body: "There's a server issue on our side, so your enquiry wasn't sent. We've already written the email for you. Open it and press send.",
 };
 
-/** The email a visitor receives after sending the form. */
+/** The thank-you pop-up and the email a visitor receives after sending the form. */
 export const thankYou = {
   subject: "Thank you for contacting Tevanza",
-  preview: "Your enquiry has reached us. Here is what happens next and how we work.",
+  preview: "We have received your enquiry and will respond by email.",
   headline: "Thank you.",
   body: "We have received your enquiry and appreciate your interest in working with Tevanza. Our team will review the details and respond by email.",
-  selectedLabel: "You told us",
-  nextTitle: "What happens next",
-  next: [
-    "We review your enquiry and respond by email.",
-    "We talk through your objectives, expectations and project scope.",
-    "We define the roadmap, deliverables, milestones and estimated timelines before any work begins.",
-  ],
-  policyTitle: "Our working policy",
-  policyBody: "This is what you can expect from us on every project.",
-  policy: [
-    {
-      title: "Structured execution",
-      body: "A clearly defined workflow, with milestones, deliverables and responsibilities set from the outset.",
-    },
-    {
-      title: "Transparent communication",
-      body: "Regular progress updates and scheduled discussions, so you know what is done and what comes next.",
-    },
-    {
-      title: "Phase-wise development",
-      body: "Your project is divided into manageable phases, each with clear objectives and deliverables.",
-    },
-    {
-      title: "Commitment to timelines",
-      body: "We work to mutually agreed deadlines. If scope changes or delayed approvals affect them, we explain the impact and agree on the next steps.",
-    },
-    {
-      title: "Founders on your project",
-      body: "You work directly with the people responsible for shaping and delivering it.",
-    },
-    {
-      title: "Accountability beyond delivery",
-      body: "Support throughout the agreed engagement, including a clear handover at completion.",
-    },
-    {
-      title: "Your details",
-      body: "What you send us is only used to answer your enquiry.",
-    },
-  ],
   workTitle: "See our work",
-  replyTitle: "Anything to add?",
-  replyBody: "Just reply to this email. It comes straight to us.",
+  workBody: "Websites we have built, live now.",
+  termsTitle: "Terms & Policy",
+  termsBody: "How we work with clients, and how we treat your details.",
+  reply: "Anything to add? Just reply to this email.",
   ignore: "You received this because your address was entered in the enquiry form on our website. If that wasn't you, you can ignore this email.",
 };
 
