@@ -26,7 +26,7 @@ export function ProcessTimeline() {
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const distance = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + (distance * (i + 0.5)) / count });
+    window.scrollTo({ top: top + (distance * (i + 0.5)) / count, behavior: "smooth" });
   };
 
   return (

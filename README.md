@@ -1,12 +1,12 @@
 # Tevanza website
 
-Static Next.js site: home, work and 404 pages.
+Next.js site: prerendered home, work and 404 pages, plus one server endpoint for the enquiry form.
 
 ```
 npm install
 npm run dev      # local development
-npm run build    # static export to /out
-npm run preview  # serve /out locally
+npm run build    # production build
+npm run preview  # run the production build locally
 ```
 
 ## Where to change things
@@ -16,6 +16,10 @@ npm run preview  # serve /out locally
 - `public/work/`: website captures. Each project has a full-length capture (hero monitor) and a first-screen still (work page)
 - `app/globals.css`: colours, type and motion tokens
 
-The enquiry form has no backend. It writes an email and opens it in the visitor's own mail.
+## Enquiry form
+
+The form posts to `app/api/enquiry`, which sends two emails through Zoho (`lib/mail.ts`): the enquiry to the studio inbox, and a confirmation to the visitor. If sending fails, the form offers the same message in the visitor's own mail.
+
+It needs `ZOHO_USER` and `ZOHO_APP_PASSWORD`. Copy `.env.example` to `.env.local` for local work, and add both to the host's environment variables. Never commit the password.
 
 Set `site.url` in `lib/config.ts` to the real domain before launch; link previews depend on it.

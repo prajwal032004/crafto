@@ -30,6 +30,8 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
+    /* Lenis eases the scroll itself once it is running */
+    &.lenis { scroll-behavior: auto; }
     -webkit-text-size-adjust: 100%;
   }
   body {

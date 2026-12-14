@@ -4,6 +4,7 @@
  */
 export const site = {
   name: "Tevanza",
+  meaning: "The tech that moves your business ahead.",
   descriptor: "Founder-Led Digital Studio",
   title: "Tevanza | Founder-Led Digital Studio",
   description:

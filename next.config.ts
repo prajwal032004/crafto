@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true, // writes /work/index.html, which every static host serves
+  trailingSlash: true,
   turbopack: { root: __dirname },
   images: { unoptimized: true },
 };

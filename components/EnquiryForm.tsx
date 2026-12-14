@@ -1,18 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { enquiry } from "@/lib/content";
 import {
   MESSAGE_LIMIT,
   composeEmail,
   composeUrl,
+  validate,
   type Enquiry,
+  type Errors,
   type MailClient,
 } from "@/lib/enquiry";
 
-const empty: Enquiry = { name: "", email: "", type: "", timing: "", message: "" };
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+const empty: Enquiry = { name: "", email: "", whatsapp: "", type: "", timing: "", message: "" };
+
+type Status =
+  | { kind: "idle" | "sending" | "failed" }
+  | { kind: "sent"; email: string; confirmed: boolean };
 
 const clients: { id: MailClient; label: string }[] = [
   { id: "gmail", label: "Gmail" },
@@ -20,33 +25,18 @@ const clients: { id: MailClient; label: string }[] = [
   { id: "app", label: "Mail app" },
 ];
 
-function validate(v: Enquiry): Errors {
-  const errors: Errors = {};
-  if (!v.name.trim()) errors.name = "Enter your name.";
-  if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) {
-    errors.email = "Enter an email address like name@company.com.";
-  }
-  if (!v.message.trim()) errors.message = "Tell us a little about the project.";
-  return errors;
-}
-
 export function EnquiryForm() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors>({});
-  const [client, setClient] = useState<MailClient>("gmail");
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
   const form = useRef<HTMLFormElement>(null);
-
-  // Phones and tablets hand over to the installed mail app.
-  useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) setClient("app");
-  }, []);
 
   const set = (key: keyof Enquiry, value: string) => {
     const next = { ...values, [key]: value };
     setValues(next);
     setCopied(null);
+    if (status.kind === "sent") setStatus({ kind: "idle" });
     // Once a field has been flagged, clear it as soon as it is right.
     if (key in errors) {
       const fresh = validate(next);
@@ -60,8 +50,9 @@ export function EnquiryForm() {
     else window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  const submit = (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (status.kind === "sending") return;
     const found = validate(values);
     setErrors(found);
     const first = Object.keys(found)[0];
@@ -69,8 +60,21 @@ export function EnquiryForm() {
       form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    open(client);
-    setOpened(true);
+    setStatus({ kind: "sending" });
+    try {
+      const trap = form.current?.querySelector<HTMLInputElement>('[name="website"]')?.value;
+      const response = await fetch("/api/enquiry/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, website: trap }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      const { confirmed } = await response.json();
+      setStatus({ kind: "sent", email: values.email.trim(), confirmed });
+      setValues(empty);
+    } catch {
+      setStatus({ kind: "failed" }); // what they typed stays in the form
+    }
   };
 
   const copy = async () => {
@@ -112,6 +116,26 @@ export function EnquiryForm() {
               />
             )}
           </Field>
+          <div className="sm:col-span-2">
+            <Field
+              label="WhatsApp number, with country code (optional)"
+              name="whatsapp"
+              error={errors.whatsapp}
+              optional
+            >
+              {(props) => (
+                <input
+                  {...props}
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={24}
+                  value={values.whatsapp}
+                  onChange={(e) => set("whatsapp", e.target.value)}
+                />
+              )}
+            </Field>
+          </div>
         </div>
 
         <Choice
@@ -144,27 +168,21 @@ export function EnquiryForm() {
           </Field>
         </div>
 
-        <fieldset className="mt-8 pointer-coarse:hidden">
-          <legend className="text-[0.9375rem] text-stone">Open the email in</legend>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {clients.map(({ id, label }) => (
-              <Pill
-                key={id}
-                name="client"
-                label={label}
-                checked={client === id}
-                onChange={() => setClient(id)}
-              />
-            ))}
-          </div>
-        </fieldset>
+        {/* Trap for bots: out of sight and out of the tab order */}
+        <div aria-hidden className="absolute -left-[999rem]">
+          <label>
+            Website
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
 
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
           <button
             type="submit"
-            className="group flex items-center gap-5 rounded-full bg-onyx py-2 pl-7 pr-2 text-[1.125rem] tracking-[-0.02em] text-white transition-colors duration-300 hover:bg-graphite max-sm:w-full max-sm:justify-between"
+            aria-disabled={status.kind === "sending"}
+            className="group flex items-center gap-5 rounded-full bg-onyx py-2 pl-7 pr-2 text-[1.125rem] tracking-[-0.02em] text-white transition-colors duration-300 hover:bg-graphite aria-disabled:cursor-wait aria-disabled:bg-graphite max-sm:w-full max-sm:justify-between"
           >
-            {enquiry.submit}
+            {status.kind === "sending" ? "Sending" : enquiry.submit}
             <span className="grid size-11 place-items-center rounded-full bg-white text-onyx">
               <ArrowRight
                 aria-hidden
@@ -177,13 +195,26 @@ export function EnquiryForm() {
         </div>
 
         <div role="status">
-          {opened && (
+          {status.kind === "sent" && (
+            <div className="mt-8 border-t border-ink pt-5">
+              <p className="flex items-center gap-3 text-[1.25rem] leading-[1.2] tracking-[-0.02em] text-ink">
+                <Check size={20} aria-hidden className="shrink-0 text-ember" />
+                Your enquiry is in our inbox.
+              </p>
+              <p className="mt-2 text-[1rem] leading-[1.4] text-stone [overflow-wrap:anywhere]">
+                {status.confirmed
+                  ? `We've sent a confirmation to ${status.email}, and we'll reply there.`
+                  : `We'll reply to ${status.email}.`}
+              </p>
+            </div>
+          )}
+          {status.kind === "failed" && (
             <div className="mt-8 border-t border-ink pt-5">
               <p className="text-[1.25rem] leading-[1.2] tracking-[-0.02em] text-ink">
-                Your email is written. Press send in your mail to reach us.
+                We couldn't send that. Your message is still here.
               </p>
               <p className="mt-2 text-[1rem] leading-[1.4] text-stone">
-                Nothing opened? Try another way:
+                Try again in a moment, or send it from your own mail:
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {clients.map(({ id, label }) => (
@@ -221,7 +252,7 @@ const action =
 type ControlProps = {
   id: string;
   name: string;
-  required: true;
+  required: boolean;
   "aria-invalid": boolean;
   "aria-describedby": string | undefined;
   className: string;
@@ -231,11 +262,13 @@ function Field({
   label,
   name,
   error,
+  optional = false,
   children,
 }: {
   label: string;
   name: string;
   error?: string;
+  optional?: boolean;
   children: (props: ControlProps) => React.ReactNode;
 }) {
   const id = `enquiry-${name}`;
@@ -247,7 +280,7 @@ function Field({
       {children({
         id,
         name,
-        required: true,
+        required: !optional,
         "aria-invalid": Boolean(error),
         "aria-describedby": error ? `${id}-error` : undefined,
         className: `mt-1 w-full rounded-none border-b bg-transparent py-2.5 text-[1.25rem] tracking-[-0.02em] text-ink outline-none transition-[border-color,box-shadow] duration-300 focus:border-ink focus:shadow-[inset_0_-1px_0_var(--color-ink)] ${

@@ -1,15 +1,25 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/config";
 import { projects, work, type Project } from "@/lib/content";
 import { useGsap } from "@/lib/useGsap";
 import { WindowBar } from "./SiteWindow";
 
-/** Full-height sheets. On large screens each one sticks and the next slides over it. */
-const sheet = "max-lg:py-16 lg:py-24 pinned:sticky pinned:top-0 pinned:h-svh pinned:pb-12";
-const row = "shell grid h-full gap-x-10 gap-y-8 lg:grid-cols-12";
+/**
+ * Full-height sheets. Each one docks, holds still for the length of the empty `hold`
+ * after it, then the next slides over. Large screens do this from CSS; smaller ones
+ * only when every sheet fits, which `data-held` on the root records.
+ */
+const sheet =
+  "max-lg:py-16 lg:py-24 pinned:sticky pinned:top-0 pinned:h-svh pinned:pb-12 " +
+  "max-lg:group-data-held/work:sticky max-lg:group-data-held/work:top-0 max-lg:group-data-held/work:h-svh " +
+  "max-lg:group-data-held/work:pb-5";
+const hold = "hidden h-[75svh] max-lg:h-[50svh] pinned:block max-lg:group-data-held/work:block";
+/** Navbar clearance plus bottom padding around a held sheet on small screens */
+const HELD_PADDING = 84;
+const row = "shell grid h-full origin-top max-lg:content-center gap-x-10 gap-y-8 lg:grid-cols-12";
 const copy = "flex flex-col lg:col-span-4 lg:justify-between";
 const title = "display text-[clamp(3.5rem,6.6vw,7.25rem)]";
 const frame = "relative block text-[clamp(11px,1vw,16px)] lg:col-span-8 lg:self-center";
@@ -17,12 +27,46 @@ const frame = "relative block text-[clamp(11px,1vw,16px)] lg:col-span-8 lg:self-
 export function WorkGallery() {
   const root = useRef<HTMLDivElement>(null);
 
+  // Measured rather than a media query, so a phone's collapsing address bar can't toggle it.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let width = 0;
+    const measure = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      delete el.dataset.held;
+      const screen = el.querySelector<HTMLElement>("[data-screen]")!.offsetHeight;
+      const rows = [...el.querySelectorAll<HTMLElement>("[data-row]")];
+      if (rows.every((r) => r.offsetHeight + HELD_PADDING <= screen)) el.dataset.held = "";
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
   useGsap(root, ({ gsap }) => {
     const select = gsap.utils.selector(root);
+    const sheets = select<HTMLElement>("article");
+
+    // A held sheet recedes while the next one slides over it.
+    sheets.slice(0, -1).forEach((current, i) => {
+      if (getComputedStyle(current).position !== "sticky") return;
+      gsap.to(current.querySelector("[data-row]"), {
+        scale: 0.93,
+        opacity: 0.35,
+        ease: "none",
+        scrollTrigger: { trigger: sheets[i + 1], start: "top bottom", end: "top top", scrub: true },
+      });
+    });
 
     // Each screen opens from its centre line while the image settles to full size.
     select<HTMLElement>("[data-frame]").forEach((area) => {
-      const scrollTrigger = { trigger: area, start: "top 92%", end: "top 35%", scrub: 0.7 };
+      const held = area.closest("article")!;
+      const scrollTrigger =
+        getComputedStyle(held).position === "sticky"
+          ? { trigger: held, start: "top 85%", end: "top top", scrub: 0.5 }
+          : { trigger: area, start: "top 92%", end: "top 35%", scrub: 0.5 };
       gsap
         .timeline({ scrollTrigger, defaults: { ease: "none" } })
         .from(area, { clipPath: "inset(22% 16% 22% 16%)" }, 0)
@@ -79,11 +123,16 @@ export function WorkGallery() {
   });
 
   return (
-    <div ref={root}>
+    <div ref={root} className="group/work relative">
+      <div data-screen aria-hidden className="pointer-events-none invisible absolute h-svh" />
       {projects.map((project, i) => (
-        <ProjectSheet key={project.domain} project={project} dark={i % 2 === 0} />
+        <Fragment key={project.domain}>
+          <ProjectSheet project={project} dark={i % 2 === 0} />
+          <div aria-hidden className={hold} />
+        </Fragment>
       ))}
       <NextSheet />
+      <div aria-hidden className={hold} />
     </div>
   );
 }
@@ -94,7 +143,7 @@ function ProjectSheet({ project, dark }: { project: Project; dark: boolean }) {
       data-tone={dark ? "dark" : undefined}
       className={`${sheet} ${dark ? "bg-onyx text-white" : "bg-mist text-ink"}`}
     >
-      <div className={row}>
+      <div data-row className={row}>
         <div className={copy}>
           <h2 className={title}>{project.name}</h2>
           <div className="max-lg:mt-5">
@@ -166,7 +215,7 @@ function NextSheet() {
   const { next } = work;
   return (
     <article className={`${sheet} bg-canvas text-ink`}>
-      <div className={row}>
+      <div data-row className={row}>
         <div className={copy}>
           <h2 className={title}>{next.title}</h2>
           <div className="max-lg:mt-5">
