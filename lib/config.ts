@@ -14,6 +14,7 @@ export const site = {
     "Tevanza is a founder-led digital development and creative studio. Two founders, a structured process, transparent communication and clear accountability from first discussion to handover.",
   url: host ? `https://${host}` : "http://localhost:3000", // link previews and canonical URLs
   email: "tevanza@zohomail.in", // enquiries from the contact form go here
+  linkedin: "https://www.linkedin.com/in/tevanza/",
 } as const;
 
 export const links = {

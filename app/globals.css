@@ -195,7 +195,7 @@
   gap: 0.06em;
   align-items: flex-end;
   font-family: var(--font-display);
-  font-size: min(30cqw, 100svh - 23rem);
+  font-size: min(30cqw, 100svh - 25.25rem);
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;

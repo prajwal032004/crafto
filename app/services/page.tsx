@@ -41,7 +41,7 @@ const structuredData = {
       name: service.title,
       description: service.intro,
       serviceType: service.title,
-      provider: { "@type": "Organization", name: site.name, url: site.url },
+      provider: { "@type": "Organization", name: site.name, url: site.url, sameAs: [site.linkedin] },
       url: `${site.url}${links.services}#${service.slug}`,
     })),
     {

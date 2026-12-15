@@ -57,6 +57,26 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
+              <h2 className="meta pb-2 pt-6 text-white/65 lg:pt-[clamp(0.75rem,2.5svh,1.5rem)]">Follow</h2>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${site.name} on LinkedIn (opens in a new tab)`}
+                className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-white/25 pl-1.5 pr-4 text-[1.0625rem] tracking-[-0.02em] transition-colors duration-300 hover:border-white hover:bg-white hover:text-onyx"
+              >
+                <span className="grid size-8 place-items-center rounded-full bg-white text-onyx transition-colors duration-300 group-hover:bg-ember">
+                  <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-4">
+                    <path d="M3.2 8.9h3.9V21H3.2zM5.15 3a2.25 2.25 0 1 1 0 4.5 2.25 2.25 0 0 1 0-4.5zM9.5 8.9h3.7v1.65h.05c.52-.95 1.78-1.95 3.67-1.95 3.92 0 4.65 2.5 4.65 5.75V21H17.7v-5.9c0-1.4-.03-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.5z" />
+                  </svg>
+                </span>
+                LinkedIn
+                <ArrowUpRight
+                  aria-hidden
+                  size={16}
+                  className="text-ember transition duration-500 ease-weighted group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-onyx"
+                />
+              </a>
             </div>
           </nav>
         </div>
