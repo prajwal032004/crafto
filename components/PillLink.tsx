@@ -1,42 +1,58 @@
+"use client";
+
 import { ArrowRight } from "lucide-react";
 
-const looks = {
-  outline: {
-    pill: "border border-ink/25 py-1 pl-5 pr-1 text-[1rem] text-ink hover:bg-onyx hover:text-white",
-    chip: "size-9 bg-onyx text-white group-hover/pill:bg-white group-hover/pill:text-onyx",
-  },
-  dark: {
-    pill: "bg-onyx py-2 pl-7 pr-2 text-[1.125rem] text-white hover:bg-graphite",
-    chip: "size-11 bg-white text-onyx",
-  },
-  light: {
-    pill: "bg-[#f1f1f1] py-2.5 pl-7 pr-2.5 text-[1.125rem] text-onyx hover:bg-white sm:text-[1.375rem]",
-    chip: "size-12 bg-onyx text-white",
-  },
-};
+const looks = { outline: "launch-outline", dark: "launch-dark", light: "launch-light" };
+export type PillLook = keyof typeof looks;
 
-type Props = { href: string; look?: keyof typeof looks; children: React.ReactNode };
+/** Long enough for the arrow to cross the button before the next page opens. */
+const CROSSING = 560;
 
-/** A pill whose arrow rolls through its chip on hover. */
-export function PillLink({ href, look = "outline", children }: Props) {
-  const { pill, chip } = looks[look];
-  const arrow = "transition-transform duration-500 ease-weighted";
+export const pillClass = (look: PillLook) => `launch ${looks[look]}`;
+
+/** The moving parts of an arrow pill. The styles are in globals.css under "Arrow pills". */
+export function PillFace({ label }: { label: string }) {
   return (
-    <a
-      href={href}
-      className={`group/pill inline-flex items-center gap-4 rounded-full tracking-[-0.02em] transition-colors duration-300 ${pill}`}
-    >
-      <span>{children}</span>
-      <span
-        className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full transition-colors duration-300 ${chip}`}
-      >
-        <ArrowRight aria-hidden size={17} className={`${arrow} group-hover/pill:translate-x-10`} />
-        <ArrowRight
-          aria-hidden
-          size={17}
-          className={`absolute -translate-x-10 ${arrow} group-hover/pill:translate-x-0`}
-        />
+    <>
+      <span aria-hidden className="launch-bloom" />
+      <span aria-hidden className="launch-trail" />
+      <span className="launch-label">
+        <span>{label}</span>
+        <span aria-hidden>{label}</span>
       </span>
+      <span aria-hidden className="launch-runner">
+        <span className="launch-chip">
+          <ArrowRight />
+          <ArrowRight />
+        </span>
+      </span>
+    </>
+  );
+}
+
+type Props = { href: string; look?: PillLook; children: string | string[] };
+
+/** Colour blooms from the arrow on hover. On click the arrow crosses the pill, then the page opens. */
+export function PillLink({ href, look = "outline", children }: Props) {
+  const launch = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const link = event.currentTarget;
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if ("launched" in link.dataset) return event.preventDefault();
+
+    link.dataset.launched = "";
+    // Cleared afterwards, so the pill is ready again if the visitor comes back.
+    setTimeout(() => delete link.dataset.launched, CROSSING + 500);
+    const { origin, pathname } = window.location;
+    const to = new URL(link.href);
+    if (to.origin === origin && to.pathname === pathname) return; // the page scrolls meanwhile
+    event.preventDefault();
+    setTimeout(() => window.location.assign(to), CROSSING);
+  };
+
+  return (
+    <a href={href} onClick={launch} className={pillClass(look)}>
+      <PillFace label={[children].flat().join("")} />
     </a>
   );
 }

@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
 import { links } from "@/lib/config";
 import { notFound } from "@/lib/content";
 import { useGsap } from "@/lib/useGsap";
+import { PillLink } from "./PillLink";
 
 /** A monument 404. The line runs in straight, loses its way through the zero, and stops. */
 export function NotFoundScene() {
@@ -94,19 +94,9 @@ export function NotFoundScene() {
         <div className="lg:col-span-5 lg:col-start-8">
           <p className="lede max-w-[32em]">{notFound.body}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href="/"
-              className="group flex items-center gap-5 rounded-full bg-onyx py-2 pl-6 pr-2 text-[1.125rem] tracking-[-0.02em] transition-colors duration-300 hover:bg-black"
-            >
+            <PillLink href="/" look="dark">
               {notFound.home}
-              <span className="grid size-11 place-items-center rounded-full bg-white text-onyx">
-                <ArrowRight
-                  aria-hidden
-                  size={19}
-                  className="transition-transform duration-500 ease-weighted group-hover:translate-x-1"
-                />
-              </span>
-            </a>
+            </PillLink>
             <a
               href={links.discuss}
               className="flex min-h-11 items-center border-b border-white/60 text-[1.125rem] tracking-[-0.02em] transition-colors hover:border-white"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Copy, X } from "lucide-react";
+import { Check, Copy, X } from "lucide-react";
 import { links } from "@/lib/config";
 import { enquiry, sendFailed, thankYou } from "@/lib/content";
 import {
@@ -14,6 +14,7 @@ import {
   type MailClient,
 } from "@/lib/enquiry";
 import { EnquiryDialog, dialogPrimary, dialogSecondary } from "./EnquiryDialog";
+import { PillFace, pillClass } from "./PillLink";
 
 const empty: Enquiry = {
   name: "",
@@ -271,16 +272,10 @@ export function EnquiryForm() {
           <button
             type="submit"
             aria-disabled={status.kind === "sending"}
-            className="group flex items-center gap-5 rounded-full bg-onyx py-2 pl-7 pr-2 text-[1.125rem] tracking-[-0.02em] text-white transition-colors duration-300 hover:bg-graphite aria-disabled:cursor-wait aria-disabled:bg-graphite max-sm:w-full max-sm:justify-between"
+            data-busy={status.kind === "sending" ? "" : undefined}
+            className={`${pillClass("dark")} aria-disabled:cursor-wait max-sm:w-full`}
           >
-            {status.kind === "sending" ? "Sending" : enquiry.submit}
-            <span className="grid size-11 place-items-center rounded-full bg-white text-onyx">
-              <ArrowRight
-                aria-hidden
-                size={19}
-                className="transition-transform duration-500 ease-weighted group-hover:translate-x-1"
-              />
-            </span>
+            <PillFace label={status.kind === "sending" ? "Sending" : enquiry.submit} />
           </button>
           <p className="max-w-[22em] text-[0.9375rem] leading-[1.35] text-stone">
             {enquiry.note}{" "}

@@ -1,6 +1,6 @@
-import { ArrowRight } from "lucide-react";
 import { links } from "@/lib/config";
 import { categories } from "@/lib/templates/list";
+import { PillLink } from "./PillLink";
 import { SectionHeading } from "./SectionHeading";
 import { TemplateStrip } from "./TemplateStrip";
 
@@ -35,19 +35,9 @@ export function TemplatesSection() {
             </li>
           ))}
         </ul>
-        <a
-          href={links.templates}
-          className="group flex items-center gap-5 rounded-full bg-onyx py-2 pl-7 pr-2 text-[1.125rem] tracking-[-0.02em] text-white transition-colors duration-300 hover:bg-graphite"
-        >
+        <PillLink href={links.templates} look="dark">
           See all templates
-          <span className="grid size-11 place-items-center rounded-full bg-white text-onyx">
-            <ArrowRight
-              aria-hidden
-              size={19}
-              className="transition-transform duration-500 ease-weighted group-hover:translate-x-1"
-            />
-          </span>
-        </a>
+        </PillLink>
       </div>
     </section>
   );

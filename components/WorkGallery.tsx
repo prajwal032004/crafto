@@ -1,10 +1,11 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { links } from "@/lib/config";
 import { projects, work, type Project } from "@/lib/content";
 import { useGsap } from "@/lib/useGsap";
+import { PillLink } from "./PillLink";
 import { WindowBar } from "./SiteWindow";
 
 /**
@@ -221,19 +222,11 @@ function NextSheet() {
           <h2 className={title}>{next.title}</h2>
           <div className="max-lg:mt-5">
             <p className="lede max-w-[24em] text-stone">{next.body}</p>
-            <a
-              href={links.discuss}
-              className="group mt-6 inline-flex items-center gap-5 rounded-full bg-onyx py-2 pl-6 pr-2 text-[1.125rem] tracking-[-0.02em] text-white transition-colors duration-300 hover:bg-graphite"
-            >
-              {next.action}
-              <span className="grid size-11 place-items-center rounded-full bg-white text-onyx">
-                <ArrowRight
-                  aria-hidden
-                  size={19}
-                  className="transition-transform duration-500 ease-weighted group-hover:translate-x-1"
-                />
-              </span>
-            </a>
+            <div className="mt-6">
+              <PillLink href={links.discuss} look="dark">
+                {next.action}
+              </PillLink>
+            </div>
           </div>
         </div>
         <div aria-hidden className={`${frame} border border-dashed border-graphite/60`}>

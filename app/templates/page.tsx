@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import { CategoryBar } from "@/components/CategoryBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { PillLink } from "@/components/PillLink";
 import { Reveal } from "@/components/Reveal";
 import { Tag } from "@/components/SectionHeading";
 import { TemplateCard } from "@/components/TemplateCard";
@@ -107,19 +107,11 @@ export default function TemplatesPage() {
               {copy.closingTitle}
             </h2>
             <p className="lede mt-6 max-w-[36em] text-white/75">{copy.closingBody}</p>
-            <a
-              href={links.discuss}
-              className="group mt-9 flex items-center gap-5 rounded-full bg-[#f1f1f1] py-2.5 pl-7 pr-2.5 text-[1.125rem] tracking-[-0.02em] text-onyx transition-colors duration-300 hover:bg-white sm:text-[1.375rem]"
-            >
-              Discuss your project
-              <span className="grid size-12 place-items-center rounded-full bg-onyx text-white">
-                <ArrowRight
-                  aria-hidden
-                  size={20}
-                  className="transition-transform duration-500 ease-weighted group-hover:translate-x-1"
-                />
-              </span>
-            </a>
+            <div className="mt-9">
+              <PillLink href={links.discuss} look="light">
+                Discuss your project
+              </PillLink>
+            </div>
             <p className="meta mt-9 text-white/65">{copy.note}</p>
           </div>
         </section>
