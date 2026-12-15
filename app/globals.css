@@ -28,10 +28,9 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* No smooth scroll-behavior: it would animate /#contact from the top while the page loads.
+       Lenis eases links clicked within a page. */
     scroll-padding-top: 4rem;
-    /* Lenis eases the scroll itself once it is running */
-    &.lenis { scroll-behavior: auto; }
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -234,7 +233,6 @@ dialog.result::backdrop { background: rgb(22 22 22 / 0.6); backdrop-filter: blur
 @keyframes result-fade { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
@@ -250,12 +248,15 @@ dialog.result::backdrop { background: rgb(22 22 22 / 0.6); backdrop-filter: blur
 }
 
 /* ---------- Arrow pills ---------- */
-/* Hover: ember blooms out of the arrow. Click: the arrow crosses from left to right. */
+/* Hover: the pill leans to the pointer, ember opens beneath it and the letters roll.
+   Click: the arrow crosses from left to right. */
 .launch {
   --chip: 2.75rem;
   --gap: 0.5rem;
   --chip-bg: #fff;
   --chip-ink: var(--color-onyx);
+  --x: calc(100% - var(--gap) - var(--chip) / 2);
+  --y: 50%;
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -269,15 +270,21 @@ dialog.result::backdrop { background: rgb(22 22 22 / 0.6); backdrop-filter: blur
   letter-spacing: -0.02em;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.5s var(--ease-decisive), color 0.35s linear, box-shadow 0.35s linear;
+  translate: var(--lean-x, 0px) var(--lean-y, 0px);
+  transition: translate 0.6s var(--ease-decisive), scale 0.5s var(--ease-decisive), color 0.3s linear, box-shadow 0.5s var(--ease-decisive);
 }
-.launch-dark { background: var(--color-onyx); color: #fff; }
+.launch-dark {
+  background: linear-gradient(#2b2a2c, var(--color-onyx) 55%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0.5rem 1.25rem -0.75rem rgb(22 22 22 / 0.55);
+  color: #fff;
+}
 .launch-light {
   --chip: 3rem;
   --gap: 0.625rem;
   --chip-bg: var(--color-onyx);
   --chip-ink: #fff;
-  background: #f1f1f1;
+  background: linear-gradient(#fff, #e6e5e8);
+  box-shadow: inset 0 1px 0 #fff, 0 0.75rem 2rem -1rem rgb(255 255 255 / 0.35);
   color: var(--color-onyx);
   font-size: clamp(1.125rem, 2vw, 1.375rem);
 }
@@ -295,14 +302,20 @@ dialog.result::backdrop { background: rgb(22 22 22 / 0.6); backdrop-filter: blur
 .launch-bloom, .launch-trail, .launch-runner { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
 .launch-bloom {
   z-index: -2;
-  background: var(--color-ember);
-  clip-path: circle(0 at calc(100% - var(--gap) - var(--chip) / 2) 50%);
-  transition: clip-path 0.7s var(--ease-decisive);
+  background: linear-gradient(#ff7d55, var(--color-ember) 60%);
+  clip-path: circle(0 at var(--x) var(--y));
+  transition: clip-path 0.75s var(--ease-decisive);
 }
 .launch-trail { z-index: -1; background: #fff; transform: translateX(-101%); }
-.launch-label { position: relative; display: block; overflow: hidden; line-height: 1.4; }
-.launch-label > span { display: block; transition: transform 0.55s var(--ease-weighted); }
-.launch-label > span + span { position: absolute; left: 0; top: 100%; }
+.launch-label { display: block; overflow: hidden; line-height: 1.4; }
+.launch-label > span {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  vertical-align: top;
+  transition: transform 0.5s var(--ease-weighted) calc(var(--i) * 9ms);
+}
+.launch-label > span::after { content: attr(data-letter); position: absolute; left: 0; top: 100%; }
 .launch-runner { display: flex; align-items: center; justify-content: flex-end; padding-right: var(--gap); }
 .launch-chip {
   position: relative;
@@ -314,39 +327,47 @@ dialog.result::backdrop { background: rgb(22 22 22 / 0.6); backdrop-filter: blur
   border-radius: 50%;
   background: var(--chip-bg);
   color: var(--chip-ink);
-  transition: background-color 0.35s linear, color 0.35s linear;
+  transition: background-color 0.3s linear, color 0.3s linear, scale 0.6s var(--ease-decisive);
 }
 .launch-chip svg { width: 1.1875rem; height: 1.1875rem; transition: transform 0.55s var(--ease-weighted); }
 .launch-chip svg + svg { position: absolute; transform: translateX(calc(var(--chip) * -1)); }
 
-@media (hover: hover) {
-  .launch:not([aria-disabled="true"]):hover {
-    color: var(--color-onyx);
+@custom-variant launch-lit {
+  &:not([aria-disabled="true"]):focus-visible { @slot; }
+  @media (hover: hover) { &:not([aria-disabled="true"]):hover { @slot; } }
+}
+.launch {
+  @variant launch-lit {
     --chip-bg: var(--color-onyx);
     --chip-ink: #fff;
-    & .launch-bloom { clip-path: circle(150% at calc(100% - var(--gap) - var(--chip) / 2) 50%); }
+    color: var(--color-onyx);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1rem 2rem -1rem rgb(255 100 54 / 0.75);
+    & .launch-bloom { clip-path: circle(150% at var(--x) var(--y)); }
     & .launch-label > span { transform: translateY(-100%); }
+    & .launch-chip { scale: 1.07; }
     & .launch-chip svg { transform: translateX(var(--chip)); }
     & .launch-chip svg + svg { transform: none; }
   }
 }
-.launch:active { transform: scale(0.96); transition-duration: 0.12s; }
+.launch:active { scale: 0.96; transition-duration: 0.12s; }
 
 .launch:is([data-launched], [data-busy]) {
   color: var(--color-onyx);
   --chip-bg: var(--color-onyx);
   --chip-ink: #fff;
   box-shadow: 0 0 0 1px var(--color-onyx);
-  & .launch-bloom { clip-path: circle(150% at calc(100% - var(--gap) - var(--chip) / 2) 50%); }
+  & .launch-bloom { clip-path: circle(150% at var(--x) var(--y)); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .launch[data-launched] {
-    & .launch-runner { animation: launch-run 0.6s cubic-bezier(0.6, 0, 0.12, 1) both; }
-    & .launch-trail { animation: launch-run 0.6s cubic-bezier(0.6, 0, 0.12, 1) both; }
+    & .launch-runner, & .launch-trail { animation: launch-run 0.6s cubic-bezier(0.6, 0, 0.12, 1) both; }
     & .launch-chip { animation: launch-land 0.5s var(--ease-decisive) 0.5s; }
   }
   /* While the enquiry is sending, the arrow keeps crossing. */
   .launch[data-busy] .launch-runner { animation: launch-loop 1.2s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .launch { translate: none; }
 }
 /* The runner is as wide as the pill with the arrow at its right end, so this starts it at the left edge. */
 @keyframes launch-run {

@@ -14,7 +14,7 @@ import {
   type MailClient,
 } from "@/lib/enquiry";
 import { EnquiryDialog, dialogPrimary, dialogSecondary } from "./EnquiryDialog";
-import { PillFace, pillClass } from "./PillLink";
+import { PillFace, pillClass, pillPointer } from "./PillLink";
 
 const empty: Enquiry = {
   name: "",
@@ -273,6 +273,7 @@ export function EnquiryForm() {
             type="submit"
             aria-disabled={status.kind === "sending"}
             data-busy={status.kind === "sending" ? "" : undefined}
+            {...pillPointer}
             className={`${pillClass("dark")} aria-disabled:cursor-wait max-sm:w-full`}
           >
             <PillFace label={status.kind === "sending" ? "Sending" : enquiry.submit} />

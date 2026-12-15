@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ContextMenu } from "@/components/ContextMenu";
+import { HashKeeper } from "@/components/HashKeeper";
 import { MotionProvider } from "@/components/MotionProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/lib/config";
@@ -49,7 +50,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       className={`${sans.variable} ${display.variable} ${mono.variable}`}
     >
       <body>
@@ -57,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
         <SmoothScroll />
+        <HashKeeper />
         <MotionProvider>
           {children}
           <ContextMenu />
