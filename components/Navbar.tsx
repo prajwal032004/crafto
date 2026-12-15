@@ -31,7 +31,7 @@ export function Navbar() {
     window.addEventListener("resize", read);
 
     // The menu is phone-only: never leave it open behind a wider layout.
-    const wide = window.matchMedia("(min-width: 48rem)");
+    const wide = window.matchMedia("(min-width: 64rem)");
     const onWide = () => {
       if (wide.matches) menu.current?.close();
     };
@@ -51,7 +51,7 @@ export function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${tones[tone]}`}>
       <div className="shell flex h-16 items-center justify-between">
         <Wordmark />
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex gap-1.5">
             {navigation.map(({ label, href }) => (
               <li key={label}>
@@ -77,7 +77,7 @@ export function Navbar() {
           type="button"
           aria-haspopup="dialog"
           onClick={() => menu.current?.showModal()}
-          className={`meta flex h-11 items-center gap-2 rounded-full border px-4 md:hidden ${line}`}
+          className={`meta flex h-11 items-center gap-2 rounded-full border px-4 lg:hidden ${line}`}
         >
           <Plus size={14} aria-hidden /> Menu
         </button>

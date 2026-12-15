@@ -4,20 +4,20 @@ import { DifferentiatorCard } from "./DifferentiatorCard";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-/** Two screens on desktop: what the name stands for, then the six differences. */
+/** What the name stands for, then the six differences. */
 export function WhyTevanzaSection() {
   return (
     <section id="about" className="relative flow-root overflow-clip bg-fog max-lg:pb-20">
-      <div data-fit className="fit relative">
+      <div className="relative lg:pt-24">
         <p
           aria-hidden
-          className="ghost -mb-[8vw] -ml-[1vw] -mt-[3vw] lg:absolute lg:left-0 lg:top-[calc(4rem+1svh)] lg:m-0 lg:-ml-[1vw]"
+          className="ghost -mb-[8vw] -ml-[1vw] -mt-[3vw] lg:absolute lg:left-0 lg:top-16 lg:m-0 lg:-ml-[1vw]"
         >
           Why Tevanza
         </p>
-        <div className="shell relative lg:flex lg:grow lg:flex-col lg:justify-between lg:pt-[13svh]">
+        <div className="shell relative">
           <SectionHeading {...why} />
-          <Reveal className="mt-14">
+          <Reveal className="mt-14 lg:mt-[clamp(2rem,6svh,4rem)]">
             <dl className="grid items-baseline gap-x-3 gap-y-3 border-t border-graphite/30 pt-6 lg:gap-y-5">
               <dt className="meta flex items-center gap-2 text-stone">
                 <span aria-hidden className="size-2 rounded-full bg-ember" />
@@ -30,8 +30,8 @@ export function WhyTevanzaSection() {
           </Reveal>
         </div>
       </div>
-      <div data-fit className="fit">
-        <ol className="shell mt-10 grid gap-3 md:grid-cols-2 lg:mt-0 lg:grow lg:auto-rows-fr lg:grid-cols-3">
+      <div className="lg:pb-[clamp(1.5rem,5svh,4rem)]">
+        <ol className="shell mt-10 grid gap-3 md:grid-cols-2 lg:mt-[clamp(1.75rem,5svh,3rem)] lg:min-h-[min(calc(100svh-6.5rem),46rem)] lg:auto-rows-fr lg:grid-cols-3">
           {differentiators.map((item) => (
             <DifferentiatorCard key={item.id} item={item} />
           ))}

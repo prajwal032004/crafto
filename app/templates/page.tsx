@@ -9,7 +9,7 @@ import { TemplateCard } from "@/components/TemplateCard";
 import { TemplateStrip } from "@/components/TemplateStrip";
 import { links } from "@/lib/config";
 import { templatesPage as copy } from "@/lib/content";
-import { categories, templates } from "@/lib/templates/list";
+import { categories } from "@/lib/templates/list";
 
 const title = "Templates | Tevanza";
 const image = {
@@ -27,12 +27,6 @@ export const metadata: Metadata = {
   openGraph: { title, description: copy.lead, url: links.templates, images: [image] },
   twitter: { card: "summary_large_image", title, description: copy.lead, images: [image] },
 };
-
-const facts = [
-  [templates.length, "Concepts"],
-  [categories.length, "Industries"],
-  ["100%", "Custom-built"],
-];
 
 export default function TemplatesPage() {
   return (
@@ -57,17 +51,7 @@ export default function TemplatesPage() {
                 ))}
               </span>
             </h1>
-            <div className="hero-fade mt-6 grid gap-x-10 gap-y-7 lg:mt-[3svh] lg:grid-cols-[1.3fr_1fr] lg:items-end">
-              <p className="lede max-w-[38em] text-white/85">{copy.lead}</p>
-              <dl className="flex gap-x-10 lg:justify-end">
-                {facts.map(([value, label]) => (
-                  <div key={label} className="flex flex-col-reverse">
-                    <dt className="meta mt-1.5 text-white/75">{label}</dt>
-                    <dd className="display text-[2.5rem] lg:text-[min(3.25rem,7svh)]">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <p className="lede hero-fade mt-6 max-w-[46em] text-white/85 lg:mt-[3svh]">{copy.lead}</p>
           </div>
           <TemplateStrip
             rows={[categories.flatMap((c) => c.templates.slice(2, 4))]}

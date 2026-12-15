@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Discourages casual copying of the templates: no right-click menu, image dragging, or
+ * Discourages casual copying of the templates: no browser right-click menu, image dragging, or
  * shortcuts for saving, viewing source and developer tools. A deterrent only. Browsers must
  * receive a page to show it, so nothing here can stop someone determined.
  */

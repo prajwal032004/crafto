@@ -9,10 +9,10 @@ const pill =
   "flex h-10 items-center gap-2 rounded-full border border-white/20 px-3 transition-colors duration-300 hover:bg-white hover:text-onyx";
 const page = (t: Template) => `${links.templates}${t.slug}/`;
 
-type Props = { template: Template; number: number; previous: Template; next: Template };
+type Props = { template: Template; previous: Template; next: Template };
 
 /** Slim bar above a concept website: back, browse, and ask for this style. */
-export function TemplateBar({ template, number, previous, next }: Props) {
+export function TemplateBar({ template, previous, next }: Props) {
   useEffect(() => {
     const keys = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -41,7 +41,6 @@ export function TemplateBar({ template, number, previous, next }: Props) {
         <span className="max-sm:sr-only">All templates</span>
       </a>
       <p className="min-w-0 grow truncate px-2 text-white/75 md:text-center">
-        <span className="max-lg:hidden">{String(number).padStart(2, "0")} / </span>
         <span className="text-white">{template.name}</span>
         <span className="max-lg:hidden">, {template.industry}. Concept</span>
       </p>

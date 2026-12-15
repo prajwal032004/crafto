@@ -220,7 +220,7 @@ export const notFound = {
 export const templatesPage = {
   eyebrow: "Tevanza Templates",
   title: "Pick your direction.",
-  lead: "Fifty concept websites across ten industries, all designed in-house. Open one, scroll it like a real site, then tell us which feels like you. We build yours from scratch around your brand.",
+  lead: "A wide range of concept websites across industries, all designed in-house. Open one, scroll it like a real site, then tell us which feels like you. We build yours from scratch around your brand.",
   note: "Every template is a concept design with a fictional brand.",
   closing: "Seen one you like?",
   closingTitle: "Let's make it yours.",

@@ -11,8 +11,9 @@ Live site: https://tevanza-portfolio.vercel.app
 ## What's here
 
 - **Home:** the studio, its founders, its process and an enquiry form
+- **Services:** what we do, what's included, how a project runs and common questions (`lib/services.ts`)
 - **Work:** the websites we have built
-- **Templates:** 50 concept websites in ten categories, each on its own page (`lib/templates/`)
+- **Templates:** concept websites by industry, each on its own page (`lib/templates/`)
 - **Terms & Policy:** client Terms of Service (`lib/clientTerms.ts`), website terms and privacy policy (`lib/legal.ts`)
 - **404:** a custom page for broken links
 
@@ -38,6 +39,7 @@ npm run preview  # run the production build locally
 - `public/templates-preview/`: one full-page preview for each template. Retake it when a design changes
 - `public/work/`: website captures. Each project has a full-length capture (home page monitor) and a first-screen still (work page)
 - `public/founders/`: founder photos
+- `components/ContextMenu.tsx`: the site's own right-click menu
 - `app/globals.css`: colours, type and motion
 
 ## Enquiry form

@@ -39,7 +39,7 @@ export default async function TemplatePage({ params }: Props) {
 
   return (
     <div className={fontVariables}>
-      <TemplateBar template={templates[at]} number={at + 1} previous={step(-1)} next={step(1)} />
+      <TemplateBar template={templates[at]} previous={step(-1)} next={step(1)} />
       <main id="top">
         <TemplateMotion>
           <div className="curtain" aria-hidden>

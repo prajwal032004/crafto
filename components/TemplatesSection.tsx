@@ -13,8 +13,8 @@ export function TemplatesSection() {
       <div className="shell">
         <SectionHeading
           eyebrow="Templates"
-          headline="Fifty directions. Start with one you like."
-          body="Concept websites for ten kinds of business, designed by us. Open any of them, then ask for that style. Yours is built from scratch around your brand."
+          headline="A wide range of directions. Start with one you like."
+          body="Concept websites for many kinds of business, designed by us. Open any of them, then ask for that style. Yours is built from scratch around your brand."
         />
       </div>
       <TemplateStrip
@@ -39,7 +39,7 @@ export function TemplatesSection() {
           href={links.templates}
           className="group flex items-center gap-5 rounded-full bg-onyx py-2 pl-7 pr-2 text-[1.125rem] tracking-[-0.02em] text-white transition-colors duration-300 hover:bg-graphite"
         >
-          See all 50 templates
+          See all templates
           <span className="grid size-11 place-items-center rounded-full bg-white text-onyx">
             <ArrowRight
               aria-hidden
