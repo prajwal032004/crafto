@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { links, navigation, site } from "@/lib/config";
-import { founders, projects } from "@/lib/content";
+import { founders } from "@/lib/content";
 import { legal } from "@/lib/legal";
 import { FooterMark } from "./FooterMark";
 
@@ -42,22 +42,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h2 className="meta pb-2 text-white/65">Websites</h2>
-              <ul>
-                {projects.map(({ name, url }) => (
-                  <li key={url}>
-                    <a href={url} target="_blank" rel="noopener" className={link}>
-                      {name}
-                      <ArrowUpRight
-                        aria-hidden
-                        size={15}
-                        className="shrink-0 text-white/50 transition-colors duration-300 group-hover:text-ember"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <h2 className="meta pb-2 pt-6 text-white/65 lg:pt-[clamp(0.75rem,2.5svh,1.5rem)]">Follow</h2>
+              <h2 className="meta pb-3 text-white/65">Follow</h2>
               <a
                 href={site.linkedin}
                 target="_blank"
