@@ -217,12 +217,22 @@ export const notFound = {
   contact: "Contact us",
 };
 
+export const templatesPage = {
+  eyebrow: "Tevanza Templates",
+  title: "Pick your direction.",
+  lead: "Fifty concept websites across ten industries, all designed in-house. Open one, scroll it like a real site, then tell us which feels like you. We build yours from scratch around your brand.",
+  note: "Every template is a concept design with a fictional brand.",
+  closing: "Seen one you like?",
+  closingTitle: "Let's make it yours.",
+  closingBody: "Tell us which template caught your eye. We'll adapt the direction to your brand, content and goals, and build it properly, not paste it.",
+} as const;
+
 export const founders = {
   eyebrow: "Founders",
   headline: "You work directly with the people who build it.",
   role: "Co-founder",
   people: [
-    { name: "Prajwal A B", photo: "/founders/prajwal-a-b.webp" },
-    { name: "Pratik G", photo: "/founders/pratik-g.webp" },
+    { name: "Prajwal A B", photo: "/founders/prajwal-a-b.webp", portfolio: "https://prajwalportfolio.pythonanywhere.com/" },
+    { name: "Pratik G", photo: "/founders/pratik-g.webp", portfolio: "https://pratikportfolio.pythonanywhere.com/" },
   ],
 } as const;

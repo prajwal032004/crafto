@@ -68,7 +68,20 @@ export function Footer() {
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <p className="max-md:mt-1 md:ml-auto">
-            {founders.people.map((p) => p.name).join(" and ")}, co-founders
+            {founders.people.map(({ name, portfolio }, i) => (
+              <span key={name}>
+                {i > 0 && " and "}
+                <a
+                  href={portfolio}
+                  target="_blank"
+                  rel="noopener"
+                  className="border-b border-white/30 pb-0.5 transition-colors duration-300 hover:text-white"
+                >
+                  {name}
+                </a>
+              </span>
+            ))}
+            , co-founders
           </p>
           <a
             href={links.terms}

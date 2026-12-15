@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { founders } from "@/lib/content";
 import { useGsap } from "@/lib/useGsap";
 import { AnimatedText } from "./AnimatedText";
@@ -42,7 +43,7 @@ export function FoundersSection() {
           />
         </div>
         <ul data-names className="mt-14 lg:mt-6">
-          {founders.people.map(({ name, photo }, i) => (
+          {founders.people.map(({ name, photo, portfolio }, i) => (
             <li
               key={name}
               data-name
@@ -65,6 +66,18 @@ export function FoundersSection() {
                 <span className="meta flex items-center gap-2 text-white/75">
                   <span aria-hidden className="size-2 rounded-full bg-ember" />
                   {founders.role}
+                  <a
+                    href={portfolio}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${name}'s portfolio (opens in a new tab)`}
+                    className="group/p ml-2 flex min-h-11 items-center gap-1 text-white lg:min-h-8"
+                  >
+                    <span className="border-b border-white/40 transition-colors duration-300 group-hover/p:border-ember">
+                      Portfolio
+                    </span>
+                    <ArrowUpRight size={14} aria-hidden className="text-ember" />
+                  </a>
                 </span>
                 <span className="hero-word mt-2">
                   <span className="display whitespace-nowrap text-[clamp(2.75rem,12.5vw,11.25rem)] lg:text-[min(12.5vw,21svh,11.25rem)] leading-[0.98] [animation:none]">

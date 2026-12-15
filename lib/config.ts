@@ -19,6 +19,7 @@ export const site = {
 export const links = {
   discuss: "/#contact",
   work: "/work/",
+  templates: "/templates/",
   terms: "/terms/",
 } as const;
 
@@ -26,5 +27,6 @@ export const navigation = [
   { label: "About", href: "/#about" },
   { label: "Our Approach", href: "/#approach" },
   { label: "Our Work", href: links.work },
+  { label: "Templates", href: links.templates },
   { label: "Contact", href: "/#contact" },
 ] as const;

@@ -1,6 +1,7 @@
 import { enquiry as copy } from "@/lib/content";
 import { MESSAGE_LIMIT, validate, type Enquiry } from "@/lib/enquiry";
 import { sendEnquiry } from "@/lib/mail";
+import { templates } from "@/lib/templates/list";
 
 export const maxDuration = 45;
 
@@ -50,6 +51,7 @@ export async function POST(request: Request) {
     type: pick("type", copy.types),
     timing: pick("timing", copy.timings),
     message: String(data.message ?? "").trim().slice(0, MESSAGE_LIMIT),
+    template: pick("template", templates.map((t) => t.name)),
     agreed: data.agreed === true,
   };
   if (Object.keys(validate(values)).length) return fail(400, "invalid");

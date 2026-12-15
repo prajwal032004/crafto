@@ -41,6 +41,7 @@ export async function sendEnquiry(enquiry: Enquiry) {
     ["WhatsApp", enquiry.whatsapp],
     ["Project", enquiry.type],
     ["Timing", enquiry.timing],
+    ["Template", enquiry.template],
     ["Terms", `Agreed to the Terms of Service dated ${legal.updated}`],
   ].filter(([, value]) => value);
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Check, Copy, X } from "lucide-react";
 import { links } from "@/lib/config";
 import { enquiry, sendFailed, thankYou } from "@/lib/content";
 import {
@@ -22,6 +22,7 @@ const empty: Enquiry = {
   type: "",
   timing: "",
   message: "",
+  template: "",
   agreed: false,
 };
 
@@ -49,6 +50,16 @@ export function EnquiryForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [copied, setCopied] = useState<"yes" | "failed" | null>(null);
   const form = useRef<HTMLFormElement>(null);
+
+  // Arriving from a template: remember which one they liked.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("template");
+    if (!slug) return;
+    import("@/lib/templates/list").then(({ findTemplate }) => {
+      const template = findTemplate(slug);
+      if (template) setValues((old) => ({ ...old, template: template.name }));
+    });
+  }, []);
 
   const set = <K extends keyof Enquiry>(key: K, value: Enquiry[K]) => {
     const next = { ...values, [key]: value };
@@ -108,6 +119,20 @@ export function EnquiryForm() {
   return (
     <div>
       <form ref={form} onSubmit={submit} noValidate>
+        {values.template && (
+          <p className="mb-6 flex w-fit max-w-full items-center gap-3 bg-fog py-1 pl-4 pr-1 text-[1.0625rem] leading-[1.3] text-ink">
+            <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
+            <span>Template you like: {values.template}</span>
+            <button
+              type="button"
+              aria-label="Remove template"
+              onClick={() => set("template", "")}
+              className="grid size-11 shrink-0 place-items-center transition-colors duration-300 hover:bg-mist"
+            >
+              <X size={16} aria-hidden />
+            </button>
+          </p>
+        )}
         <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1.1fr] lg:items-start">
           <Field label="Your name" name="name" error={errors.name}>
             {(props) => (

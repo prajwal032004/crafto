@@ -237,3 +237,14 @@ dialog.result::backdrop { background: rgb(22 22 22 / 0.6); backdrop-filter: blur
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* ---------- Templates ---------- */
+/* Hovering a preview scrolls the whole page past its window. */
+.template-window { container-type: size; }
+.template-window img { transition: transform 1s var(--ease-weighted); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .template-card:hover .template-window img {
+    transform: translateY(min(0px, -100% + 100cqh));
+    transition: transform 7s linear 0.15s;
+  }
+}

@@ -9,6 +9,8 @@ export type Enquiry = {
   type: string;
   timing: string;
   message: string;
+  /** Name of the template they came from, if any */
+  template: string;
   /** Ticked "I agree to the Terms of Service" */
   agreed: boolean;
 };
@@ -44,6 +46,7 @@ export function composeEmail(e: Enquiry) {
   const details = [
     e.type && `Project type: ${e.type}`,
     e.timing && `Timing: ${e.timing}`,
+    e.template && `Template they like: ${e.template}`,
     e.email.trim() && `Reply to: ${e.email.trim()}`,
     e.whatsapp.trim() && `WhatsApp: ${e.whatsapp.trim()}`,
     e.agreed &&
