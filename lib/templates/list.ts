@@ -141,6 +141,7 @@ export const premium: Category = {
   note: "Real models, real light, and a page that moves around them.",
   templates: [
     t("karvane", "Karvane", "Supercars", "Dark, cinematic"),
+    t("long-sunday", "Long Sunday", "Furniture", "Sunlit, storybook"),
   ],
 };
 

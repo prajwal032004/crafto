@@ -708,5 +708,17 @@
    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
    "licence": "CC BY 4.0"
   }
+ },
+ "long-sunday": {
+  "furniture": {
+   "title": "mid_century_lounge_chair, modern_arm_chair_01, coffee_table_round_01, modern_coffee_table_01, side_table_01, modern_wooden_cabinet, drawer_cabinet, wooden_display_shelves_01, modern_ceiling_lamp_01, potted_plant_02, ceramic_vase_01, 02 and 04, book_encyclopedia_set_01, herringbone_parquet, beige_wall_001",
+   "source": "https://polyhaven.com",
+   "licence": "CC0"
+  },
+  "sofa": {
+   "title": "GlamVelvetSofa by Wayfair and Eric Chadwick, cloth recoloured",
+   "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa",
+   "licence": "CC BY 4.0"
+  }
  }
 }

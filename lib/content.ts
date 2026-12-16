@@ -224,6 +224,10 @@ export const templatesPage = {
   title: "Pick your direction.",
   lead: "A wide range of concept websites across industries, all designed in-house. Open one, scroll it like a real site, then tell us which feels like you. We build yours from scratch around your brand.",
   premium: "Each of these is a production of its own: a detailed model, lighting set by hand, and scenes you can walk around. They cost more than our other templates, and we quote each one separately.",
+  premiumDetails: {
+    karvane: "Scroll from night to sunrise around the car, open its doors, take it to pieces, then build your own.",
+    "long-sunday": "Glide through five furnished rooms, draw the curtains, then move the furniture into a room of your own.",
+  } as Record<string, string>,
   note: "Every template is a concept design with a fictional brand.",
   closing: "Seen one you like?",
   closingTitle: "Let's make it yours.",

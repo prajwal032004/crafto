@@ -10,7 +10,14 @@ import { TemplateCard } from "@/components/TemplateCard";
 import { TemplateStrip } from "@/components/TemplateStrip";
 import { links } from "@/lib/config";
 import { templatesPage as copy } from "@/lib/content";
-import { categories, premium } from "@/lib/templates/list";
+import { pageCount } from "@/lib/sites";
+import { categories, findTemplate, premium, type Template } from "@/lib/templates/list";
+
+/** The opening row: finished sites that look nothing like each other. */
+const opening = [
+  "saffron-table", "darkfield", "popsmith", "studio-ferro", "kickfold", "maison-noor", "fluxboard", "hotel-parasol",
+  "halflight", "tiny-orchard",
+].map((slug) => findTemplate(slug) as Template);
 
 const title = "Templates | Tevanza";
 const image = {
@@ -40,7 +47,7 @@ export default function TemplatesPage() {
         >
           <div className="shell">
             <Tag dark>{copy.eyebrow}</Tag>
-            <h1 className="display mt-4 text-[19vw] leading-[0.98] lg:text-[min(13.6vw,29svh)]">
+            <h1 className="display mt-4 text-[19vw] leading-[0.98] lg:text-[min(11.4vw,30svh,10.75rem)] lg:whitespace-nowrap">
               <span className="sr-only">{copy.title}</span>
               <span aria-hidden>
                 {copy.title.split(" ").map((word, i) => (
@@ -55,7 +62,7 @@ export default function TemplatesPage() {
             <p className="lede hero-fade mt-6 max-w-[46em] text-white/85 lg:mt-[3svh]">{copy.lead}</p>
           </div>
           <TemplateStrip
-            rows={[categories.flatMap((c) => c.templates.slice(2, 4))]}
+            rows={[opening]}
             className="hero-fade mt-10 lg:mt-[4svh] lg:min-h-0 lg:grow"
             windowClass="aspect-[16/11] h-44 lg:h-full lg:min-h-32"
           />
@@ -65,9 +72,14 @@ export default function TemplatesPage() {
           categories={[{ id: premium.id, name: "Premium 3D" }, ...categories.map(({ id, name }) => ({ id, name }))]}
         />
 
-        <PremiumSection category={premium} body={copy.premium} />
+        <PremiumSection
+          category={premium}
+          body={copy.premium}
+          details={copy.premiumDetails}
+          pages={Object.fromEntries(premium.templates.map(({ slug }) => [slug, pageCount(slug)]))}
+        />
 
-        {categories.map(({ id, name, note, templates: [first, ...rest] }) => (
+        {categories.map(({ id, name, note, templates: [first, ...rest] }, c) => (
           <section
             key={id}
             id={id}
@@ -87,13 +99,17 @@ export default function TemplatesPage() {
                   <p className="lede text-stone">{note}</p>
                 </div>
               </Reveal>
-              <ul className="mt-7 grid grid-cols-2 gap-x-3 gap-y-7 lg:mt-[clamp(0.75rem,2.4svh,1.75rem)] lg:min-h-0 lg:grow lg:grid-cols-[2fr_1fr_1fr] lg:grid-rows-2 lg:gap-x-5 lg:gap-y-[clamp(0.5rem,2svh,1.25rem)]">
-                <li className="col-span-2 lg:col-span-1 lg:row-span-2 lg:grid lg:min-h-0">
-                  <TemplateCard template={first} large />
+              <ul className={`mt-7 grid grid-cols-2 gap-x-3 gap-y-7 lg:mt-[clamp(0.75rem,2.4svh,1.75rem)] lg:min-h-0 lg:grow ${c % 2 ? "lg:grid-cols-[1fr_1fr_2fr]" : "lg:grid-cols-[2fr_1fr_1fr]"} lg:grid-rows-2 lg:gap-x-5 lg:gap-y-[clamp(0.5rem,2svh,1.25rem)]`}>
+                <li className={`col-span-2 lg:col-span-1 lg:row-span-2 lg:grid lg:min-h-0 ${c % 2 ? "lg:col-start-3 lg:row-start-1" : ""}`}>
+                  <Reveal className="lg:grid lg:min-h-0">
+                    <TemplateCard template={first} pages={pageCount(first.slug)} large />
+                  </Reveal>
                 </li>
-                {rest.map((template) => (
+                {rest.map((template, i) => (
                   <li key={template.slug} className="lg:grid lg:min-h-0">
-                    <TemplateCard template={template} />
+                    <Reveal className="lg:grid lg:min-h-0" delay={0.08 + i * 0.07}>
+                      <TemplateCard template={template} pages={pageCount(template.slug)} />
+                    </Reveal>
                   </li>
                 ))}
               </ul>

@@ -5,7 +5,7 @@ import type { Template } from "@/lib/templates/list";
 export const preview = (slug: string) => `/templates-preview/${slug}.webp`;
 
 /** Browser window with a full-page preview that scrolls itself on hover. */
-export function TemplateCard({ template, large = false }: { template: Template; large?: boolean }) {
+export function TemplateCard({ template, pages = 0, large = false }: { template: Template; pages?: number; large?: boolean }) {
   const { slug, name, industry, style } = template;
 
   return (
@@ -15,6 +15,7 @@ export function TemplateCard({ template, large = false }: { template: Template; 
           {[0, 1, 2].map((i) => (
             <i key={i} className="size-1.5 rounded-full bg-mist" />
           ))}
+          {pages > 1 && <span className="ml-auto text-[0.75rem] leading-none text-stone">{pages} pages</span>}
         </div>
         <div
           className={`template-window relative overflow-hidden bg-fog lg:aspect-auto lg:min-h-28 lg:grow ${
@@ -42,6 +43,7 @@ export function TemplateCard({ template, large = false }: { template: Template; 
           <p className="mt-1 text-[0.9375rem] leading-[1.3] text-stone">
             {industry}
             {large && `. ${style}`}
+            {pages > 1 && <span className="sr-only">. {pages} pages</span>}
           </p>
         </div>
         <span

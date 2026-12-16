@@ -8,6 +8,7 @@ import { halflight } from "./halflight";
 import { hotelParasol } from "./hotel-parasol";
 import { karvane } from "./karvane";
 import { kickfold } from "./kickfold";
+import { longSunday } from "./long-sunday";
 import { maisonNoor } from "./maison-noor";
 import { palisadeSecurity } from "./palisade-security";
 import { parley } from "./parley";
@@ -26,6 +27,7 @@ export const sites: Record<string, Site> = {
   halflight,
   kickfold,
   karvane,
+  "long-sunday": longSunday,
   fluxboard,
   popsmith,
   parley,
@@ -40,6 +42,9 @@ const versioned = (slug: string, file: string) => {
   const bytes = readFileSync(join(process.cwd(), "public", "sites", slug, file));
   return `/sites/${slug}/${file}?v=${createHash("sha1").update(bytes).digest("hex").slice(0, 8)}`;
 };
+
+/** How many pages a finished website has, or 0 while a template is still a single page. */
+export const pageCount = (slug: string) => sites[slug]?.pages.length ?? 0;
 
 export function sitePage(slug: string, path: string) {
   const site = sites[slug];
