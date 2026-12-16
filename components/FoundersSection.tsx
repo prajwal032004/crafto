@@ -43,7 +43,7 @@ export function FoundersSection() {
           />
         </div>
         <ul data-names className="mt-14 lg:mt-6">
-          {founders.people.map(({ name, photo, portfolio }, i) => (
+          {founders.people.map(({ name, focus, photo, portfolio }, i) => (
             <li
               key={name}
               data-name
@@ -83,6 +83,13 @@ export function FoundersSection() {
                   <span className="display whitespace-nowrap text-[clamp(2.75rem,12.5vw,11.25rem)] lg:text-[min(12.5vw,21svh,11.25rem)] leading-[0.98] [animation:none]">
                     {name}
                   </span>
+                </span>
+                <span
+                  className={`mt-2 text-balance text-[clamp(1.0625rem,1.7vw,1.625rem)] leading-[1.2] tracking-[-0.02em] text-white/85 ${
+                    i ? "text-right" : ""
+                  }`}
+                >
+                  {focus}
                 </span>
               </div>
             </li>

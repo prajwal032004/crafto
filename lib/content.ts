@@ -232,7 +232,7 @@ export const founders = {
   headline: "You work directly with the people who build it.",
   role: "Co-founder",
   people: [
-    { name: "Prajwal A B", photo: "/founders/prajwal-a-b.webp", portfolio: "https://prajwalportfolio.pythonanywhere.com/" },
-    { name: "Pratik G", photo: "/founders/pratik-g.webp", portfolio: "https://pratikportfolio.pythonanywhere.com/" },
+    { name: "Prajwal A B", focus: "Technology and Development", photo: "/founders/prajwal-a-b.webp", portfolio: "https://prajwalportfolio.pythonanywhere.com/" },
+    { name: "Pratik G", focus: "Digital Strategy and Project Development", photo: "/founders/pratik-g.webp", portfolio: "https://pratikportfolio.pythonanywhere.com/" },
   ],
 } as const;
