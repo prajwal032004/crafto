@@ -266,6 +266,7 @@ export function EnquiryForm() {
               {errors.agreed}
             </p>
           )}
+          <p className="mt-1 text-[0.9375rem] leading-[1.35] text-stone">{enquiry.extraCosts}</p>
         </div>
 
         <div className="mt-9 flex flex-wrap items-center lg:mt-[clamp(0.625rem,2.8svh,2.25rem)] gap-x-6 gap-y-4">

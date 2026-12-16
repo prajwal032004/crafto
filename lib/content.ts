@@ -143,6 +143,8 @@ export const enquiry = {
   timings: ["As soon as possible", "In 1 to 3 months", "Still planning"],
   submit: "Send enquiry",
   note: "Your details are only used to answer your enquiry.",
+  extraCosts:
+    "Domain names, hosting, subscriptions and other third-party services are charged separately from our fee.",
 } as const;
 
 /** Shown when the server can't send an enquiry, so the visitor emails it instead. */

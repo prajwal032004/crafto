@@ -132,15 +132,19 @@ export const clientTerms: TermsSection[] = [
         lead: "Not included in the project fee",
         blocks: [
           {
-            text: "(billed separately, at actual cost, payable in advance):",
+            text: "(the Client pays for these separately. The Client either buys them directly from the provider, or pays Tevanza the actual cost in advance):",
           },
           {
             list: [
-              "domain registration and renewal;",
-              "hosting, servers and email services;",
+              "domain name purchase and yearly renewal, for example from GoDaddy;",
+              "hosting, servers, business email and mailbox plans;",
+              "third-party subscriptions, such as booking, chat, form, SMS or WhatsApp tools, whether monthly or yearly;",
               "paid plugins, themes, fonts, stock images, APIs and payment gateways;",
-              "any other third-party service the website needs.",
+              "any other third-party product or service the website needs.",
             ],
+          },
+          {
+            text: "Each provider sets its own prices, renewal dates and terms, and may change them. Tevanza tells the Client about any paid service before it is used, and buys nothing for the Client without written approval. Work outside the agreed scope is also charged separately (Section 5.3).",
           },
         ],
       },

@@ -6,7 +6,7 @@ import { site } from "./config";
 export const legal = {
   title: "Terms & Policy",
   headline: "How we work with clients, and how we treat your details.",
-  updated: "14 December 2026",
+  updated: "16 December 2026",
   services: {
     id: "terms",
     title: "Terms of Service",

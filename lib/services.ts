@@ -134,11 +134,10 @@ export const offer = {
     "Launch on your own domain",
   ],
   notIncluded: [
-    "Domain registration and renewal",
-    "Hosting plans",
-    "Paid fonts, stock assets or third-party tools",
-    "Online stores, carts and payment checkouts",
-    "Backend work: servers, databases, logins, dashboards, APIs",
+    "Domain name and yearly renewal, for example from GoDaddy",
+    "Hosting and business email plans",
+    "Third-party subscriptions, such as booking, chat or WhatsApp tools",
+    "Paid fonts, plugins and stock assets",
     "Pages or features beyond the agreed scope",
   ],
   noBackend:
@@ -194,9 +193,10 @@ export const offer = {
     },
   ],
   thirdParty: [
-    { label: "Domain name", note: "Bought yearly from the registrar, in your own name." },
+    { label: "Domain name", note: "Bought from a registrar such as GoDaddy and renewed yearly, in your own name." },
     { label: "Email mailbox plan", note: "Only if you choose a paid mailbox provider." },
     { label: "Hosting", note: "Many small sites run on free or low-cost hosting. We advise on the best fit." },
+    { label: "Third-party subscriptions", note: "Booking, chat, form or WhatsApp tools, only if your site uses them." },
   ],
   domainGuide: [
     { title: "Search your name", text: "Go to godaddy.com and search for the name you want. Try a couple of variations." },
@@ -260,6 +260,10 @@ export const faqs = [
   {
     q: "How much does a website cost?",
     a: "It depends on scope — number of pages, features, content and integrations. After our first conversation we share a clear, written quote.",
+  },
+  {
+    q: "Are the domain, hosting and subscriptions included in the price?",
+    a: "No. Our quote covers our design and development work. Anything bought from another company costs extra: your domain name (for example from GoDaddy), hosting, a paid mailbox, and subscriptions for tools such as booking or chat. You pay the provider's own price, and we tell you about every one of these costs before you commit.",
   },
   {
     q: "How do I get a quote?",
