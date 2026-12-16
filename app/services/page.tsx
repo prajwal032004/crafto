@@ -162,9 +162,10 @@ export default function ServicesPage() {
                 </div>
               </div>
               <div className="border border-white/15 p-5 sm:p-8 lg:col-span-4">
-                <h3 className="text-[1.5rem] tracking-[-0.025em]">Charged separately</h3>
+                <h3 className="text-[1.5rem] tracking-[-0.025em]">Paid separately</h3>
                 <p className="mt-2 text-[1rem] leading-[1.4] text-white/80">
-                  Our quote covers our own work. These cost extra, and we tell you about them before you commit.
+                  We help you set these up if you need it, and that help is included. You only pay the
+                  provider&apos;s own cost, which we tell you about before you commit.
                 </p>
                 <ul className="mt-4 space-y-3">
                   {offer.notIncluded.map((item) => (

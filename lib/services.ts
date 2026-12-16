@@ -129,7 +129,7 @@ export const offer = {
     "Enquiry form that reaches your inbox",
     "Basic on-page SEO setup",
     "Smooth, lightweight animation",
-    "Domain and business email guidance",
+    "Setup help for your domain, hosting and business email, if needed",
     "Social links and share previews",
     "Launch on your own domain",
   ],
@@ -138,7 +138,6 @@ export const offer = {
     "Hosting and business email plans",
     "Third-party subscriptions, such as booking, chat or WhatsApp tools",
     "Paid fonts, plugins and stock assets",
-    "Pages or features beyond the agreed scope",
   ],
   noBackend:
     "We build static websites — fast, secure, affordable to host and easy to maintain. We don't build online stores, carts or payment checkouts, user logins, databases, admin dashboards or custom backends. Where a site needs something like bookings, forms or chat, we connect trusted third-party tools to your static site.",
@@ -259,11 +258,11 @@ export const faqs = [
   },
   {
     q: "How much does a website cost?",
-    a: "It depends on scope — number of pages, features, content and integrations. After our first conversation we share a clear, written quote.",
+    a: "It depends on scope — number of pages, features, content and integrations. After our first conversation we share a clear, written quote. Pages or features you add later are quoted separately.",
   },
   {
     q: "Are the domain, hosting and subscriptions included in the price?",
-    a: "No. Our quote covers our design and development work. Anything bought from another company costs extra: your domain name (for example from GoDaddy), hosting, a paid mailbox, and subscriptions for tools such as booking or chat. You pay the provider's own price, and we tell you about every one of these costs before you commit.",
+    a: "Our help with setting them up is included if you need it. The costs themselves are paid separately: your domain name (for example from GoDaddy), hosting, a paid mailbox, and subscriptions for tools such as booking or chat. You pay the provider's own price, and we tell you about each of these costs before you commit.",
   },
   {
     q: "How do I get a quote?",

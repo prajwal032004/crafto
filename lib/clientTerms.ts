@@ -144,6 +144,9 @@ export const clientTerms: TermsSection[] = [
             ],
           },
           {
+            text: "If the Client needs it, help with buying and setting up these services for the website, such as choosing a domain, connecting it, and setting up hosting and business email, is included in the project fee. Only the provider's own charges are paid separately.",
+          },
+          {
             text: "Each provider sets its own prices, renewal dates and terms, and may change them. Tevanza tells the Client about any paid service before it is used, and buys nothing for the Client without written approval. Work outside the agreed scope is also charged separately (Section 5.3).",
           },
         ],

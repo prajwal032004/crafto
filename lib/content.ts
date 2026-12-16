@@ -144,7 +144,7 @@ export const enquiry = {
   submit: "Send enquiry",
   note: "Your details are only used to answer your enquiry.",
   extraCosts:
-    "Domain names, hosting, subscriptions and other third-party services are charged separately from our fee.",
+    "We help you set up your domain, hosting and other tools if you need it. That help is included. Third-party subscription costs are paid separately.",
 } as const;
 
 /** Shown when the server can't send an enquiry, so the visitor emails it instead. */
