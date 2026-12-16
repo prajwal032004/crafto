@@ -15,6 +15,7 @@ export const site = {
   url: host ? `https://${host}` : "http://localhost:3000", // link previews and canonical URLs
   email: "tevanza@zohomail.in", // enquiries from the contact form go here
   linkedin: "https://www.linkedin.com/in/tevanza/",
+  instagram: "https://www.instagram.com/tevanza.official",
 } as const;
 
 export const links = {

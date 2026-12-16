@@ -7,6 +7,19 @@ import { FooterMark } from "./FooterMark";
 const link =
   "group flex min-h-11 items-center lg:min-h-9 gap-1.5 text-[1.125rem] tracking-[-0.02em] text-white/80 transition-colors duration-300 hover:text-white";
 
+const social = [
+  {
+    name: "LinkedIn",
+    href: site.linkedin,
+    icon: "M3.2 8.9h3.9V21H3.2zM5.15 3a2.25 2.25 0 1 1 0 4.5 2.25 2.25 0 0 1 0-4.5zM9.5 8.9h3.7v1.65h.05c.52-.95 1.78-1.95 3.67-1.95 3.92 0 4.65 2.5 4.65 5.75V21H17.7v-5.9c0-1.4-.03-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.5z",
+  },
+  {
+    name: "Instagram",
+    href: site.instagram,
+    icon: "M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6zm0 2.2A3.8 3.8 0 0 0 4.2 8v8A3.8 3.8 0 0 0 8 19.8h8a3.8 3.8 0 0 0 3.8-3.8V8A3.8 3.8 0 0 0 16 4.2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z",
+  },
+];
+
 export function Footer() {
   return (
     <footer data-tone="dark" data-fit className="relative overflow-clip bg-onyx text-white">
@@ -43,25 +56,31 @@ export function Footer() {
             </div>
             <div>
               <h2 className="meta pb-3 text-white/65">Follow</h2>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener"
-                aria-label={`${site.name} on LinkedIn (opens in a new tab)`}
-                className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-white/25 pl-1.5 pr-4 text-[1.0625rem] tracking-[-0.02em] transition-colors duration-300 hover:border-white hover:bg-white hover:text-onyx"
-              >
-                <span className="grid size-8 place-items-center rounded-full bg-white text-onyx transition-colors duration-300 group-hover:bg-ember">
-                  <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-4">
-                    <path d="M3.2 8.9h3.9V21H3.2zM5.15 3a2.25 2.25 0 1 1 0 4.5 2.25 2.25 0 0 1 0-4.5zM9.5 8.9h3.7v1.65h.05c.52-.95 1.78-1.95 3.67-1.95 3.92 0 4.65 2.5 4.65 5.75V21H17.7v-5.9c0-1.4-.03-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.5z" />
-                  </svg>
-                </span>
-                LinkedIn
-                <ArrowUpRight
-                  aria-hidden
-                  size={16}
-                  className="text-ember transition duration-500 ease-weighted group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-onyx"
-                />
-              </a>
+              <ul className="flex flex-col items-start gap-3">
+                {social.map(({ name, href, icon }) => (
+                  <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`${site.name} on ${name} (opens in a new tab)`}
+                    className="group inline-flex h-11 items-center gap-2.5 rounded-full border border-white/25 pl-1.5 pr-4 text-[1.0625rem] tracking-[-0.02em] transition-colors duration-300 hover:border-white hover:bg-white hover:text-onyx"
+                  >
+                    <span className="grid size-8 place-items-center rounded-full bg-white text-onyx transition-colors duration-300 group-hover:bg-ember">
+                      <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-4">
+                        <path fillRule="evenodd" d={icon} />
+                      </svg>
+                    </span>
+                    {name}
+                    <ArrowUpRight
+                      aria-hidden
+                      size={16}
+                      className="text-ember transition duration-500 ease-weighted group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-onyx"
+                    />
+                  </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </nav>
         </div>
