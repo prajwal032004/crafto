@@ -24,12 +24,14 @@ import {
   Fraunces,
   Fredoka,
   Gasoek_One,
+  Geist,
   Geologica,
   Gloock,
   Hanken_Grotesk,
   Instrument_Serif,
   Inter,
   Italiana,
+  JetBrains_Mono,
   Krona_One,
   Libre_Caslon_Display,
   Libre_Franklin,
@@ -74,13 +76,17 @@ const familjen = Familjen_Grotesk({ variable: "--f-familjen", preload: false });
 const figtree = Figtree({ variable: "--f-figtree", preload: false });
 const fraunces = Fraunces({ style: ["normal", "italic"], variable: "--f-fraunces", preload: false });
 const fredoka = Fredoka({ variable: "--f-fredoka", preload: false });
+/** Fraunces with its soft corners, for a rounder voice. */
+const soft = Fraunces({ axes: ["SOFT", "WONK"], variable: "--f-soft", preload: false });
 const gasoek = Gasoek_One({ weight: "400", variable: "--f-gasoek", preload: false });
 const geologica = Geologica({ variable: "--f-geologica", preload: false });
 const gloock = Gloock({ weight: "400", variable: "--f-gloock", preload: false });
+const geist = Geist({ variable: "--f-geist", preload: false });
 const hanken = Hanken_Grotesk({ variable: "--f-hanken", preload: false });
 const instrument = Instrument_Serif({ weight: "400", style: ["normal", "italic"], variable: "--f-instrument", preload: false });
 const inter = Inter({ variable: "--f-inter", preload: false });
 const italiana = Italiana({ weight: "400", variable: "--f-italiana", preload: false });
+const jetbrains = JetBrains_Mono({ variable: "--f-jetbrains", preload: false });
 const krona = Krona_One({ weight: "400", variable: "--f-krona", preload: false });
 const libre = Libre_Franklin({ variable: "--f-libre", preload: false });
 const limelight = Limelight({ weight: "400", variable: "--f-limelight", preload: false });
@@ -127,10 +133,12 @@ export const fontVariables = [
   gasoek,
   geologica,
   gloock,
+  geist,
   hanken,
   instrument,
   inter,
   italiana,
+  jetbrains,
   krona,
   libre,
   limelight,
@@ -144,6 +152,7 @@ export const fontVariables = [
   redhat,
   rozha,
   shrikhand,
+  soft,
   sora,
   space,
   syne,

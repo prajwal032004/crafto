@@ -1,0 +1,49 @@
+import "server-only";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { darkfield } from "./darkfield";
+import { fluxboard } from "./fluxboard";
+import { hotelParasol } from "./hotel-parasol";
+import { maisonNoor } from "./maison-noor";
+import { palisadeSecurity } from "./palisade-security";
+import { parley } from "./parley";
+import { popsmith } from "./popsmith";
+import { saffronTable } from "./saffron-table";
+import { studioFerro } from "./studio-ferro";
+import { tillo } from "./tillo";
+import { tinyOrchard } from "./tiny-orchard";
+import type { Site } from "./types";
+
+export const sites: Record<string, Site> = {
+  "saffron-table": saffronTable,
+  "studio-ferro": studioFerro,
+  "hotel-parasol": hotelParasol,
+  "maison-noor": maisonNoor,
+  fluxboard,
+  popsmith,
+  parley,
+  tillo,
+  darkfield,
+  "palisade-security": palisadeSecurity,
+  "tiny-orchard": tinyOrchard,
+};
+
+/** Address of a brand's file, changing whenever its content does. */
+const versioned = (slug: string, file: string) => {
+  const bytes = readFileSync(join(process.cwd(), "public", "sites", slug, file));
+  return `/sites/${slug}/${file}?v=${createHash("sha1").update(bytes).digest("hex").slice(0, 8)}`;
+};
+
+export function sitePage(slug: string, path: string) {
+  const site = sites[slug];
+  const page = site?.pages.find((p) => p.path === path);
+  if (!page) return null;
+  const here = `href="/templates/${slug}/${path && `${path}/`}"`;
+  return {
+    title: page.title,
+    html: site.shell(page).replaceAll(here, `${here} aria-current="page"`),
+    css: versioned(slug, "site.css"),
+    js: versioned(slug, "site.js"),
+  };
+}

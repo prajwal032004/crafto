@@ -53,8 +53,8 @@ export const categories: Category[] = [
     name: "Tech & SaaS",
     note: "The product explains itself before the demo call.",
     templates: [
-      t("tillo", "Tillo", "Fintech app", "Bold, mobile-first"),
-      t("fluxboard", "Fluxboard", "Analytics SaaS", "Dark, product-led"),
+      t("tillo", "Tillo", "Fintech app", "Clear, precise"),
+      t("fluxboard", "Fluxboard", "Analytics SaaS", "Bright, product-led"),
       t("parley", "Parley AI", "AI assistant", "Conversational, crisp"),
       t("palisade-security", "Palisade Security", "Cyber security", "Dark, watchful"),
       t("bytehook", "bytehook", "Developer tool", "Monospace, terminal"),

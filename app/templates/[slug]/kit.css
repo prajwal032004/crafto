@@ -364,3 +364,6 @@
 .curtain.live { animation: none; }
 @keyframes curtain-out { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .curtain { display: none; } .tpl * { animation: none !important; } }
+
+/* Multi-page websites: entrances stay hidden until the brand's own script is ready */
+[data-wait] [data-in] { visibility: hidden; }

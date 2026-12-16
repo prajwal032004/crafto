@@ -1,0 +1,491 @@
+{
+ "saffron-table": {
+  "embers": {
+   "title": "File:Fire is the soul, this is ash without fire. (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Fire_is_the_soul,_this_is_ash_without_fire._(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "redcurry": {
+   "title": "File:Red Curry (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_Curry_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "mounds": {
+   "title": "File:Do I look colorful ? (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Do_I_look_colorful_%3F_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "board": {
+   "title": "File:Chef's Station (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Chef%27s_Station_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "larder": {
+   "title": "File:Kitchen table (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Kitchen_table_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "above": {
+   "title": "File:Restaurant 1 (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Restaurant_1_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "spread": {
+   "title": "Free Indian traditional cuisine top",
+   "source": "https://www.rawpixel.com/image/5922213/photo-image-public-domain-food-free",
+   "licence": "CC0"
+  },
+  "corn": {
+   "title": "Freshly grilled corn cob",
+   "source": "https://www.rawpixel.com/image/3282786/free-photo-image-grill-grilled-corn-grain",
+   "licence": "CC0"
+  },
+  "biryani": {
+   "title": "Free rice image",
+   "source": "https://www.rawpixel.com/image/5914837/free-rice-image-public-domain-food-cc0-photo",
+   "licence": "CC0"
+  },
+  "naan": {
+   "title": null,
+   "source": "https://www.rawpixel.com/image/5935758/free-public-domain-cc0-photo",
+   "licence": "CC0"
+  },
+  "tiramisu": {
+   "title": "Free tiramisu cake dessert image",
+   "source": "https://www.rawpixel.com/image/5917181/photo-image-public-domain-coffee-food",
+   "licence": "CC0"
+  },
+  "curry": {
+   "title": "Spicy Indian Curry",
+   "source": "https://www.rawpixel.com/image/5970798/spicy-indian-curry",
+   "licence": "CC0"
+  },
+  "coals": {
+   "title": "Grilling duck",
+   "source": "https://www.rawpixel.com/image/5975319/grilling-duck",
+   "licence": "CC0"
+  },
+  "dark": {
+   "title": "Free vegan chickpea curry image",
+   "source": "https://www.rawpixel.com/image/5918870/image-public-domain-leaves-black-background",
+   "licence": "CC0"
+  },
+  "room": {
+   "title": "Free modern restaurant interior image",
+   "source": "https://www.rawpixel.com/image/5905263/photo-image-public-domain-table-room",
+   "licence": "CC0"
+  },
+  "bulbs": {
+   "title": "Lights Lightbulbs",
+   "source": "https://stocksnap.io/photo/lights-lightbulbs-G741OMOBO3",
+   "licence": "CC0"
+  },
+  "glasses": {
+   "title": "Places Restaurant",
+   "source": "https://stocksnap.io/photo/places-restaurant-P8Q51D175I",
+   "licence": "CC0"
+  },
+  "anise": {
+   "title": "Spices Ingredients",
+   "source": "https://stocksnap.io/photo/spices-ingredients-8PR3CK7M1Q",
+   "licence": "CC0"
+  },
+  "garlic": {
+   "title": "File:Fresh Ingredients (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Fresh_Ingredients_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "thali": {
+   "title": "Indian Curry",
+   "source": "https://www.rawpixel.com/image/5969538/indian-curry",
+   "licence": "CC0"
+  }
+ },
+ "studio-ferro": {
+  "canopy": {
+   "title": "File:Concrete roof (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Concrete_roof_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "stairs": {
+   "title": "File:Level D1 Concrete Staircase (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Level_D1_Concrete_Staircase_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "well": {
+   "title": "File:Concrete Cylinder (Unsplash).png",
+   "source": "https://commons.wikimedia.org/wiki/File:Concrete_Cylinder_(Unsplash).png",
+   "licence": "CC0"
+  },
+  "hall": {
+   "title": "File:Black white concrete interior (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Black_white_concrete_interior_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "helix": {
+   "title": "File:Spiral staircase (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Spiral_staircase_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "gate": {
+   "title": "File:Wooden staircase panelling (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Wooden_staircase_panelling_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "scales": {
+   "title": "File:Abstract spiral pattern (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Abstract_spiral_pattern_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "ramp": {
+   "title": "File:Spiraling Building (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Spiraling_Building_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "terrace": {
+   "title": "Free futuristic office, gray photo",
+   "source": "https://www.rawpixel.com/image/5927664/photo-image-public-domain-window-office",
+   "licence": "CC0"
+  },
+  "prow": {
+   "title": "Modern office building facade",
+   "source": "https://www.rawpixel.com/image/6041730/photo-image-public-domain-black-houses",
+   "licence": "CC0"
+  },
+  "steps": {
+   "title": "City Tower, New Babylon, Hague",
+   "source": "https://www.rawpixel.com/image/3370262/free-photo-image-black-and-white-building-silhouette-architecture",
+   "licence": "CC0"
+  },
+  "cast": {
+   "title": "Stairs Steps",
+   "source": "https://stocksnap.io/photo/stairs-steps-QIO6M5EK05",
+   "licence": "CC0"
+  },
+  "cube": {
+   "title": "Minimal square modern house",
+   "source": "https://www.rawpixel.com/image/6042800/photo-image-public-domain-minimal-house",
+   "licence": "CC0"
+  },
+  "court": {
+   "title": "Modern house, real estate",
+   "source": "https://www.rawpixel.com/image/6043057/photo-image-public-domain-house-home",
+   "licence": "CC0"
+  },
+  "model": {
+   "title": "Architecture model & plan",
+   "source": "https://www.rawpixel.com/image/6042259/photo-image-public-domain-free",
+   "licence": "CC0"
+  }
+ },
+ "hotel-parasol": {
+  "ladder": {
+   "title": "File:Red water swimming pool (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_water_swimming_pool_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "board": {
+   "title": "File:A close up of a swimming pool with water by Markus Spiske (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:A_close_up_of_a_swimming_pool_with_water_by_Markus_Spiske_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "lagoon": {
+   "title": "File:Drone view of boat in ocean (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Drone_view_of_boat_in_ocean_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "surf": {
+   "title": "File:Ocean washing on the beach (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Ocean_washing_on_the_beach_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "above": {
+   "title": "File:Drone pool and deck chairs (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Drone_pool_and_deck_chairs_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "palms": {
+   "title": "File:Tropical palms (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tropical_palms_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "pineapple": {
+   "title": "File:Tropical Fruits (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tropical_Fruits_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "yellow": {
+   "title": "Yellow hotel pool side",
+   "source": "https://www.rawpixel.com/image/6029005/photo-image-public-domain-water-free",
+   "licence": "CC0"
+  },
+  "edge": {
+   "title": "Resort Pool",
+   "source": "https://stocksnap.io/photo/resort-pool-FUPABBDRCI",
+   "licence": "CC0"
+  },
+  "straw": {
+   "title": "Straw beach umbrella",
+   "source": "https://www.rawpixel.com/image/6016671/photo-image-public-domain-beach-summer",
+   "licence": "CC0"
+  },
+  "weave": {
+   "title": "Beach umbrella",
+   "source": "https://www.rawpixel.com/image/6041149/beach-umbrella-free-public-domain-cc0-image",
+   "licence": "CC0"
+  },
+  "stripe": {
+   "title": "Beach umbrella ocean swimmers background",
+   "source": "https://www.rawpixel.com/image/11524310/photo-image-background-person-sky",
+   "licence": "CC0"
+  },
+  "white": {
+   "title": "Beach umbrella",
+   "source": "https://www.rawpixel.com/image/6032226/beach-umbrella-free-public-domain-cc0-photo",
+   "licence": "CC0"
+  },
+  "bedlight": {
+   "title": "Hotel Bed",
+   "source": "https://stocksnap.io/photo/hotel-bed-OJLOIYVJ9B",
+   "licence": "CC0"
+  },
+  "cedar": {
+   "title": "Modern Room",
+   "source": "https://stocksnap.io/photo/modern-room-ORRHZ1VULX",
+   "licence": "CC0"
+  },
+  "green": {
+   "title": "Hotel Bed",
+   "source": "https://stocksnap.io/photo/hotel-bed-XVTMPEYKEE",
+   "licence": "CC0"
+  },
+  "spritz": {
+   "title": "Cocktail Summer",
+   "source": "https://stocksnap.io/photo/cocktail-summer-FGAO0GKVBK",
+   "licence": "CC0"
+  },
+  "lemonade": {
+   "title": "Summer Cocktail",
+   "source": "https://stocksnap.io/photo/summer-cocktail-HGO20PXZVV",
+   "licence": "CC0"
+  },
+  "oranges": {
+   "title": "Oranges Fruits",
+   "source": "https://stocksnap.io/photo/oranges-fruits-FJC39SV4ZC",
+   "licence": "CC0"
+  },
+  "prawn": {
+   "title": "Delicious gastronomy food",
+   "source": "https://www.rawpixel.com/image/6032139/photo-image-public-domain-food-free",
+   "licence": "CC0"
+  },
+  "chairs": {
+   "title": null,
+   "source": "https://www.rawpixel.com/image/5907311/free-public-domain-cc0-photo",
+   "licence": "CC0"
+  },
+  "deck": {
+   "title": "Beach chair",
+   "source": "https://www.rawpixel.com/image/3370162/free-photo-image-beach-chair-cc0",
+   "licence": "CC0"
+  },
+  "lemons": {
+   "title": "Lemon tree",
+   "source": "https://www.rawpixel.com/image/3282755/free-photo-image-lemon-fruit-yellow",
+   "licence": "CC0"
+  },
+  "boat": {
+   "title": null,
+   "source": "https://www.rawpixel.com/image/5952485/free-public-domain-cc0-photo",
+   "licence": "CC0"
+  }
+ },
+ "maison-noor": {
+  "rail": {
+   "title": "White beige dresses hangers store",
+   "source": "https://www.rawpixel.com/image/3303632/free-photo-image-apparel-boutique-cc0",
+   "licence": "CC0"
+  },
+  "silk": {
+   "title": "Green silk material",
+   "source": "https://www.rawpixel.com/image/5905374/photo-image-background-public-domain-abstract",
+   "licence": "CC0"
+  },
+  "curtain": {
+   "title": "File:Window frame shadow on a curtain (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Window_frame_shadow_on_a_curtain_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "duffel": {
+   "title": "File:Leather duffel bag on the ground (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Leather_duffel_bag_on_the_ground_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "journal": {
+   "title": "File:Leather notebook (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Leather_notebook_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "bag": {
+   "title": "Free luxurious handbag image",
+   "source": "https://www.rawpixel.com/image/5921479/photo-image-public-domain-shadow-black",
+   "licence": "CC0"
+  },
+  "brogue": {
+   "title": "Men leather shoe",
+   "source": "https://www.rawpixel.com/image/6036713/men-leather-shoe-free-public-domain-cc0-image",
+   "licence": "CC0"
+  },
+  "knit": {
+   "title": "Sweater table",
+   "source": "https://www.rawpixel.com/image/3301353/free-photo-image-animal-apparel-blanket",
+   "licence": "CC0"
+  },
+  "shawls": {
+   "title": "Blanket Scarf",
+   "source": "https://stocksnap.io/photo/blanket-scarf-LQZSN13S95",
+   "licence": "CC0"
+  },
+  "shirts": {
+   "title": "rack white collared shirts hangs",
+   "source": "https://www.rawpixel.com/image/5928099/photo-image-public-domain-shirt-minimal",
+   "licence": "CC0"
+  },
+  "belt": {
+   "title": "Electro aromatic belt patented sea",
+   "source": "https://www.rawpixel.com/image/13752735/photo-image-gold-sea-public-domain",
+   "licence": "CC0"
+  },
+  "silkcard": {
+   "title": "Green silk material",
+   "source": "https://www.rawpixel.com/image/5905374/photo-image-background-public-domain-abstract",
+   "licence": "CC0"
+  },
+  "duffelcard": {
+   "title": "File:Leather duffel bag on the ground (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Leather_duffel_bag_on_the_ground_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "hangers": {
+   "title": "File:Clothes hangers on railing (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Clothes_hangers_on_railing_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "rack": {
+   "title": "Minimal clothes rack",
+   "source": "https://www.rawpixel.com/image/3283850/free-photo-image-clothes-closet-dressing-room",
+   "licence": "CC0"
+  },
+  "paisley": {
+   "title": "Paisley Fabric",
+   "source": "https://stocksnap.io/photo/paisley-fabric-Y0OD4LQIA2",
+   "licence": "CC0"
+  },
+  "needle": {
+   "title": "Free needle string image",
+   "source": "https://www.rawpixel.com/image/5913686/image-public-domain-fashion-free",
+   "licence": "CC0"
+  },
+  "spools": {
+   "title": "Needle thread",
+   "source": "https://www.rawpixel.com/image/6032575/needle-and-thread-free-public-domain-cc0-photo",
+   "licence": "CC0"
+  },
+  "rolls": {
+   "title": "Clothes yard",
+   "source": "https://www.rawpixel.com/image/6029743/clothes-yard-free-public-domain-cc0-image",
+   "licence": "CC0"
+  },
+  "laundry": {
+   "title": "Free close hanging white shirts",
+   "source": "https://www.rawpixel.com/image/5920273/free-close-hanging-white-shirts-image",
+   "licence": "CC0"
+  },
+  "thimble": {
+   "title": "Thread. Free public domain CC0",
+   "source": "https://www.rawpixel.com/image/6032574/thread-free-public-domain-cc0-photo",
+   "licence": "CC0"
+  }
+ },
+ "fluxboard": {
+  "racks": {
+   "title": "Free logistic warehouse photo",
+   "source": "https://www.rawpixel.com/image/5921256/photo-image-public-domain-free",
+   "licence": "CC0"
+  },
+  "aisle": {
+   "title": "Small Warehouse Spare Parts And",
+   "source": "https://www.rawpixel.com/image/5964922/small-warehouse-spare-parts-and-components",
+   "licence": "CC0"
+  }
+ },
+ "tiny-orchard": {
+  "boots": {
+   "title": null,
+   "source": "https://www.rawpixel.com/image/5949700/free-public-domain-cc0-photo",
+   "licence": "CC0"
+  },
+  "basket": {
+   "title": "Free red apple basket image",
+   "source": "https://www.rawpixel.com/image/5904870/photo-image-public-domain-fruit-red",
+   "licence": "CC0"
+  },
+  "basketw": {
+   "title": "Apples basket",
+   "source": "https://www.rawpixel.com/image/3284066/free-photo-image-plant-green-apple",
+   "licence": "CC0"
+  },
+  "blocks": {
+   "title": null,
+   "source": "https://www.rawpixel.com/image/5949752/free-public-domain-cc0-photo",
+   "licence": "CC0"
+  },
+  "crayons": {
+   "title": "Crayons Closeup",
+   "source": "https://stocksnap.io/photo/crayons-closeup-FFWVNRUA3P",
+   "licence": "CC0"
+  },
+  "pencils": {
+   "title": "Colorful Pencils",
+   "source": "https://stocksnap.io/photo/colorful-pencils-Z8EF7IZ8OR",
+   "licence": "CC0"
+  },
+  "rainbow": {
+   "title": "Pastel Crayons",
+   "source": "https://stocksnap.io/photo/pastel-crayons-BLSTJUX1J3",
+   "licence": "CC0"
+  },
+  "apples": {
+   "title": "File:Apples 2016 (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Apples_2016_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "branch": {
+   "title": "File:Ehrenbach, apples on tree against more trees.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Ehrenbach,_apples_on_tree_against_more_trees.jpg",
+   "licence": "CC0"
+  },
+  "paint": {
+   "title": "File:A notebook with paint brushes.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:A_notebook_with_paint_brushes.jpg",
+   "licence": "CC0"
+  },
+  "house": {
+   "title": "Geometric wood kids toy",
+   "source": "https://www.rawpixel.com/image/6016004/photo-image-public-domain-kids-wooden",
+   "licence": "CC0"
+  },
+  "twigs": {
+   "title": "Colored Pencil",
+   "source": "https://stocksnap.io/photo/colored-pencil-HBZ5JCUWH9",
+   "licence": "CC0"
+  }
+ },
+ "palisade-security": {
+  "sky": {
+   "title": "File:Purple and pink cloudy sky (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Purple_and_pink_cloudy_sky_(Unsplash).jpg",
+   "licence": "CC0"
+  }
+ }
+}
