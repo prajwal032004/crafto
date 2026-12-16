@@ -6,6 +6,7 @@ import { darkfield } from "./darkfield";
 import { fluxboard } from "./fluxboard";
 import { halflight } from "./halflight";
 import { hotelParasol } from "./hotel-parasol";
+import { kickfold } from "./kickfold";
 import { maisonNoor } from "./maison-noor";
 import { palisadeSecurity } from "./palisade-security";
 import { parley } from "./parley";
@@ -22,6 +23,7 @@ export const sites: Record<string, Site> = {
   "hotel-parasol": hotelParasol,
   "maison-noor": maisonNoor,
   halflight,
+  kickfold,
   fluxboard,
   popsmith,
   parley,

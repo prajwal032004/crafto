@@ -659,5 +659,47 @@
    "source": "https://commons.wikimedia.org/wiki/File:Vintage_camera_and_flowers_(Unsplash).jpg",
    "licence": "CC0"
   }
+ },
+ "kickfold": {
+  "wire": {
+   "title": "File:Hosier Lane sneakers (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Hosier_Lane_sneakers_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "hoop": {
+   "title": "File:Old basketball court (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Old_basketball_court_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "pink": {
+   "title": "File:Colorful Basketball (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_Basketball_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "palms": {
+   "title": "File:Outdoor basketball in Venice (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Outdoor_basketball_in_Venice_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "net": {
+   "title": "File:Basketball under the overpass (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Basketball_under_the_overpass_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "lanes": {
+   "title": "File:Starting line (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Starting_line_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "sprint": {
+   "title": "File:Tim Gouw 2016-03-14 (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tim_Gouw_2016-03-14_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "curve": {
+   "title": "File:Berlin, Deutschland (Unsplash sX9 SHIqH4w).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Berlin,_Deutschland_(Unsplash_sX9_SHIqH4w).jpg",
+   "licence": "CC0"
+  }
  }
 }

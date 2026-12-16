@@ -28,6 +28,7 @@ import {
   Geologica,
   Gloock,
   Hanken_Grotesk,
+  Instrument_Sans,
   Instrument_Serif,
   Inter,
   Italiana,
@@ -93,6 +94,7 @@ const limelight = Limelight({ weight: "400", variable: "--f-limelight", preload:
 const manrope = Manrope({ variable: "--f-manrope", preload: false });
 const martian = Martian_Mono({ variable: "--f-martian", preload: false });
 const michroma = Michroma({ weight: "400", variable: "--f-michroma", preload: false });
+const isans = Instrument_Sans({ variable: "--f-isans", preload: false });
 const newsreader = Newsreader({ style: ["normal", "italic"], variable: "--f-newsreader", preload: false });
 const oswald = Oswald({ variable: "--f-oswald", preload: false });
 const outfit = Outfit({ variable: "--f-outfit", preload: false });
@@ -135,6 +137,7 @@ export const fontVariables = [
   gloock,
   geist,
   hanken,
+  isans,
   instrument,
   inter,
   italiana,

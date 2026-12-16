@@ -77,7 +77,7 @@ export const categories: Category[] = [
     name: "Fashion & Beauty",
     note: "Shops where the product does the talking.",
     templates: [
-      t("kickfold", "Kickfold", "Sneaker drops", "Volt, street"),
+      t("kickfold", "Kickfold", "Sneaker drops", "White gallery, loud shoes"),
       t("maison-noor", "Maison Noor", "Fashion shop", "Editorial, crafted"),
       t("ila-and-ore", "Ila & Ore", "Jewellery", "Dark, delicate"),
       t("good-fade", "Good Fade", "Barber shop", "Poster, classic"),
