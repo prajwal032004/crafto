@@ -701,5 +701,12 @@
    "source": "https://commons.wikimedia.org/wiki/File:Berlin,_Deutschland_(Unsplash_sX9_SHIqH4w).jpg",
    "licence": "CC0"
   }
+ },
+ "karvane": {
+  "car": {
+   "title": "Car Concept, Khronos Group, after Unity Fan's free concept car 004 (CC0). Markings, materials and lighting changed, wing added",
+   "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+   "licence": "CC BY 4.0"
+  }
  }
 }

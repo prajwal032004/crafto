@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CategoryBar } from "@/components/CategoryBar";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { PremiumSection } from "@/components/PremiumSection";
 import { PillLink } from "@/components/PillLink";
 import { Reveal } from "@/components/Reveal";
 import { Tag } from "@/components/SectionHeading";
@@ -9,7 +10,7 @@ import { TemplateCard } from "@/components/TemplateCard";
 import { TemplateStrip } from "@/components/TemplateStrip";
 import { links } from "@/lib/config";
 import { templatesPage as copy } from "@/lib/content";
-import { categories } from "@/lib/templates/list";
+import { categories, premium } from "@/lib/templates/list";
 
 const title = "Templates | Tevanza";
 const image = {
@@ -60,7 +61,11 @@ export default function TemplatesPage() {
           />
         </section>
 
-        <CategoryBar categories={categories.map(({ id, name }) => ({ id, name }))} />
+        <CategoryBar
+          categories={[{ id: premium.id, name: "Premium 3D" }, ...categories.map(({ id, name }) => ({ id, name }))]}
+        />
+
+        <PremiumSection category={premium} body={copy.premium} />
 
         {categories.map(({ id, name, note, templates: [first, ...rest] }) => (
           <section

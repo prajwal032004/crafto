@@ -134,6 +134,16 @@ export const categories: Category[] = [
   },
 ];
 
-export const templates = categories.flatMap((c) => c.templates);
+/** Larger commissions with their own 3D work. Priced apart from the catalogue above. */
+export const premium: Category = {
+  id: "premium-3d",
+  name: "Premium 3D Experiences",
+  note: "Real models, real light, and a page that moves around them.",
+  templates: [
+    t("karvane", "Karvane", "Supercars", "Dark, cinematic"),
+  ],
+};
+
+export const templates = [...categories, premium].flatMap((c) => c.templates);
 
 export const findTemplate = (slug: unknown) => templates.find((x) => x.slug === slug);
