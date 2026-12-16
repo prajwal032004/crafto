@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { darkfield } from "./darkfield";
 import { fluxboard } from "./fluxboard";
+import { halflight } from "./halflight";
 import { hotelParasol } from "./hotel-parasol";
 import { maisonNoor } from "./maison-noor";
 import { palisadeSecurity } from "./palisade-security";
@@ -20,6 +21,7 @@ export const sites: Record<string, Site> = {
   "studio-ferro": studioFerro,
   "hotel-parasol": hotelParasol,
   "maison-noor": maisonNoor,
+  halflight,
   fluxboard,
   popsmith,
   parley,
