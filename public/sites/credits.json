@@ -732,6 +732,36 @@
    "title": "Elevation of the Western Ghats, SRTM by NASA and USGS, through Terrain Tiles",
    "source": "https://registry.opendata.aws/terrain-tiles/",
    "licence": "Public domain"
+  },
+  "city-bus": {
+   "title": "Generic Town Bus, by own.guest. Simplified, repainted and combined into one file",
+   "source": "https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd",
+   "licence": "CC BY 4.0"
+  },
+  "city-compact": {
+   "title": "Compact '07 Low poly model, by Daniel Zhabotinsky. Simplified, repainted and combined into one file",
+   "source": "https://sketchfab.com/3d-models/25c6874d173a4f6ca63e150bbd505686",
+   "licence": "CC BY 4.0"
+  },
+  "city-sedan": {
+   "title": "Canyon '75 Taxi Low poly model, by Daniel Zhabotinsky. Simplified, repainted and combined into one file",
+   "source": "https://sketchfab.com/3d-models/9e8f92a215784f3d8aaaaeab1bef54c4",
+   "licence": "CC BY 4.0"
+  },
+  "city-scooter": {
+   "title": "Vespa 50 Special, by AlessioPassera. Simplified, repainted and combined into one file",
+   "source": "https://sketchfab.com/3d-models/dcaddcc9fdb54ebe88785c425069044e",
+   "licence": "CC BY 4.0"
+  },
+  "city-cruiser": {
+   "title": "Motorcycle_80s, by Jorge Vazquez. Simplified, repainted and combined into one file",
+   "source": "https://sketchfab.com/3d-models/f623ab40922944f881caf38d057e5d9d",
+   "licence": "CC BY 4.0"
+  },
+  "city-moto": {
+   "title": "Red Motorcycle, by dgeraci. Simplified, repainted and combined into one file",
+   "source": "https://sketchfab.com/3d-models/622a6275e0154c92969795ea4d7ae7f0",
+   "licence": "CC BY 4.0"
   }
  },
  "long-sunday": {

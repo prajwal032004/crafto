@@ -100,6 +100,6 @@ export function raceUI({ root, box, read, progress, fail, signal }) {
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) pause(true); }, { threshold: 0.2 }).observe(area);
   dots = [0, 1, 2, 3, 4].map((i) => { const d = document.createElement("i"); if (!i) d.className = "me"; H.mini.append(d); return d; }); dots.reverse().forEach((d) => H.mini.append(d)); dots.reverse();
 
-  import("./race.js").then(async ({ game }) => { const made = await game(box, { signal, progress: loading, build, hud }); api = made; if (!api) return fail(); window.karvaneRace = api; await api.prepare(val("map"), opts()); loading(1); suit(); area.classList.remove("loading"); $("[data-startword]").textContent = "Start"; if (signal.aborted) return; paint(); colours(); box.dataset.three = "ready"; if (queued) start(); }).catch((e) => { console.error(e); fail(); });
+  import("./race.js").then(async ({ game }) => { const made = await game(box, { signal, progress: loading, build, hud }); api = made; if (!api) return fail(); window.karvaneRace = api; await api.prepare(val("map"), opts()); loading(1); suit(); area.classList.remove("loading"); $("[data-startword]").textContent = "Start"; if (signal.aborted) return; paint(); colours(); box.dataset.three = "ready"; if (queued) start(); setTimeout(() => !signal.aborted && !navigator.connection?.saveData && api.warm(), 600); }).catch((e) => { console.error(e); fail(); });
   area.classList.add("loading"); go("menu"); loading(0.02);
 }
