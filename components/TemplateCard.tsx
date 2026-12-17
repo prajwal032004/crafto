@@ -15,7 +15,7 @@ export function TemplateCard({ template, pages = 0, large = false }: { template:
           {[0, 1, 2].map((i) => (
             <i key={i} className="size-1.5 rounded-full bg-mist" />
           ))}
-          {pages > 1 && <span className="ml-auto text-[0.75rem] leading-none text-stone">{pages} pages</span>}
+          <span className="ml-auto text-[0.75rem] leading-none text-stone">{pages > 1 ? `${pages} pages` : "Homepage"}</span>
         </div>
         <div
           className={`template-window relative overflow-hidden bg-fog lg:aspect-auto lg:min-h-28 lg:grow ${
@@ -24,7 +24,7 @@ export function TemplateCard({ template, pages = 0, large = false }: { template:
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={preview(slug)}
+            src={`/templates-preview/${large ? "lead" : "card"}/${slug}.webp`}
             alt=""
             loading="lazy"
             decoding="async"
@@ -41,9 +41,8 @@ export function TemplateCard({ template, pages = 0, large = false }: { template:
             {name}
           </h3>
           <p className="mt-1 text-[0.9375rem] leading-[1.3] text-stone">
-            {industry}
-            {large && `. ${style}`}
-            {pages > 1 && <span className="sr-only">. {pages} pages</span>}
+            {industry}. {style}.
+            <span className="sr-only"> {pages > 1 ? `${pages} pages.` : "Homepage design."}</span>
           </p>
         </div>
         <span

@@ -28,7 +28,7 @@ export function CategoryBar({ categories }: Props) {
   return (
     <nav
       aria-label="Template categories"
-      className="sticky top-16 z-40 border-b border-ink/12 bg-canvas/90 backdrop-blur-[5px]"
+      className="sticky top-16 z-40 border-b border-ink/12 bg-canvas"
     >
       <ul
         ref={list}

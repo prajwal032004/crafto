@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { CategoryBar } from "@/components/CategoryBar";
 import { Footer } from "@/components/Footer";
@@ -7,17 +8,19 @@ import { PillLink } from "@/components/PillLink";
 import { Reveal } from "@/components/Reveal";
 import { Tag } from "@/components/SectionHeading";
 import { TemplateCard } from "@/components/TemplateCard";
-import { TemplateStrip } from "@/components/TemplateStrip";
+import { TemplateWall } from "@/components/TemplateWall";
 import { links } from "@/lib/config";
 import { templatesPage as copy } from "@/lib/content";
 import { pageCount } from "@/lib/sites";
-import { categories, findTemplate, premium, type Template } from "@/lib/templates/list";
+import { categories, premium } from "@/lib/templates/list";
 
-/** The opening row: finished sites that look nothing like each other. */
-const opening = [
-  "saffron-table", "darkfield", "popsmith", "studio-ferro", "kickfold", "maison-noor", "fluxboard", "hotel-parasol",
-  "halflight", "tiny-orchard",
-].map((slug) => findTemplate(slug) as Template);
+/** The wall behind the opening: finished sites that look nothing like each other. */
+const wall = [
+  ["darkfield", "popsmith", "maison-noor", "tillo", "studio-ferro"],
+  ["karvane", "saffron-table", "fluxboard", "hotel-parasol", "kickfold"],
+  ["tiny-orchard", "long-sunday", "palisade-security", "popsmith", "halflight"],
+  ["parley", "maison-noor", "karvane", "studio-ferro", "saffron-table"],
+];
 
 const title = "Templates | Tevanza";
 const image = {
@@ -43,29 +46,34 @@ export default function TemplatesPage() {
       <main id="top">
         <section
           data-tone="dark"
-          className="hero-sky flex flex-col overflow-clip pt-24 text-white lg:h-svh lg:min-h-[35rem]"
+          className="relative isolate flex min-h-[40rem] flex-col justify-center overflow-clip bg-[#0a0a0b] pt-28 pb-16 text-white lg:h-svh lg:min-h-[35rem] lg:pt-20 lg:pb-0"
         >
-          <div className="shell">
-            <Tag dark>{copy.eyebrow}</Tag>
-            <h1 className="display mt-4 text-[19vw] leading-[0.98] lg:text-[min(11.4vw,30svh,10.75rem)] lg:whitespace-nowrap">
-              <span className="sr-only">{copy.title}</span>
-              <span aria-hidden>
-                {copy.title.split(" ").map((word, i) => (
-                  <span key={word}>
-                    <span className="hero-word" style={{ "--i": i } as React.CSSProperties}>
-                      <span>{word}</span>
-                    </span>{" "}
-                  </span>
-                ))}
-              </span>
+          <TemplateWall rows={wall} />
+          <div className="shell relative">
+            <p className="hero-fade meta flex flex-wrap items-center gap-x-3 gap-y-2 text-white/85">
+              <span className="rounded-full border border-white/25 px-4 py-2">{copy.eyebrow}</span>
+              <ArrowRight aria-hidden size={16} className="text-ember" />
+              <span className="rounded-full border border-white/25 px-4 py-2">{copy.built}</span>
+            </p>
+            <h1
+              aria-label={copy.title}
+              className="display mt-7 max-w-[5em] text-[19vw] leading-[0.98] lg:mt-[3.5svh] lg:text-[min(11.5vw,23svh,13rem)]"
+            >
+              {copy.title.split(" ").map((word, i) => (
+                <span key={word} aria-hidden>
+                  <span className="hero-word" style={{ "--i": i } as React.CSSProperties}>
+                    <span>{word}</span>
+                  </span>{" "}
+                </span>
+              ))}
             </h1>
-            <p className="lede hero-fade mt-6 max-w-[46em] text-white/85 lg:mt-[3svh]">{copy.lead}</p>
+            <p className="lede hero-fade mt-6 max-w-[34em] text-white/90 lg:mt-[3svh]">{copy.lead}</p>
+            <div className="hero-fade mt-8 lg:mt-[4svh]">
+              <PillLink href={`#${premium.id}`} look="light">
+                See the templates
+              </PillLink>
+            </div>
           </div>
-          <TemplateStrip
-            rows={[opening]}
-            className="hero-fade mt-10 lg:mt-[4svh] lg:min-h-0 lg:grow"
-            windowClass="aspect-[16/11] h-44 lg:h-full lg:min-h-32"
-          />
         </section>
 
         <CategoryBar
@@ -85,7 +93,7 @@ export default function TemplatesPage() {
             id={id}
             data-fit
             aria-labelledby={`${id}-title`}
-            className="scroll-mt-[7.25rem] border-b border-ink/12 py-14 lg:flex lg:h-[calc(100svh-7.25rem)] lg:min-h-[34rem] lg:flex-col lg:py-[clamp(1rem,3svh,2.25rem)]"
+            className="scroll-mt-[7.25rem] border-b border-ink/12 py-14 lg:[content-visibility:auto] lg:[contain-intrinsic-size:auto_calc(100svh-7.25rem)] lg:flex lg:h-[calc(100svh-7.25rem)] lg:min-h-[34rem] lg:flex-col lg:py-[clamp(1rem,3svh,2.25rem)]"
           >
             <div className="shell lg:flex lg:min-h-0 lg:grow lg:flex-col">
               <Reveal>
@@ -133,7 +141,8 @@ export default function TemplatesPage() {
                 Discuss your project
               </PillLink>
             </div>
-            <p className="meta mt-9 text-white/65">{copy.note}</p>
+            <p className="mt-9 max-w-[40em] text-[1.0625rem] leading-[1.45] text-white/75">{copy.setup}</p>
+            <p className="meta mt-6 text-white/65">{copy.note}</p>
           </div>
         </section>
       </main>

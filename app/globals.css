@@ -151,6 +151,37 @@
   .hero-fade { animation: fade-up 0.8s var(--ease-weighted) 0.55s both; }
   .scroll-cue { animation: cue 2.6s var(--ease-weighted) 1.4s infinite both; }
 }
+/* The wall of websites behind the opening of the Templates page */
+.wall { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(10 10 11 / 0.95) 8%, rgb(10 10 11 / 0.84) 42%, rgb(10 10 11 / 0.3) 72%, rgb(10 10 11 / 0.12)),
+    linear-gradient(rgb(10 10 11 / 0.7), transparent 22%, transparent 74%, rgb(10 10 11 / 0.85));
+}
+.wall-slope {
+  --w: clamp(15rem, 31vw, 46rem);
+  --gap: clamp(0.75rem, 1.6vw, 2rem);
+  position: absolute;
+  top: 50%;
+  left: -25vw;
+  display: grid;
+  gap: var(--gap);
+  width: max-content;
+  transform-origin: 75vw 50%;
+  transform: translateY(-50%) rotate(-12deg);
+}
+.wall-row { display: flex; width: max-content; will-change: transform; animation: wall var(--pace) linear infinite; }
+.wall-row:nth-child(even) { animation-direction: reverse; margin-left: calc(var(--w) * -0.45); }
+.wall-row img { width: var(--w); height: auto; margin-right: var(--gap); border-radius: clamp(0.9rem, 1.7vw, 2rem); background: #1b1b1d; }
+.wall[data-resting] .wall-row { animation-play-state: paused; }
+@keyframes wall { to { transform: translateX(-50%); } }
+@media (max-width: 63.99rem) {
+  .wall::after { background: linear-gradient(rgb(10 10 11 / 0.82), rgb(10 10 11 / 0.66) 45%, rgb(10 10 11 / 0.9)); }
+}
+@media (prefers-reduced-motion: reduce) { .wall-row { animation: none; } }
 @keyframes rise { from { transform: translateY(102%); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
 @keyframes cue {

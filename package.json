@@ -4,6 +4,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "scripts": {
+    "cards": "node scripts/template-cards.mjs",
     "dev": "next dev",
     "build": "next build",
     "preview": "next start",
