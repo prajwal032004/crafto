@@ -10,7 +10,7 @@ const HOURS = [
   { t: 0.75, top: "#4f7092", mid: "#c9a58c", low: "#f7c489", sun: "#ffd9a0", power: 2.1, strips: 1.2, high: 0.16, floor: "#2b2827" },
   { t: 1, top: "#86a9c4", mid: "#cfd9dd", low: "#f1e9dd", sun: "#fff3dc", power: 2, strips: 0.5, high: 0.42, floor: "#4b4a48" },
 ];
-const hour = (t) => { t = Math.min(1, Math.max(0, t)); const i = Math.max(1, HOURS.findIndex((h) => h.t >= t)), a = HOURS[i - 1], b = HOURS[i], k = (t - a.t) / (b.t - a.t); const n = (f) => a[f] + (b[f] - a[f]) * k; return { top: mix(a.top, b.top, k), mid: mix(a.mid, b.mid, k), low: mix(a.low, b.low, k), sun: mix(a.sun, b.sun, k), floor: mix(a.floor, b.floor, k), power: n("power"), strips: n("strips"), high: n("high") }; };
+export const hour = (t) => { t = Math.min(1, Math.max(0, t)); const i = Math.max(1, HOURS.findIndex((h) => h.t >= t)), a = HOURS[i - 1], b = HOURS[i], k = (t - a.t) / (b.t - a.t); const n = (f) => a[f] + (b[f] - a[f]) * k; return { top: mix(a.top, b.top, k), mid: mix(a.mid, b.mid, k), low: mix(a.low, b.low, k), sun: mix(a.sun, b.sun, k), floor: mix(a.floor, b.floor, k), power: n("power"), strips: n("strips"), high: n("high") }; };
 export const clock = (t) => { const m = Math.round(280 + t * 180); return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; };
 
 export const PAINTS = { dawn: ["Dawn Red", "#8d0a08", 0.9, 0.3], night: ["Last Night", "#07090d", 0.85, 0.28], fog: ["Sea Fog", "#9aa3a6", 0.85, 0.34], salt: ["Salt", "#dedbd2", 0.1, 0.4], pine: ["Wet Pine", "#0c2f23", 0.85, 0.3], ember: ["Ember", "#c43c06", 0.75, 0.32], slate: ["Blue Hour", "#16304f", 0.9, 0.3], brass: ["First Light", "#a67a3a", 0.95, 0.34] };
@@ -20,11 +20,8 @@ export const CALIPERS = { red: ["Red", "#a50505"], yellow: ["Yellow", "#d09a00"]
 /** Camera places: yaw, pitch, distance, and the point looked at. Yaw 0 is straight in front of the car. */
 export const VIEWS = { hero: [0.62, 0.1, 7.2, 0, 0.62, 0], front: [0.02, 0.07, 6.8, 0, 0.6, 0.6], side: [Math.PI / 2, 0.06, 8.2, 0, 0.62, 0], rear: [2.62, 0.13, 6.6, 0, 0.72, -0.4], tail: [3.0, 0.12, 4.2, 0.1, 0.8, -1.8], wheel: [1.22, 0.03, 2.7, 0.95, 0.42, 1.45], top: [0.5, 1.12, 8, 0, 0.4, 0], cabin: [0.9, 0.5, 3.4, 0, 0.95, 0.25], lamp: [0.5, 0.1, 2.6, 0.6, 0.62, 1.9], open: [0.95, 0.24, 7.6, 0, 0.7, 0.1] };
 
-export async function garage(box, { signal, t = 0.2, view = "hero", progress, shift = [0, 0], floor = true } = {}) {
-  const S = stage(box, { signal, progress, fov: 30, exposure: 1.05 }); if (!S) return null;
-  const { scene, camera, renderer, small } = S;
-
-  const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { top: { value: C("#000") }, mid: { value: C("#000") }, low: { value: C("#000") }, sun: { value: C("#000") }, power: { value: 1 }, dir: { value: new THREE.Vector3(0, 0, -1) } },
+/** The painted sky: three bands of colour, the glow of the sun and two lines of hills. */
+export const dome = () => new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { top: { value: C("#000") }, mid: { value: C("#000") }, low: { value: C("#000") }, sun: { value: C("#000") }, power: { value: 1 }, dir: { value: new THREE.Vector3(0, 0, -1) } },
     vertexShader: "varying vec3 v;void main(){v=normalize((modelMatrix*vec4(position,0.)).xyz);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
     fragmentShader: `uniform vec3 top,mid,low,sun,dir;uniform float power;varying vec3 v;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
       float r1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(fract(sin(i*91.7)*437.5),fract(sin((i+1.)*91.7)*437.5),f);}float r(float x){return r1(x)*.65+r1(x*2.3)*.35;}
@@ -32,6 +29,21 @@ export async function garage(box, { signal, t = 0.2, view = "hero", progress, sh
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }` });
+
+/** The Corsa wing, on two swan necks. */
+export function wing() {
+  const carbon = new THREE.MeshPhysicalMaterial({ color: "#0a0b0c", metalness: 0.4, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.08 }), aero = new THREE.Group();
+  { const foil = new THREE.Shape(); foil.moveTo(0, 0); foil.bezierCurveTo(0.02, 0.05, 0.12, 0.055, 0.34, 0.012); foil.bezierCurveTo(0.2, 0.012, 0.1, -0.012, 0, 0); const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(foil, { depth: 1.86, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 2, curveSegments: 20 }), carbon); wing.rotation.y = Math.PI / 2; wing.position.set(-0.93, 1.2, -1.5); wing.rotation.order = "YXZ"; wing.rotation.z = 0.12; aero.add(wing);
+    for (const x of [-0.42, 0.42]) { const neck = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[x, 0.9, -1.5], [x, 1.1, -1.42], [x, 1.262, -1.52], [x, 1.248, -1.62]].map((p) => new THREE.Vector3(...p))), 24, 0.016, 8), carbon); aero.add(neck); }
+    for (const x of [-0.94, 0.94]) { const end = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.2, 0.4), carbon); end.position.set(x, 1.18, -1.67); aero.add(end); } aero.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+  return aero;
+}
+
+export async function garage(box, { signal, t = 0.2, view = "hero", progress, shift = [0, 0], floor = true } = {}) {
+  const S = stage(box, { signal, progress, fov: 30, exposure: 1.05 }); if (!S) return null;
+  const { scene, camera, renderer, small } = S;
+
+  const skyMat = dome();
   const sky = new THREE.Mesh(new THREE.SphereGeometry(150, 48, 32), skyMat); sky.renderOrder = 20; scene.add(sky);
 
   // What the paint sees: the same sky, and the long lamps of a tunnel mouth that fade as the day comes up.
@@ -74,10 +86,7 @@ export async function garage(box, { signal, t = 0.2, view = "hero", progress, sh
   by.Disc.roughness = 0.4; if (by.Tiretread) by.Tiretread.color.set("#0c0c0d");
 
   // The Corsa: a wing on two swan necks, a splitter, and a car that sits lower.
-  const carbon = new THREE.MeshPhysicalMaterial({ color: "#0a0b0c", metalness: 0.4, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.08 }), aero = new THREE.Group();
-  { const foil = new THREE.Shape(); foil.moveTo(0, 0); foil.bezierCurveTo(0.02, 0.05, 0.12, 0.055, 0.34, 0.012); foil.bezierCurveTo(0.2, 0.012, 0.1, -0.012, 0, 0); const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(foil, { depth: 1.86, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 2, curveSegments: 20 }), carbon); wing.rotation.y = Math.PI / 2; wing.position.set(-0.93, 1.2, -1.5); wing.rotation.order = "YXZ"; wing.rotation.z = 0.12; aero.add(wing);
-    for (const x of [-0.42, 0.42]) { const neck = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[x, 0.9, -1.5], [x, 1.1, -1.42], [x, 1.262, -1.52], [x, 1.248, -1.62]].map((p) => new THREE.Vector3(...p))), 24, 0.016, 8), carbon); aero.add(neck); }
-    for (const x of [-0.94, 0.94]) { const end = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.2, 0.4), carbon); end.position.set(x, 1.18, -1.67); aero.add(end); } aero.traverse((o) => { if (o.isMesh) o.castShadow = true; }); }
+  const aero = wing();
   aero.visible = false; scene.add(aero);
   if (mirror) {
     // The reflection is blurred by the road, so the whole reflected car shares one small shader. Reflecting the real

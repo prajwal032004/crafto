@@ -707,6 +707,21 @@
    "title": "Car Concept, Khronos Group, after Unity Fan's free concept car 004 (CC0). Markings, materials and lighting changed, wing added",
    "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
    "licence": "CC BY 4.0"
+  },
+  "trees": {
+   "title": "Trees grown with EZ-Tree by Daniel Greenheck",
+   "source": "https://github.com/dgreenheck/ez-tree",
+   "licence": "MIT"
+  },
+  "sky-ground": {
+   "title": "Skies, rock and ground photographs, Poly Haven",
+   "source": "https://polyhaven.com",
+   "licence": "CC0"
+  },
+  "relief": {
+   "title": "Elevation of the Maroon Bells, U.S. Geological Survey, through Terrain Tiles",
+   "source": "https://registry.opendata.aws/terrain-tiles/",
+   "licence": "Public domain"
   }
  },
  "long-sunday": {

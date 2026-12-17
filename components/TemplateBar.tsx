@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect } from "react";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { links, site } from "@/lib/config";
 import type { Template } from "@/lib/templates/list";
@@ -11,21 +8,8 @@ const page = (t: Template) => `${links.templates}${t.slug}/`;
 
 type Props = { template: Template; previous: Template; next: Template };
 
-/** Slim bar above a concept website: back, browse, and ask for this style. */
+/** Slim bar above a concept website: back, browse, and ask for this style. The keyboard belongs to the website below. */
 export function TemplateBar({ template, previous, next }: Props) {
-  useEffect(() => {
-    const keys = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      // Arrow keys belong to the choices and scrolling rails when those have focus.
-      if ((event.target as HTMLElement).closest("input, [role='group']")) return;
-      if (event.key === "Escape") window.location.href = links.templates;
-      if (event.key === "ArrowLeft") window.location.href = page(previous);
-      if (event.key === "ArrowRight") window.location.href = page(next);
-    };
-    document.addEventListener("keydown", keys);
-    return () => document.removeEventListener("keydown", keys);
-  }, [previous, next]);
-
   return (
     <header className="meta sticky top-0 z-50 flex h-[3.375rem] items-center gap-1.5 bg-onyx px-3 text-white">
       <a

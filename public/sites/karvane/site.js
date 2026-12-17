@@ -24,12 +24,14 @@ export function controls({ root, page, signal }) {
   on(menu, "click", () => open(!kv.classList.contains("menu"))); on(root, "keydown", (e) => { if (e.key === "Escape" && kv.classList.contains("menu")) { open(false); menu.focus(); } }); signal.addEventListener("abort", () => { document.documentElement.style.overflow = ""; });
   const now = $("[data-now]"); const wall = () => { now.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); };
   const tint = (id) => { const c = $(`.paints [value="${id}"]`)?.parentElement.style.getPropertyValue("--c"); if (c) kv.style.setProperty("--paint", c); };
-  const read = () => { try { return JSON.parse(sessionStorage.getItem(key)) || {}; } catch { return {}; } }, save = (v) => { try { sessionStorage.setItem(key, JSON.stringify({ ...read(), ...v })); } catch { /* private window */ } };
+  const read = () => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } }, save = (v) => { try { localStorage.setItem(key, JSON.stringify({ ...read(), ...v })); } catch { /* private window */ } };
   const bar = $(".kv-nav"), lightly = all(".roads, .quiet, .line, .every, .stop, .kept, .lines"); let y0 = scrollY; const top = () => { const y = scrollY, st = $(".story, .line, .build"), inside = st && st.getBoundingClientRect().bottom > innerHeight * 0.4; bar.classList.toggle("up", !inside && y > y0 && y > 120); bar.classList.toggle("dark", lightly.some((s) => { const r = s.getBoundingClientRect(); return r.top < 90 && r.bottom > 90; })); y0 = y; }; on(window, "scroll", top, { passive: true }); top();
-  const box = $("[data-stage]"), load = $("[data-load]"), lib = box && import("/sites/karvane/car.js");
+  const box = $("[data-stage]"), load = $("[data-load]"), lib = box && page !== "race" && import("/sites/karvane/car.js");
   const progress = (k) => { const n = Math.round(k * 100); if (n > +load.textContent) load.textContent = n; };
   const fail = () => { box.dataset.three = "none"; };
   if (!box || page === "car") wall();
+
+  if (page === "race") import("/sites/karvane/race-ui.js").then(({ raceUI }) => raceUI({ root, box, read, progress, fail, signal })).catch(fail);
 
   if (page === "home" || page === "technology") lib.then(async ({ garage, VIEWS, PAINTS, clock }) => {
     const story = $("[data-story]"), blocks = all("[data-shot]"), shots = blocks.map((b) => { const s = SHOTS[b.dataset.shot]; return { ...s, v: Array.isArray(s.v) ? s.v : VIEWS[s.v] }; });
