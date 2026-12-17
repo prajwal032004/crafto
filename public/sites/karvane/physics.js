@@ -61,7 +61,7 @@ export function makeCar(kind = "one") {
 export function put(c, T, i, off) { i = T.I(i); c.idx = i; c.x = T.x[i] + T.nx[i] * off; c.z = T.z[i] + T.nz[i] * off; c.y = T.y[i]; c.h = Math.atan2(T.tx[i], T.tz[i]); c.vx = c.vz = c.r = c.steer = c.ax = c.ay = c.fwd = c.side = c.speed = 0; c.off = off; }
 
 /** The most the wheels are ever turned: just enough to use all of the tyre, at any speed, and never so much that it slides wide. */
-const lockAt = (c, v) => clamp((BASE * c.k.grip * G) / Math.max(v * v, 1) + 0.115, 0.1, 0.56);
+const lockAt = (c, v) => clamp((BASE * c.k.grip * G) / Math.max(v * v, 1) + 0.145, 0.145, 0.58);
 
 /**
  * Your hands. Nothing here knows where the road goes: the car turns when you turn it and only then.
@@ -69,11 +69,11 @@ const lockAt = (c, v) => clamp((BASE * c.k.grip * G) / Math.max(v * v, 1) + 0.11
  * a small correction and a held key a proper corner. What you ask for is a rate of turn, up to what the tyres can give at that speed.
  */
 export function hands(c, T, dt) {
-  const w = c.want, o = c.in, v = Math.max(c.fwd, 0); Object.assign(o, w); /* the brake always wins, even with the other pedal still down */ if (o.brake > 0.05) o.gas = 0; const fast = clamp(v / 75, 0, 1), now = c.hold ?? 0, back = Math.abs(w.steer) < Math.abs(now) || w.steer * now < 0, rate = w.smooth ? 14 : back ? 8.5 - fast * 1.5 : 5 - fast * 2; c.hold = now + clamp(w.steer - now, -rate * dt, rate * dt);
-  const bite = c.hold * (0.55 + 0.45 * Math.abs(c.hold)), k = clamp((v - 7) / 9, 0, 1); if (c.fwd < 0 || w.hand) { o.steer = c.hold; }
-  else { const air = (0.5 * RHO * c.k.lift * v * v) / c.k.mass, most = ((c.k.grip * 1.02 * (G + air)) / Math.max(v, 6)) * (1 - 0.25 * c.grass) * (w.brake ? 0.86 : 1), turn = bite * most, slip = Math.atan2(c.side, Math.max(v, 5));
+  const w = c.want, o = c.in, v = Math.max(c.fwd, 0); Object.assign(o, w); /* the brake always wins, even with the other pedal still down */ if (o.brake > 0.05) o.gas = 0; const fast = clamp(v / 75, 0, 1), now = c.hold ?? 0, back = Math.abs(w.steer) < Math.abs(now) || w.steer * now < 0, rate = w.smooth ? 16 : back ? 13 - fast * 2 : 10.5 - fast * 2.5; c.hold = now + clamp(w.steer - now, -rate * dt, rate * dt);
+  const bite = c.hold * (0.72 + 0.28 * Math.abs(c.hold)), k = clamp((v - 7) / 9, 0, 1); if (c.fwd < 0 || w.hand) { o.steer = c.hold; }
+  else { const air = (0.5 * RHO * c.k.lift * v * v) / c.k.mass, grip = c.k.grip * (c.soft ? 1.26 : 1.02), most = ((grip * (G + air)) / Math.max(v, 6)) * (1 - 0.22 * c.grass) * (w.brake ? 0.92 : 1), turn = bite * most, slip = Math.atan2(c.side, Math.max(v, 5));
     // Catch a slide the way a good driver would, and unwind in time so that the car does not swing back
-    const ask = Math.atan((turn * (BASE + 0.0016 * v * v)) / Math.max(v, 4)) + (turn - c.r) * 0.05 + (Math.abs(slip) > 0.1 ? (slip - Math.sign(slip) * 0.1) * 0.8 : 0); o.steer = clamp(lerp(c.hold, ask / lockAt(c, v), k), -1, 1); }
+    const ask = Math.atan((turn * (BASE + 0.8 + 0.0009 * v * v)) / Math.max(v, 4)) + (turn - c.r) * 0.06 + (Math.abs(slip) > 0.16 ? (slip - Math.sign(slip) * 0.16) * 0.65 : 0); o.steer = clamp(lerp(c.hold, ask / lockAt(c, v), k), -1, 1); }
   if (!c.aid) return;
   // Braking help, a separate switch: only when the corner ahead cannot be made at this speed
   const n = c.idx, top = Math.min(T.pace[T.I(n + 2)], T.pace[T.I(n + 2 + Math.round((v * 0.2) / T.ds))]) * (0.95 - 0.1 * c.grass), e = v - top; if (e > 0) { o.gas *= clamp(1 - e / 2.5, 0, 1); if (e > 1) o.brake = Math.max(o.brake, clamp((e - 1) * 0.2, 0, 0.95)); }
@@ -82,23 +82,23 @@ export function hands(c, T, dt) {
 export function drive(c, T, dt, help = 0) {
   const { k } = c, m = k.mass, sh = Math.sin(c.h), ch = Math.cos(c.h); let f = c.vx * sh + c.vz * ch, s = c.vx * ch - c.vz * sh; const v = Math.abs(f), input = c.in;
   // Steering turns less the faster you go, as hands do, but always enough to catch a slide.
-  const catchIt = clamp(Math.abs(Math.atan2(s, Math.max(v, 4))) - 0.06, 0, 0.5), top0 = lockAt(c, v), lock = top0 + catchIt * 0.9, want = input.steer * lock, easing = Math.abs(want) < Math.abs(c.steer) || want * c.steer < 0, rate = (c.want ? top0 / 0.05 : easing ? 5.5 : 2.9) * dt; c.steer += clamp(want - c.steer, -rate, rate);
+  const catchIt = clamp(Math.abs(Math.atan2(s, Math.max(v, 4))) - 0.06, 0, 0.5), top0 = lockAt(c, v), lock = top0 + catchIt * 0.9, want = input.steer * lock, easing = Math.abs(want) < Math.abs(c.steer) || want * c.steer < 0, rate = (c.want ? top0 / 0.045 : easing ? 5.5 : 2.9) * dt; c.steer += clamp(want - c.steer, -rate, rate);
   const dir = f >= -0.5 ? 1 : -1, low = Math.max(v, 3.2), aF = Math.atan2(s + FRONT * c.r, low) - c.steer * dir, aR = Math.atan2(s - REAR * c.r, low);
   const down = 0.5 * RHO * k.lift * v * v, W = m * G + down, move = (m * c.ax * HIGH) / BASE, nF = Math.max(500, (W * REAR) / BASE - move), nR = Math.max(500, (W * FRONT) / BASE + move);
-  const out = Math.abs(c.off) - HALF; c.grass = T.free ? T.rough(c.x, c.z, c) : clamp(out / 1.4, 0, 1); const mu = k.grip * (c.soft ? 1.1 : 1) * (1 - (c.soft ? 0.25 : 0.42) * c.grass);
+  const out = Math.abs(c.off) - HALF; c.grass = T.free ? T.rough(c.x, c.z, c) : clamp(out / 1.4, 0, 1); const mu = k.grip * (c.soft ? 1.26 : 1) * (1 - (c.soft ? 0.22 : 0.42) * c.grass);
   // Pedals
   let pull = 0, stopF = 0, stopR = 0; const back = input.brake > 0 && f < 1.2 && !input.gas;
   if (back) pull = f > -11 ? -m * (c.want ? 6.5 : 4.5) * input.brake : 0; else { if (input.gas) pull = f < 87 ? input.gas * Math.min(k.power / Math.max(v, 12), m * 11.5) : 0; const b = input.brake * m * 14.5; stopF = b * 0.62; stopR = b * 0.38; }
   // Traction control: the engine only gets the grip that the corner has left over.
   if (help && !input.hand && pull > 0) { const lat = Math.abs(Math.sin(1.38 * Math.atan(12.5 * aR))); pull = Math.min(pull, mu * nR * Math.max(0.3, Math.sqrt(Math.max(0, 1 - lat * lat)))); }
   const roomR = mu * nR, grab = help ? 0.93 : 0.98; c.spin = clamp(Math.abs(pull) / roomR - grab, 0, 1) * (f < 40 ? 1 : 0); let xR = clamp(pull, -roomR * grab, roomR * grab), xF = 0; const still = clamp(v / 1.5, 0, 1) * Math.sign(f || 1);
-  xF -= Math.min(stopF, mu * nF * (help ? 0.95 - 0.3 * Math.abs(input.steer) : 0.95)) * still; xR -= Math.min(stopR, mu * nR * (help ? 0.85 * Math.max(0.15, 1 - Math.abs(Math.sin(1.38 * Math.atan(12.5 * aR)))) : 0.92)) * still; if (input.hand) xR = -mu * nR * 0.75 * still;
+  xF -= Math.min(stopF, mu * nF * (help ? 0.95 - 0.35 * Math.abs(input.steer) : 0.95)) * still; xR -= Math.min(stopR, mu * nR * (help ? 0.85 * Math.max(0.15, 1 - Math.abs(Math.sin(1.38 * Math.atan(12.5 * aR)))) : 0.92)) * still; if (input.hand) xR = -mu * nR * 0.75 * still;
   const leftF = Math.sqrt(Math.max(0.08, 1 - (xF / (mu * nF)) ** 2)), leftR = input.hand ? 0.42 : Math.sqrt(Math.max(help ? 0.3 : 0.16, 1 - (xR / (mu * nR)) ** 2));
-  const yF = -mu * nF * leftF * Math.sin(1.42 * Math.atan(9.5 * aF)), yR = -mu * nR * (help && !input.hand ? 1.12 : 1) * leftR * Math.sin(1.38 * Math.atan(12.5 * aR));
+  const yF = -mu * nF * leftF * Math.sin(1.42 * Math.atan(10.5 * aF)), yR = -mu * nR * (help && !input.hand ? 1.05 : 1) * leftR * Math.sin(1.38 * Math.atan(12.5 * aR));
   const air = 0.5 * RHO * k.cda * f * v, roll = (0.012 * W + c.grass * (1500 + 75 * v)) * still, cs = Math.cos(c.steer), sn = Math.sin(c.steer);
   /* your own car has bigger brakes than the tyres would allow, and slows when you lift off; neither takes grip from the corner */ const extra = c.want && !back ? m * (input.brake * 7.5 + (input.gas || input.brake ? 0 : 1.3)) * still : 0, fx = xF * cs - yF * sn * dir + xR - air - roll - extra - m * G * c.slope, fy = yF * cs + xF * sn + yR; let turn = FRONT * (yF * cs + xF * sn) - REAR * yR;
   // Stability: a quiet hand on the car's shoulder, never when you ask for a slide.
-  if (help && !input.hand && v > 6) { const top = (mu * G * 1.06) / v, ask = clamp((f * Math.tan(c.steer)) / (BASE + 0.0016 * f * f), -top, top); turn -= clamp((c.r - ask) * c.inertia * 4.2 * help, -15000, 15000); }
+  if (help && !input.hand && v > 6) { const top = (mu * (W / m) * 1.12) / v, ask = clamp((f * Math.tan(c.steer)) / (BASE + 0.8 + 0.0009 * f * f), -top, top); turn -= clamp((c.r - ask) * c.inertia * 4.2 * help, -15000, 15000); }
   turn -= c.r * c.inertia * 0.25;
   c.ax = lerp(c.ax, fx / m, 0.2); c.ay = lerp(c.ay, fy / m, 0.2); f += (fx / m + s * c.r) * dt; s += (fy / m - f * c.r) * dt; c.r += (turn / c.inertia) * dt;
   if (v < 3) { const q = 1 - v / 3, ask = (f * Math.tan(c.steer)) / BASE; c.r = lerp(c.r, ask, q * 0.5); s *= 1 - q * 0.2; if (!input.gas && !back && v < (input.brake ? 1 : 0.35)) f *= 0.8; }
