@@ -3,6 +3,15 @@ import { site } from "@/lib/config";
 import { hero } from "@/lib/content";
 import { HeroMonitor } from "./HeroMonitor";
 import { Tag } from "./SectionHeading";
+import { TemplateWall } from "./TemplateWall";
+
+/** The wall behind the opening: finished templates drifting softly beneath the studio monitor. */
+const wall = [
+  ["karvane", "saffron-table", "darkfield", "popsmith", "maison-noor", "tillo"],
+  ["studio-ferro", "fluxboard", "hotel-parasol", "kickfold", "halflight", "velvet-hour"],
+  ["aster-residences", "parley", "long-sunday", "northbound", "palisade-security", "torque-foundry"],
+  ["tiny-orchard", "bytehook", "sunfold", "maison-noor", "karvane", "saffron-table"],
+];
 
 /** The tagline: two lines on wide screens, three on phones. */
 const chunks = [
@@ -14,8 +23,9 @@ const chunks = [
 
 export function HeroSection() {
   return (
-    <section data-tone="dark" className="hero-sky relative overflow-clip text-white">
-      <div className="mx-auto grid w-full max-w-[110rem] grid-cols-[minmax(0,1fr)] justify-items-center px-[clamp(1rem,3.4vw,3rem)] pt-20 lg:min-h-svh lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10">
+    <section data-tone="dark" className="hero-sky hero-sky-wall relative isolate overflow-clip text-white">
+      <TemplateWall rows={wall} className="wall-hero" />
+      <div className="relative z-10 mx-auto grid w-full max-w-[110rem] grid-cols-[minmax(0,1fr)] justify-items-center px-[clamp(1rem,3.4vw,3rem)] pt-20 lg:min-h-svh lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10">
         <div className="hero-fade mb-5 flex flex-col items-start gap-4 lg:col-start-1 lg:row-start-2 lg:mb-0 lg:mt-[15svh] lg:justify-self-start">
           <Tag dark>{hero.eyebrow}</Tag>
           <p className="meta flex items-center gap-2 text-white max-lg:hidden">

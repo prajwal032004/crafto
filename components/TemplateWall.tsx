@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** Tilted rows of finished websites behind the opening, drifting along the slope. Only CSS moves them, and only while they are on screen. */
-export function TemplateWall({ rows }: { rows: string[][] }) {
+export function TemplateWall({ rows, className = "" }: { rows: string[][]; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export function TemplateWall({ rows }: { rows: string[][] }) {
   }, []);
 
   return (
-    <div ref={root} aria-hidden className="wall">
+    <div ref={root} aria-hidden className={`wall ${className}`.trim()}>
       <div className="wall-slope">
         {rows.map((row, r) => (
           <div key={r} className="wall-row" style={{ "--pace": `${[96, 78, 110, 88][r % 4]}s` } as React.CSSProperties}>
