@@ -3,6 +3,7 @@
  * Every car, yours included, runs through the same model: weight that moves, tyres that let go, air that pushes back.
  * Plan view is x and z. Heading 0 looks along +z, and a positive angle turns left.
  */
+import { kerbside } from "./town.js";
 const G = 9.81, RHO = 1.2, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -16,6 +17,8 @@ export const MAPS = {
     [0, -210, 0], [0, -110, 0], [0, 0, 0], [0, 110, 0], [0, 205, 0], [22, 262, 0], [80, 278, 0], [134, 250, 0], [148, 190, 0], [146, 122, 0.4], [176, 76, 1.4], [236, 70, 2.6], [296, 84, 3], [346, 60, 2.4], [358, 4, 1.2], [350, -70, 0.3],
     [352, -150, 0], [336, -214, 0], [282, -236, 0], [228, -214, 0], [196, -166, 0], [146, -152, 0], [112, -190, 0], [104, -254, 0], [66, -292, 0], [22, -270, 0]] },
 };
+/** Not a circuit: a whole town to drive around in. */
+MAPS.city = { name: "TEVANZA City", free: true, points: [] };
 export const HALF = 7, EDGE = 12.5, STEP = 2;
 
 export function circuit(id = "hill") {
@@ -82,7 +85,7 @@ export function drive(c, T, dt, help = 0) {
   const catchIt = clamp(Math.abs(Math.atan2(s, Math.max(v, 4))) - 0.06, 0, 0.5), top0 = lockAt(c, v), lock = top0 + catchIt * 0.9, want = input.steer * lock, easing = Math.abs(want) < Math.abs(c.steer) || want * c.steer < 0, rate = (c.want ? top0 / 0.05 : easing ? 5.5 : 2.9) * dt; c.steer += clamp(want - c.steer, -rate, rate);
   const dir = f >= -0.5 ? 1 : -1, low = Math.max(v, 3.2), aF = Math.atan2(s + FRONT * c.r, low) - c.steer * dir, aR = Math.atan2(s - REAR * c.r, low);
   const down = 0.5 * RHO * k.lift * v * v, W = m * G + down, move = (m * c.ax * HIGH) / BASE, nF = Math.max(500, (W * REAR) / BASE - move), nR = Math.max(500, (W * FRONT) / BASE + move);
-  const out = Math.abs(c.off) - HALF; c.grass = clamp(out / 1.4, 0, 1); const mu = k.grip * (c.soft ? 1.1 : 1) * (1 - (c.soft ? 0.25 : 0.42) * c.grass);
+  const out = Math.abs(c.off) - HALF; c.grass = T.free ? T.rough(c.x, c.z, c) : clamp(out / 1.4, 0, 1); const mu = k.grip * (c.soft ? 1.1 : 1) * (1 - (c.soft ? 0.25 : 0.42) * c.grass);
   // Pedals
   let pull = 0, stopF = 0, stopR = 0; const back = input.brake > 0 && f < 1.2 && !input.gas;
   if (back) pull = f > -11 ? -m * 4.5 * input.brake : 0; else { if (input.gas) pull = f < 87 ? input.gas * Math.min(k.power / Math.max(v, 12), m * 11.5) : 0; const b = input.brake * m * 14.5; stopF = b * 0.62; stopR = b * 0.38; }
@@ -101,6 +104,7 @@ export function drive(c, T, dt, help = 0) {
   if (v < 3) { const q = 1 - v / 3, ask = (f * Math.tan(c.steer)) / BASE; c.r = lerp(c.r, ask, q * 0.5); s *= 1 - q * 0.2; if (!input.gas && !back && v < 0.35) f *= 0.9; }
   c.h = wrap(c.h + c.r * dt); const s2 = Math.sin(c.h), c2 = Math.cos(c.h); c.vx = f * s2 + s * c2; c.vz = f * c2 - s * s2; c.x += c.vx * dt; c.z += c.vz * dt;
   c.fwd = f; c.side = s; c.speed = Math.hypot(f, s); c.slipF = Math.abs(aF) * clamp(v / 6, 0, 1); c.slipR = (Math.abs(aR) + c.spin * 0.5 + (input.hand ? 0.4 : 0)) * clamp(v / 6, 0, 1) + c.spin * 0.25; c.wheel += ((input.hand ? 0 : f) / 0.375) * dt;
+  if (T.free) { T.ground(c, s2, c2); return; }
   const was = c.idx; c.idx = T.find(c.x, c.z, c.idx); const p = T.place(c.x, c.z, c.idx); c.off = p.off; c.along = p.along; let step = c.idx - was; if (step > T.N / 2) step -= T.N; if (step < -T.N / 2) step += T.N; c.done += step;
   const i = c.idx, a = T.I(i - 2), b = T.I(i + 2), up = (T.y[b] - T.y[a]) / (4 * T.ds); c.slope = up * (s2 * T.tx[i] + c2 * T.tz[i]); c.y = T.height(i, c.along); c.wrong = s2 * T.tx[i] + c2 * T.tz[i] < -0.3 && f > 4 ? c.wrong + dt : 0;
 }
@@ -130,6 +134,15 @@ function bump(a, b, hit) {
   push(a, px, pz, -(nx * j + tx * jt), -(nz * j + tz * jt)); push(b, px, pz, nx * j + tx * jt, nz * j + tz * jt); hit({ a, b, x: px, z: pz, nx, nz, hard: -vn, rub: Math.abs(vt) });
 }
 
+/** Walls, trunks and posts in the city. */
+function walls(c, T, hit) {
+  T.solid(c, LONG, WIDE, (px, pz, nx, nz, deep, what) => {
+    c.x += nx * deep; c.z += nz * deep; const [ux, uz] = speedAt(c, px, pz), vn = ux * nx + uz * nz; if (vn >= 0) return;
+    const rx = px - c.x, rz = pz - c.z, lever = rz * nx - rx * nz, j = (-1.25 * vn) / (1 / c.k.mass + (lever * lever) / c.inertia), tx = -nz, tz = nx, vt = ux * tx + uz * tz, jt = clamp(-vt * c.k.mass * 0.35, -0.22 * j, 0.22 * j), r0 = c.r;
+    push(c, px, pz, nx * j + tx * jt, nz * j + tz * jt); c.r = lerp(r0, c.r, 0.45); hit({ a: c, x: px, z: pz, nx, nz, hard: -vn, rub: Math.abs(vt), rail: true, what });
+  });
+}
+
 /* ---------- Drivers ---------- */
 export function think(c, T, all, dt, boost = 1) {
   const d = (c.mind ??= { lane: 0, skill: 0.95, habit: 0, patience: 0 }), v = Math.max(c.fwd, 0), I = T.I; let lane = d.habit, hold = Infinity;
@@ -152,6 +165,45 @@ export function race(T, { kinds, laps = 2, level = 1, auto = false, seed = 1, ai
     for (const c of cars) rails(c, T, hit); for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++) bump(cars[i], cars[j], hit);
     for (const c of cars) { const lap = Math.floor(c.done / T.N); if (lap > c.lap && !c.finish) { const t = R.time - c.lapAt; c.lap = lap; c.times.push(t); c.lapAt = R.time; c.best = c.best ? Math.min(c.best, t) : t; R.onlap?.(c, t); if (lap >= laps) { c.finish = R.time; R.onfinish?.(c); } } if (c !== me || R.auto) { c.stuck = c.speed < 2.2 && !c.finish ? c.stuck + dt : 0; if (c.stuck > 2.6 || c.wrong > 2.2) reset(c); } }
     R.order = [...cars].sort((a, b) => (a.finish && b.finish ? a.finish - b.finish : b.finish ? 1 : a.finish ? -1 : b.done - a.done || b.along - a.along));
+  };
+  return R;
+}
+
+/* ---------- No race at all ---------- */
+/** A city to drive around in. The other four are out for a drive as well, on the left and in no hurry. */
+export function roam(T, { kinds, auto = false, hit = () => {} }) {
+  const cars = kinds.map(makeCar), me = cars[0], R = { T, cars, me, laps: Infinity, time: 0, state: "race", order: cars, auto, free: true, met: new Set() };
+  const home = (c, i) => { const L = T.loops[i - 1], at = L.I(Math.round(L.N * (0.18 + i * 0.17))); c.li = at; c.x = L.x[at] + L.nx[at] * 1.85; c.z = L.z[at] + L.nz[at] * 1.85; c.h = Math.atan2(L.tx[at], L.tz[at]); c.vx = c.vz = c.r = 0; c.y = T.height(c.x, c.z) + 0.05; c.stuck = 0; c.hurt = 0; };
+  cars.forEach((c, i) => { c.id = i; c.idx = 0; c.tilt = 0; c.mind = { lane: 0, habit: 0, side: 1, skill: 1 }; if (i) home(c, i); else { const r = T.roads[1]; c.h = 0; kerbside(c, T, r.from + 26); c.h = Math.atan2(T.tx[c.idx], T.tz[c.idx]); const q = c.idx; c.x = T.x[q] + T.nx[q] * 2; c.z = T.z[q] + T.nz[q] * 2; c.y = T.height(c.x, c.z) + 0.05; } });
+  /* Buses keep to a timetable rather than to physics: along their route, round the bends slowly, and a pause at every stop */
+  const buses = [[4, 0.02], [4, 0.5], [2, 0.6], [0, 0.35], [5, 0.12], [5, 0.62]].map(([l, at], id) => { const L = T.loops[l]; return { id, L, s: L.len * at, v: 6, rest: 0, next: 240, held: 0, x: 0, z: 0, h: 0, y: 0, slope: 0, roll: 0, box: { x: 0, z: 0, w: 1.3, d: 5.25, c: 1, s: 0, what: "bus" } }; }), spot = (L, s, o = 1.85) => { const f = (((s / L.ds) % L.N) + L.N) % L.N, i = Math.floor(f) % L.N, j = (i + 1) % L.N, k = f - Math.floor(f); return [lerp(L.x[i] + L.nx[i] * o, L.x[j] + L.nx[j] * o, k), lerp(L.z[i] + L.nz[i] * o, L.z[j] + L.nz[j] * o, k)]; };
+  const park = (b) => { const a = spot(b.L, b.s + 3), e = spot(b.L, b.s - 3), ya = T.height(a[0], a[1]), ye = T.height(e[0], e[1]); b.x = (a[0] + e[0]) / 2; b.z = (a[1] + e[1]) / 2; b.h = Math.atan2(a[0] - e[0], a[1] - e[1]); b.y = (ya + ye) / 2 + 0.05; b.slope = (ya - ye) / 6; Object.assign(b.box, { x: b.x, z: b.z, c: Math.cos(b.h), s: -Math.sin(b.h) }); };
+  const ride = (b, dt) => { const L = b.L, i = L.I(Math.round((b.s + 3 + b.v * 1.2) / L.ds)); let aim = Math.min(10.5, L.pace[i] * 0.74), s = Math.sin(b.h), k = Math.cos(b.h), why = null; for (const o of cars.concat(buses)) { if (o === b) continue; const a = (o.x - b.x) * s + (o.z - b.z) * k, e = Math.abs((o.x - b.x) * k - (o.z - b.z) * s), meets = Math.cos(o.h - b.h) < -0.3; if (a > 2 && a < 10 + b.v * 1.5 + (o.box ? 5 : 0) && e < (meets ? 1.5 : 2.4)) { aim = 0; why = o; } } for (const g of T.gates) { const a = (g.x - b.x) * s + (g.z - b.z) * k; if (a > 0 && a < 12 && g.a < 0.9 && Math.hypot(g.x - b.x, g.z - b.z) < 13) aim = 0; }
+    if (why && b.v < 0.4) b.held += dt; else if (!why) b.held = Math.max(0, b.held - dt); if (why && why !== me && b.held > 7) { aim = 3; if (b.held > 11) b.held = 0; } if (b.rest > 0) { b.rest -= dt; aim = 0; } else if ((b.next -= b.v * dt) < 0) { b.rest = 4.5; b.next = 260 + b.id * 30; } const was = b.v; b.v = Math.max(0, b.v + clamp(aim - b.v, -4.2 * dt, 1.3 * dt)); b.slow = was > b.v + 0.001 || b.v < 0.2; b.s = (b.s + b.v * dt) % L.len; b.roll += b.v * dt; b.px = b.x; b.pz = b.z; b.py = b.y; b.ph = b.h; park(b); };
+  buses.forEach((b) => { park(b); b.px = b.x; b.pz = b.z; b.py = b.y; b.ph = b.h; }); T.movers = T.movers.filter((m) => m.what !== "bus").concat(buses.map((b) => b.box)); T.buses = R.buses = buses; for (const g of T.gates) { g.a = g.want = 0; T.swing(g); }
+  if (auto) me.li = T.loops[0].find(me.x, me.z);
+  me.soft = true; me.aid = false; R.go = () => {}; R.reset = (c) => { if (c !== me) return home(c, c.id); const i = T.find(c.x, c.z); let o = 0; for (const t of [0, 7, -7]) { const q = T.I(i + t); if (T.road[q] === T.road[i] && cars.every((e) => e === c || Math.hypot(T.x[q] - e.x, T.z[q] - e.z) > 5.5)) { o = t; break; } } kerbside(c, T, T.I(i + o)); c.stuck = c.far = 0; };
+  /* Into the water: it holds the car back, then lifts it, the current takes it along, and after a moment you are put back on the road */
+  const wade = (c, dt) => { const top = T.level(c.x, c.z), deep = top - T.height(c.x, c.z); if (deep <= 0.05) { c.deep = 0; c.wet = Math.max(0, (c.wet || 0) - dt); return; } if (!c.deep && c.speed > 2) R.onwater?.(c, c.speed); c.deep = deep; const hold = Math.exp(-dt * (0.7 + Math.min(deep, 1.2) * 2.6)); c.vx *= hold; c.vz *= hold; c.r *= hold; if (deep > 0.8) { c.wet = (c.wet || 0) + dt; const sunk = clamp(0.62 + c.wet * 0.16, 0, 1.1); c.y = Math.max(c.y, top - sunk + Math.sin(R.time * 2.4) * 0.05); c.slope *= 0.9; c.tilt *= 0.9; if (top < 10) { c.vx -= 1.5 * dt; c.vz -= 0.3 * dt; } if (c.wet > 2.6) { c.wet = c.deep = 0; R.onsplash?.(c); R.reset(c); } } };
+  /* The tank lasts about fourteen kilometres. Stop at the pumps to fill it; they will straighten the car as well */
+  R.fuel = 1; const fill = (c, dt) => { const [fx, fz] = T.J.fuel, at = Math.hypot(c.x - fx, c.z - fz) < 12; R.fuel = Math.max(0, R.fuel - (c.speed * dt) / 14000 - (c.in.gas * dt) / 5200); R.pump = at; if (at && c.speed < 1.2 && R.fuel < 0.995) { R.fuel = Math.min(1, R.fuel + dt * 0.2); if (!R.filling) R.onfuel?.("start"); R.filling = true; if (R.fuel >= 0.995) { R.filling = false; c.hurt = 0; R.onfuel?.("full"); } } else if (R.filling) { R.filling = false; R.onfuel?.("stop"); } if (R.fuel <= 0 && c.fwd > 8) c.in.gas = 0; };
+  R.step = (dt) => {
+    R.time += dt; buses.forEach((b) => ride(b, dt));
+    for (const g of T.gates) { let near = false; for (const o of cars) if (Math.hypot(o.x - g.x, o.z - g.z) < 13 + o.speed * 1.5) near = true; for (const o of buses) if (Math.hypot(o.x - g.x, o.z - g.z) < 24) near = true; const to = clamp(g.a + (near ? 1.5 : -0.7) * dt, 0, 1); if (to !== g.a) { g.a = to; T.swing(g); } }
+    for (const c of cars) {
+      const bot = c !== me; if (bot) {
+        const L = T.loops[c.id - 1], far = Math.hypot(c.x - me.x, c.z - me.z) > 420; c.li = L.find(c.x, c.z, c.li); const p = L.place(c.x, c.z, c.li);
+        if (far) { const v = L.pace[c.li]; c.away = (c.away || 0) + (v * dt) / L.ds; if (c.away >= 1) { c.away -= 1; c.li = L.I(c.li + 1); const a = L.I(c.li + 1); c.h = Math.atan2(L.tx[c.li], L.tz[c.li]); c.x = L.x[c.li] + L.nx[c.li] * 1.85; c.z = L.z[c.li] + L.nz[c.li] * 1.85; c.vx = L.tx[a] * v; c.vz = L.tz[a] * v; c.y = T.height(c.x, c.z) + 0.05; } c.fwd = c.speed = v; c.wheel += (v / 0.375) * dt; continue; }
+        const was = c.idx; c.idx = c.li; c.off = p.off; think(c, L, [c], dt); c.idx = was; c.off = 0;
+        // Give way to anything close in front
+        const s = Math.sin(c.h), k = Math.cos(c.h); for (const o of cars.concat(buses.flatMap((b) => [4, 0, -4].map((q) => ({ x: b.x + Math.sin(b.h) * q, z: b.z + Math.cos(b.h) * q }))))) { if (o === c) continue; const a = (o.x - c.x) * s + (o.z - c.z) * k, e = (o.x - c.x) * k - (o.z - c.z) * s; if (a > 1 && a < 7 + c.fwd * 1.1 && Math.abs(e) < 2.3) { c.in.gas = 0; c.in.brake = Math.max(c.in.brake, a < 7 ? 1 : 0.45); } }
+        c.stuck = c.speed < 1 ? c.stuck + dt : 0; if (c.stuck > 9 || Math.abs(p.off) > 14) { if (Math.hypot(c.x - me.x, c.z - me.z) > 60) home(c, c.id); else c.stuck = 0; }
+      } else if (c.want) hands(c, T, dt);
+      drive(c, T, dt, bot ? 1 : 0.85); if (!bot && c.grass > 0.75) { const top = c.far ? 11 : 17, v = Math.hypot(c.vx, c.vz); if (v > top) { const q = 1 - Math.min(0.5, (v - top) * 0.05) * dt * 4; c.vx *= q; c.vz *= q; } }
+      walls(c, T, hit); if (c === me) { wade(c, dt); fill(c, dt); }
+    }
+    for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++) bump(cars[i], cars[j], hit);
+    for (const [name, x, z] of T.J.places) if (!R.met.has(name) && Math.hypot(me.x - x, me.z - z) < 34) { R.met.add(name); R.onplace?.(name, R.met.size, T.J.places.length); }
   };
   return R;
 }

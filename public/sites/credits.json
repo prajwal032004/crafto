@@ -722,6 +722,16 @@
    "title": "Elevation of the Maroon Bells, U.S. Geological Survey, through Terrain Tiles",
    "source": "https://registry.opendata.aws/terrain-tiles/",
    "licence": "Public domain"
+  },
+  "city": {
+   "title": "Roads and river of TEVANZA City, © OpenStreetMap contributors. Side streets traced and houses drawn by Tevanza",
+   "source": "https://www.openstreetmap.org/copyright",
+   "licence": "ODbL"
+  },
+  "city-hills": {
+   "title": "Elevation of the Western Ghats, SRTM by NASA and USGS, through Terrain Tiles",
+   "source": "https://registry.opendata.aws/terrain-tiles/",
+   "licence": "Public domain"
   }
  },
  "long-sunday": {
