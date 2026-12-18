@@ -14,6 +14,9 @@ import { palisadeSecurity } from "./palisade-security";
 import { parley } from "./parley";
 import { popsmith } from "./popsmith";
 import { saffronTable } from "./saffron-table";
+import { saraab } from "./saraab";
+import { sevrin } from "./sevrin";
+import { quire } from "./quire";
 import { studioFerro } from "./studio-ferro";
 import { tillo } from "./tillo";
 import { tinyOrchard } from "./tiny-orchard";
@@ -28,6 +31,9 @@ export const sites: Record<string, Site> = {
   kickfold,
   karvane,
   "long-sunday": longSunday,
+  sevrin,
+  quire,
+  saraab,
   fluxboard,
   popsmith,
   parley,

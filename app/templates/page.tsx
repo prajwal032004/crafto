@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { CategoryBar } from "@/components/CategoryBar";
@@ -21,6 +23,13 @@ const wall = [
   ["tiny-orchard", "long-sunday", "palisade-security", "popsmith", "halflight"],
   ["parley", "maison-noor", "karvane", "studio-ferro", "saffron-table"],
 ];
+
+/** Which 3D sites have a recorded clip and a still yet, checked when the page is built. */
+const shelf = join(process.cwd(), "public", "templates-preview", "3d");
+const shelved = () =>
+  Object.fromEntries(
+    premium.templates.map(({ slug }) => [slug, { poster: existsSync(join(shelf, `${slug}.webp`)), clip: existsSync(join(shelf, `${slug}.mp4`)) }]),
+  );
 
 const title = "Templates | Tevanza";
 const image = {
@@ -85,6 +94,7 @@ export default function TemplatesPage() {
           body={copy.premium}
           details={copy.premiumDetails}
           pages={Object.fromEntries(premium.templates.map(({ slug }) => [slug, pageCount(slug)]))}
+          media={shelved()}
         />
 
         {categories.map(({ id, name, note, templates: [first, ...rest] }, c) => (

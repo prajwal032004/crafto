@@ -229,6 +229,9 @@ export const templatesPage = {
   premiumDetails: {
     karvane: "Scroll from night to sunrise around the car, open its doors, take it to pieces, then build your own.",
     "long-sunday": "Glide through five furnished rooms, draw the curtains, then move the furniture into a room of your own.",
+    sevrin: "A watch that keeps your real time, lit like a studio shot. Turn it, open the back, take the movement apart and build your own.",
+    quire: "A laptop on a desk that you open and actually use: tabs, a browser and real websites running on its screen.",
+    saraab: "Fly over Dubai from above at golden hour, from the Palm to the Creek, then follow your own flight into the city.",
   } as Record<string, string>,
   note: "Every template is a concept design with a fictional brand.",
   closing: "Seen one you like?",

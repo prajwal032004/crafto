@@ -21,7 +21,7 @@ export function TemplateWall({ rows, className = "" }: { rows: string[][]; class
             {/* Twice over, so that the loop has no seam. */}
             {[...row, ...row].map((slug, i) => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={i} src={`/templates-preview/wall/${slug}.webp`} alt="" width={640} height={420} decoding="async" draggable={false} />
+              <img key={i} src={`/templates-preview/wall/${slug}.webp`} alt="" width={640} height={420} decoding="async" fetchPriority={r < 2 ? "auto" : "low"} loading={r < 3 ? "eager" : "lazy"} draggable={false} />
             ))}
           </div>
         ))}

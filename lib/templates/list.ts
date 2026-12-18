@@ -142,6 +142,9 @@ export const premium: Category = {
   templates: [
     t("karvane", "Karvane", "Supercars", "Dark, cinematic"),
     t("long-sunday", "Long Sunday", "Furniture", "Sunlit, storybook"),
+    t("sevrin", "Sevrin", "Watchmaker", "Black, precise"),
+    t("quire", "Quire", "Laptops", "Calm, hands-on"),
+    t("saraab", "Saraab Air", "Airline, Dubai", "Aerial, golden hour"),
   ],
 };
 

@@ -440,3 +440,18 @@ dialog.result::backdrop { background: rgb(22 22 22 / 0.6); backdrop-filter: blur
   0% { box-shadow: 0 0 0 0 rgb(255 100 54 / 0.7); }
   100% { box-shadow: 0 0 0 1rem rgb(255 100 54 / 0); }
 }
+
+/* Premium 3D: a warm light falls on the panels from above, the live dot breathes, and a shut panel's name reads upwards. */
+.premium::before {
+  content: ""; position: absolute; inset: -20% 10% auto; z-index: -1; height: 70%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 120 60 / 0.13), transparent);
+}
+.premium-title { background: linear-gradient(180deg, #fff 30%, #b9b6b0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.premium-live { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 99px; background: var(--color-ember, #ff6a3d); }
+.premium-live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: live 2.2s ease-out infinite; }
+@keyframes live { from { transform: scale(1); opacity: 0.7; } to { transform: scale(3.2); opacity: 0; } }
+.premium-spine { writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); }
+.premium-blank { background: radial-gradient(120% 80% at 50% 0%, #26262b, #111114 70%); }
+.premium-panel [data-panel] { transition: box-shadow 0.6s var(--ease-weighted); }
+.premium-panel[data-open] [data-panel] { box-shadow: 0 40px 80px -40px rgb(255 106 61 / 0.35); }
+@media (prefers-reduced-motion: reduce) { .premium-live::after { animation: none; } }
