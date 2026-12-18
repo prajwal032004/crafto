@@ -2,6 +2,8 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { bytehook } from "./bytehook";
+import { commitSchool } from "./commit-school";
 import { darkfield } from "./darkfield";
 import { fluxboard } from "./fluxboard";
 import { halflight } from "./halflight";
@@ -23,6 +25,8 @@ import { tinyOrchard } from "./tiny-orchard";
 import type { Site } from "./types";
 
 export const sites: Record<string, Site> = {
+  bytehook,
+  "commit-school": commitSchool,
   "saffron-table": saffronTable,
   "studio-ferro": studioFerro,
   "hotel-parasol": hotelParasol,

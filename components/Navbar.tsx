@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Plus, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
 import { navigation, site } from "@/lib/config";
 
 type Tone = "clear" | "dark" | "light";
@@ -15,6 +15,8 @@ const tones: Record<Tone, string> = {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [onDark, setOnDark] = useState(true);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -37,15 +39,35 @@ export function Navbar() {
     };
     wide.addEventListener("change", onWide);
 
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMenu(null);
+    };
+    window.addEventListener("keydown", onKey);
+
     return () => {
       window.removeEventListener("scroll", read);
       window.removeEventListener("resize", read);
       wide.removeEventListener("change", onWide);
+      window.removeEventListener("keydown", onKey);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
+  const enter = (label: string) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenMenu(label);
+  };
+
+  const leave = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 90);
+  };
+
   const tone: Tone = !onDark ? "light" : scrolled ? "dark" : "clear";
   const line = onDark ? "border-white/20" : "border-graphite/20";
+  const panelTone = onDark
+    ? "border-white/15 bg-onyx/95 text-white shadow-[0_24px_60px_-15px_rgb(0_0_0/0.75)]"
+    : "border-graphite/15 bg-canvas/95 text-graphite shadow-[0_24px_60px_-15px_rgb(0_0_0/0.16)]";
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${tones[tone]}`}>
@@ -53,24 +75,121 @@ export function Navbar() {
         <Wordmark />
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex gap-1.5">
-            {navigation.map(({ label, href }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  className={`meta group flex items-center gap-2 rounded-full border px-3 py-[7px] transition-colors duration-300 ${line} ${
-                    onDark ? "hover:bg-white hover:text-onyx" : "hover:bg-onyx hover:text-white"
-                  }`}
+            {navigation.map(({ label, href, items }, index) => {
+              const isOpen = openMenu === label;
+              const alignRight = index >= navigation.length - 2;
+              return (
+                <li
+                  key={label}
+                  className="relative"
+                  onMouseEnter={() => enter(label)}
+                  onMouseLeave={leave}
+                  onFocus={() => enter(label)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null);
+                  }}
                 >
-                  <span
-                    aria-hidden
-                    className="transition-transform duration-300 ease-weighted group-hover:rotate-90"
+                  <a
+                    href={href}
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenMenu(null)}
+                    className={`meta group flex items-center gap-2 rounded-full border px-3 py-[7px] transition-colors duration-300 ${line} ${
+                      isOpen
+                        ? onDark
+                          ? "bg-white text-onyx"
+                          : "bg-onyx text-white"
+                        : onDark
+                          ? "hover:bg-white hover:text-onyx"
+                          : "hover:bg-onyx hover:text-white"
+                    }`}
                   >
-                    +
-                  </span>
-                  {label}
-                </a>
-              </li>
-            ))}
+                    <span
+                      aria-hidden
+                      className={`transition-transform duration-300 ease-weighted ${
+                        isOpen ? "rotate-45" : "group-hover:rotate-90"
+                      }`}
+                    >
+                      +
+                    </span>
+                    {label}
+                  </a>
+
+                  <div
+                    className={`absolute top-full z-50 pt-2 transition-all duration-200 ease-weighted ${
+                      alignRight ? "right-0 origin-top-right" : "left-0 origin-top-left"
+                    } ${
+                      isOpen
+                        ? "pointer-events-auto translate-y-0 opacity-100"
+                        : "pointer-events-none -translate-y-1.5 opacity-0"
+                    }`}
+                  >
+                    <div
+                      className={`w-[20.5rem] rounded-2xl border p-2 backdrop-blur-md ${panelTone}`}
+                    >
+                      <div
+                        className={`flex items-center justify-between border-b px-3 pb-2 pt-1 ${
+                          onDark ? "border-white/10" : "border-graphite/10"
+                        }`}
+                      >
+                        <span className="meta flex items-center gap-2 text-[0.6875rem] opacity-70">
+                          <span aria-hidden className="size-1.5 rounded-full bg-ember" />
+                          {label}
+                        </span>
+                        <a
+                          href={href}
+                          onClick={() => setOpenMenu(null)}
+                          className="meta text-[0.6875rem] opacity-70 transition-opacity hover:opacity-100"
+                        >
+                          Open →
+                        </a>
+                      </div>
+                      <ul className="mt-1 grid gap-0.5">
+                        {items.map((sub) => (
+                          <li key={sub.label}>
+                            <a
+                              href={sub.href}
+                              target={sub.external ? "_blank" : undefined}
+                              rel={sub.external ? "noopener" : undefined}
+                              tabIndex={isOpen ? 0 : -1}
+                              onClick={() => setOpenMenu(null)}
+                              className={`group/item flex items-center justify-between gap-3 rounded-xl px-3 py-2 transition-colors duration-200 ${
+                                onDark ? "hover:bg-white/10" : "hover:bg-onyx/8"
+                              }`}
+                            >
+                              <span className="min-w-0">
+                                <span className="block text-[0.9375rem] font-medium leading-tight tracking-[-0.015em]">
+                                  {sub.label}
+                                </span>
+                                <span
+                                  className={`mt-0.5 block truncate text-[0.75rem] leading-tight ${
+                                    onDark ? "text-white/60" : "text-stone"
+                                  }`}
+                                >
+                                  {sub.note}
+                                </span>
+                              </span>
+                              {sub.external ? (
+                                <ArrowUpRight
+                                  size={15}
+                                  aria-hidden
+                                  className="shrink-0 text-ember transition-transform duration-200 group-hover/item:-translate-y-0.5 group-hover/item:translate-x-0.5"
+                                />
+                              ) : (
+                                <ArrowRight
+                                  size={15}
+                                  aria-hidden
+                                  className="shrink-0 opacity-45 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:text-ember group-hover/item:opacity-100"
+                                />
+                              )}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </nav>
         <button
@@ -98,21 +217,35 @@ export function Navbar() {
             <X size={14} aria-hidden /> Close
           </button>
         </div>
-        <nav aria-label="Mobile" className="shell flex grow flex-col justify-end pb-8">
+        <nav aria-label="Mobile" className="shell flex grow flex-col justify-end overflow-y-auto pb-8 pt-4">
           <ul>
-            {navigation.map(({ label, href }) => (
-              <li key={label} className="border-t border-white/15">
+            {navigation.map(({ label, href, items }) => (
+              <li key={label} className="border-t border-white/15 py-2.5">
                 <a
                   href={href}
                   onClick={() => menu.current?.close()}
-                  className="display block py-3 text-[clamp(2.75rem,15vw,4.5rem)]"
+                  className="display block text-[clamp(2.35rem,12vw,4rem)] leading-none"
                 >
                   {label}
                 </a>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {items.map((sub) => (
+                    <a
+                      key={sub.label}
+                      href={sub.href}
+                      target={sub.external ? "_blank" : undefined}
+                      rel={sub.external ? "noopener" : undefined}
+                      onClick={() => menu.current?.close()}
+                      className="meta rounded-full border border-white/15 px-3 py-1 text-[0.6875rem] text-white/75 transition-colors hover:border-white/40 hover:text-white"
+                    >
+                      {sub.label}
+                    </a>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>
-          <p className="meta mt-8 text-white/65">{site.descriptor}</p>
+          <p className="meta mt-6 text-white/65">{site.descriptor}</p>
         </nav>
       </dialog>
     </header>
