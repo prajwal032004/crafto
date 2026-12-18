@@ -51,7 +51,7 @@ export async function fly(box, { signal, progress }) {
   // What each chapter looks at: [scroll where it starts, lat, lon, height of its middle, radius, camera pitch in degrees].
   const LOOK = [
     [0, 25.1124, 55.139, 0, 1800, 20], [0.085, 25.112, 55.139, 0, 1700, 36], [0.2, 25.0805, 55.1403, 110, 500, 38], [0.33, 25.1412, 55.1853, 150, 140, 34],
-    [0.43, 25.205, 55.2715, 120, 600, 30], [0.56, 25.1972, 55.2744, 380, 300, 24], [0.68, 25.2637, 55.2972, 0, 500, 40], [0.82, 25.2565, 55.365, 0, 1500, 16],
+    [0.43, 25.205, 55.2715, 120, 600, 30], [0.56, 25.1972, 55.2744, 380, 300, 24], [0.68, 25.2637, 55.2972, 0, 500, 48], [0.82, 25.2565, 55.365, 0, 1500, 16],
   ].map(([u, lat, lon, y, r, p]) => { const [x, z] = P(lat, lon); return { u, v: new THREE.Vector3(x, y, z), r, p }; });
   const mark = new THREE.Vector3(); let markR = 0, markP = 30, chapter = 0;
   const lookAtU = (u) => {

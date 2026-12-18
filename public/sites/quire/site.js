@@ -70,7 +70,7 @@ export function controls({ root, page, signal }) {
     on(window, "keydown", (e) => { if (e.key === "Escape" && goal) { use(false); return; } if (e.repeat) return; if (b.press(e.code, true)) { idle = 0; S.dirty = true; } if (last === 2 && !goal && e.key.length === 1) { typed = (typed + e.key).slice(-28); typedEl.textContent = typed; } });
     on(window, "keyup", (e) => { b.press(e.code, false); S.dirty = true; });
     const paints = all("[data-paint]"), paintTo = (id) => { b.paint(id); paints.forEach((x) => x.setAttribute("aria-checked", x.dataset.paint === id)); S.dirty = true; };
-    paints.forEach((x) => on(x, "click", () => { paintTo(x.dataset.paint); save(BUILD, { ...read(BUILD, {}), finish: x.dataset.paint }); })); { const f0 = read(BUILD, {}).finish; if (f0 && f0 !== "paper") paintTo(f0); }
+    paints.forEach((x) => on(x, "click", () => { paintTo(x.dataset.paint); save(BUILD, { ...read(BUILD, {}), finish: x.dataset.paint }); }));
     const lamp = $("[data-lamp]"); on(lamp, "click", () => { const y = lamp.getAttribute("aria-pressed") !== "true"; lamp.setAttribute("aria-pressed", y); room.day.want = y ? 0 : 1; qr.classList.toggle("q-eve", y); S.dirty = true; });
     on(document, "visibilitychange", () => sys.sleep(document.hidden && !goal));
 
@@ -98,7 +98,7 @@ export function controls({ root, page, signal }) {
       const wt = clamp(1 - Math.abs(p - 4) * 1.6); if (wt > 0.01) { const a = new THREE.Vector3(b.w / 2 + 0.008, 0, b.d / 2).project(S.camera), z = new THREE.Vector3(b.w / 2 + 0.008, b.dims.H, b.d / 2).project(S.camera); const x = ((a.x + 1) / 2) * S.w, y1 = ((1 - a.y) / 2) * S.h, y2 = ((1 - z.y) / 2) * S.h; dim.style.transform = `translate(${x}px, ${y2}px)`; dim.style.height = `${Math.max(2, y1 - y2)}px`; } dim.style.opacity = wt;
       return moved;
     };
-    performance.mark("q-go"); window.__q = { S, b, room, glass, hand }; await S.go(); performance.mark("q-ready"); box.classList.add("live");
+    performance.mark("q-go"); await S.go(); performance.mark("q-ready"); box.classList.add("live");
   })().catch(fail);
 
   /* ---------------- Inside: taken apart, one layer at a time ---------------- */

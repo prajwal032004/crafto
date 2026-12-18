@@ -49,6 +49,8 @@ function groundMaterial(U, shore, landTex) {
       vec3 sea = mix(lin(vec3(0.33, 0.72, 0.70)), lin(vec3(0.12, 0.50, 0.54)), smoothstep(2.0, 24.0, depth + (mid - 0.5) * 16.0));
       sea = mix(sea, lin(vec3(0.05, 0.31, 0.35)), smoothstep(40.0, 500.0, depth + (big - 0.5) * 200.0));
       sea = mix(sea, lin(vec3(0.03, 0.18, 0.2)), smoothstep(500.0, 3500.0, depth + big * 900.0));
+      // Creek and canals: inland water in the city is greener and darker than the open shallows.
+      sea = mix(sea, lin(vec3(0.09, 0.3, 0.3)) * (0.9 + 0.2 * mid), smoothstep(0.08, 0.35, gt.b) * 0.85);
       sea = mix(lin(vec3(0.58, 0.66, 0.52)), sea, smoothstep(0.0, 6.0, depth + (fine - 0.5) * 3.0));
       // Desert: warm sand with dune ridges and darker scrub.
       vec3 desert = mix(lin(vec3(0.69, 0.54, 0.36)), lin(vec3(0.79, 0.65, 0.48)), smoothstep(0.25, 0.75, big));
