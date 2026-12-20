@@ -7,12 +7,11 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { PillLink } from "@/components/PillLink";
 import { ProjectStages } from "@/components/ProjectStages";
-import { Reveal } from "@/components/Reveal";
 import { Tag } from "@/components/SectionHeading";
-import { ServiceArt } from "@/components/ServiceArt";
-import { ServicesHero } from "@/components/ServicesHero";
+import { ServicesHero, ServicesMain } from "@/components/ServicesHero";
 import { links, site } from "@/lib/config";
 import { faqs, offer, services, servicesPage } from "@/lib/services";
+import styles from "./services.module.css";
 
 const title = "Web Design Services | Tevanza";
 const description =
@@ -63,7 +62,7 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       <Navbar />
-      <main id="top">
+      <ServicesMain>
         <ServicesHero />
 
         <section className="bg-white py-14 lg:py-16">
@@ -73,51 +72,52 @@ export default function ServicesPage() {
               text="Six ways we help businesses grow online."
               className="heading mt-5 max-w-[13em] text-graphite"
             />
-            {services.map(({ slug, index, title, intro, visual, points, note }, i) => (
+            {services.map(({ slug, index, title, intro, visual, points, note }) => (
               <article
                 key={slug}
                 id={slug}
                 aria-labelledby={`${slug}-title`}
-                className="group mt-12 grid scroll-mt-20 gap-x-12 gap-y-7 border-t border-ink/15 pt-7 lg:mt-14 lg:grid-cols-12"
+                data-service
+                className="relative mt-12 grid scroll-mt-20 gap-x-12 gap-y-7 pt-7 lg:mt-16 lg:grid-cols-12"
               >
+                <span aria-hidden data-rule className="absolute inset-x-0 top-0 h-px origin-left bg-ink/30" />
                 <div className="lg:col-span-4">
                   <div className="lg:sticky lg:top-24">
-                    <div className="flex items-baseline gap-4 lg:block">
-                      <span className="display text-[4rem] lg:text-[5rem]">{index}</span>
+                    <div data-label className="flex items-center gap-4">
+                      <span className="display text-[3.5rem] text-ember lg:text-[4.4rem]">{index}</span>
                       <h3
                         id={`${slug}-title`}
-                        className="text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.05] tracking-[-0.04em] lg:mt-2"
+                        className="text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.05] tracking-[-0.04em]"
                       >
                         {title}
                       </h3>
                     </div>
                     <p className="mt-3 max-w-[30em] text-[1.0625rem] leading-[1.45] text-stone">{intro}</p>
-                    <div className={`mt-5 max-w-[24rem] ${i % 2 ? "bg-onyx" : "bg-canvas"}`}>
-                      <ServiceArt kind={visual} dark={i % 2 === 1} />
+                    <div className={styles.symbol} data-symbol aria-hidden>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img loading="lazy" src={`/services/${visual}.webp`} width="900" height="710" alt="" />
                     </div>
                   </div>
                 </div>
                 <div className="lg:col-span-8">
-                  <Reveal>
-                    <ul className="grid gap-px bg-ink/10 pb-px sm:grid-cols-2">
-                      {points.map((point) => (
-                        <li
-                          key={point.title}
-                          className="flex gap-4 bg-white p-4 transition-colors duration-500 hover:bg-canvas sm:p-5 sm:[&:last-child:nth-child(odd)]:col-span-2"
-                        >
-                          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-onyx/10">
-                            <Check size={16} aria-hidden />
-                          </span>
-                          <div>
-                            <h4 className="pt-1 text-[1.125rem] leading-[1.25] tracking-[-0.015em]">
-                              {point.title}
-                            </h4>
-                            <p className="mt-1.5 text-[0.9375rem] leading-[1.45] text-stone">{point.text}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </Reveal>
+                  <ul data-features className="grid gap-px bg-ink/10 pb-px sm:grid-cols-2">
+                    {points.map((point) => (
+                      <li
+                        key={point.title}
+                        className="flex gap-4 bg-white p-4 transition-colors duration-500 hover:bg-canvas sm:p-5 sm:[&:last-child:nth-child(odd)]:col-span-2"
+                      >
+                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-onyx/10">
+                          <Check size={16} aria-hidden />
+                        </span>
+                        <div>
+                          <h4 className="pt-1 text-[1.125rem] leading-[1.25] tracking-[-0.015em]">
+                            {point.title}
+                          </h4>
+                          <p className="mt-1.5 text-[0.9375rem] leading-[1.45] text-stone">{point.text}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                   {note && (
                     <p className="mt-4 border border-onyx/20 bg-onyx/5 p-4 text-[0.9375rem] leading-[1.45] text-graphite">
                       <strong className="font-semibold text-ink">Good to know: </strong>
@@ -133,7 +133,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section id="included" data-tone="dark" className="bg-onyx py-14 text-white lg:pb-16 lg:pt-20">
+        <section id="included" data-tone="dark" className="scroll-mt-16 bg-onyx py-14 text-white lg:pb-16 lg:pt-20">
           <div className="shell">
             <Tag dark>What you get</Tag>
             <AnimatedText text="Included with every website." className="heading mt-5 text-[#f1f1f1]" />
@@ -242,7 +242,7 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
-      </main>
+      </ServicesMain>
       <Footer />
     </>
   );

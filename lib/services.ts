@@ -14,9 +14,9 @@ export type Service = {
 
 export const servicesPage = {
   eyebrow: "Services",
-  title: ["Everything you need", "to launch a website", "worth remembering."],
+  title: ["Websites", "worth", "remembering."],
   intro:
-    "From the first wireframe to launch day — here's exactly what we do, what you get and how we'll work together.",
+    "We design, build and refresh websites. Explore six ways to work with us, from a first consultation to a full launch.",
   closing: "Your next website starts with a conversation.",
   closingLabel: "Let's build something.",
 } as const;
