@@ -121,11 +121,29 @@ function buildingMaterial(U) {
         diffuseColor.rgb = mix(wall, pane, win * (1.0 - ground * 0.4));
         diffuseColor.rgb *= 1.0 - ground * 0.25;
         // Floor slabs read as darker bands, and the street level sits in the shade of its neighbours.
-        float slab = 1.0 - smoothstep(0.0, 0.08 + w.y, f.y) * smoothstep(1.0, 0.92 - w.y, f.y); diffuseColor.rgb *= 1.0 - 0.25 * slab * (1.0 - far) * glass;
+        float slab = 1.0 - smoothstep(0.0, 0.08 + w.y, min(f.y, 1.0 - f.y));
+        diffuseColor.rgb *= 1.0 - 0.25 * slab * (1.0 - far) * glass;
+
+        // A second, coarser scale keeps the structure readable when a
+        // whole floor projects to less than one pixel in the aerial view.
+        vec2 bay = c / vec2(4.0 + floor(mod(seed, 4.0)), 8.0 + floor(mod(seed, 6.0)));
+        vec2 footprint = max(fwidth(bay), vec2(0.001));
+        vec2 edge = abs(fract(bay + 0.5) - 0.5);
+        vec2 structure = (1.0 - smoothstep(vec2(.025), vec2(.07) + footprint * .45, edge))
+                       * (1.0 - smoothstep(vec2(.22), vec2(.9), footprint));
+        float pier = structure.x * (.3 + .7 * glass);
+        float belt = structure.y * smoothstep(16., 32., vBu.y);
+        vec3 skyTint = mix(vec3(.045,.085,.115), vec3(.27,.46,.59), smoothstep(0., 280., vWp.y));
+        float reflectivity = glass * (1.0 - uDusk) * (.45 + .35 * vWn.x);
+        diffuseColor.rgb = mix(diffuseColor.rgb, skyTint, reflectivity * (1.0 - pier));
+        diffuseColor.rgb = mix(diffuseColor.rgb, tint * 1.55 + .12, pier * .72);
+        diffuseColor.rgb *= 1.0 - belt * .48;
+        diffuseColor.rgb *= .82 + .25 * vn(vec2(bay.x * .35 + seed, bay.y * .85));
         diffuseColor.rgb *= mix(0.55, 1.0, smoothstep(0.0, 28.0, vBu.y));
         bWin = win; bGlass = glass;
         float lit = step(0.5 + 0.25 * glass, h21(id * 1.37 + seed)) * win * (1.0 - far * 0.4);
-        bLit = mix(lit, avg * 0.45, far) * uDusk;
+        bLit = mix(lit, avg * 0.45, far) * uDusk * (1.0 - max(pier, belt))
+             * (.32 + 1.15 * vn(floor(bay) + seed));
         // Warm light near the foot of every building at dusk.
         bLit += ground * uDusk * 0.6;
       }`)
@@ -220,7 +238,7 @@ export async function dubai(box, { signal, progress, bloom = true } = {}) {
   const su = sky.material.uniforms; su.turbidity.value = 6.5; su.rayleigh.value = 1.6; su.mieCoefficient.value = 0.012; su.mieDirectionalG.value = 0.86;
   const sun = new THREE.DirectionalLight("#ffd8a8", 3.2); sun.castShadow = true; const sm = small ? 1024 : 1536; sun.shadow.mapSize.set(sm, sm); sun.shadow.bias = -0.0004; sun.shadow.camera.near = 100; sun.shadow.camera.far = 16000; scene.add(sun, sun.target);
   const hemi = new THREE.HemisphereLight("#9dc0e0", "#c7a57d", 0.9); scene.add(hemi);
-  scene.fog = new THREE.FogExp2("#d9c3a6", 0.000062);
+  scene.fog = new THREE.FogExp2("#d9c3a6", 0.000051);
   const envScene = new THREE.Scene(), envSky = new Sky(); envSky.scale.setScalar(50); envScene.add(envSky); const pmrem = new THREE.PMREMGenerator(renderer); let envRT = null;
   const sunDir = new THREE.Vector3();
   const state = { az: 245, el: 30, dusk: 0, envAt: -1 };
@@ -232,13 +250,13 @@ export async function dubai(box, { signal, progress, bloom = true } = {}) {
     const day = THREE.MathUtils.smoothstep(el, -4, 12), gold = 1 - THREE.MathUtils.smoothstep(el, 8, 58);
     sun.intensity = 4.2 * THREE.MathUtils.smoothstep(el, -1.5, 8);
     sun.color.setRGB(1, 0.93 - gold * 0.2, 0.84 - gold * 0.36);
-    hemi.intensity = 0.1 + 0.32 * day; hemi.color.setRGB(0.55 + 0.1 * gold, 0.68, 0.85).lerp(new THREE.Color(0.18, 0.22, 0.42), 1 - day);
+    hemi.intensity = 0.26 + 0.16 * day; hemi.color.setRGB(0.55 + 0.1 * gold, 0.68, 0.85).lerp(new THREE.Color(0.18, 0.22, 0.42), 1 - day);
     hemi.groundColor.setRGB(0.78, 0.64, 0.49).multiplyScalar(0.3 + 0.7 * day);
     // Haze takes the colour of the sky low on the horizon: warm at golden hour, dusky blue after the sun goes.
     scene.fog.color.setRGB(0.80 + 0.04 * gold, 0.66 - 0.06 * gold, 0.5 - 0.12 * gold).multiplyScalar(0.25 + 0.75 * day).lerp(new THREE.Color(0.16, 0.18, 0.3), (1 - day) * 0.6);
     U.uSky.value.copy(scene.fog.color).convertSRGBToLinear().multiplyScalar(1.6 * (0.3 + 0.7 * day)).lerp(new THREE.Color(0.42, 0.52, 0.6), 0.25 * day);
     renderer.toneMappingExposure = 0.58 + 0.32 * (1 - day);
-    if (Math.abs(state.envAt - el) > 1.2 || state.envAt < 0) { state.envAt = el; envRT?.dispose(); envRT = pmrem.fromScene(envScene, 0, 1, 100); scene.environment = envRT.texture; } scene.environmentIntensity = 0.1 + 0.22 * day;
+    if (Math.abs(state.envAt - el) > 1.2 || state.envAt < 0) { state.envAt = el; envRT?.dispose(); envRT = pmrem.fromScene(envScene, 0, 1, 100); scene.environment = envRT.texture; } scene.environmentIntensity = 0.2 + 0.12 * day;
   };
   // The sky low on the horizon fades into the same haze as the far ground, so there is no seam where the ground ends.
   su.uHaze = { value: scene.fog.color };
@@ -250,7 +268,7 @@ export async function dubai(box, { signal, progress, bloom = true } = {}) {
   const ground = new THREE.Mesh(groundGeo, groundMaterial(U, shoreMap, landMap)); ground.receiveShadow = true; ground.frustumCulled = false; scene.add(ground);
 
   // Unpack and build off the main thread.
-  const working = new Promise((ok, no) => { const w = new Worker(new URL("./city-worker.js", import.meta.url), { type: "module" }); w.onmessage = (e) => { ok(e.data); w.terminate(); }; w.onerror = no; signal?.addEventListener("abort", () => w.terminate()); w.postMessage(bin, [bin]); });
+  const working = new Promise((ok, no) => { const w = new Worker(new URL("./city-worker.js?v=11", import.meta.url), { type: "module" }); w.onmessage = (e) => { ok(e.data); w.terminate(); }; w.onerror = no; signal?.addEventListener("abort", () => w.terminate()); w.postMessage(bin, [bin]); });
   // Landmarks.
   const place = (o, lat, lon) => { const [x, z] = P(lat, lon); o.position.set(x, 0, z); scene.add(o); return o; };
   const marks = {

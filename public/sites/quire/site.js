@@ -127,37 +127,164 @@ export function controls({ root, page, signal }) {
     if ("requestIdleCallback" in window) requestIdleCallback(() => setTimeout(need, 2500), { timeout: 6000 });
 
     /* Open it up: a full-screen bench, free to turn and zoom, every part labelled and clickable. */
-    const say = (id) => { const i = T?.info[id]; if (!i) return; $("[data-about-spec]").textContent = i.spec; $("[data-about-name]").textContent = i.name; $("[data-about-text]").textContent = i.text; };
-    const enter = async () => {
-      if (mode) return; openBtn.querySelector("span").textContent = "Unscrewing"; await need(); mode = true; byHand = true; want = 1; zoom = 1; hand.toYaw = hand.toPitch = 0;
-      marks.innerHTML = T.order.map((id) => `<button type="button" class="q-mark${["soc", "memory", "nand", "vrm", "wifi", "usbc", "smc", "flex", "screws"].includes(id) ? " sub" : ""}" data-mark="${id}"><i></i><b>${T.info[id].name}</b><span>${T.info[id].spec}</span></button>`).join("");
-      marks.querySelectorAll("[data-mark]").forEach((m) => { on(m, "click", () => { pick = m.dataset.mark; say(pick); S.dirty = true; }); on(m, "pointerenter", () => { hover = m.dataset.mark; S.dirty = true; }); on(m, "pointerleave", () => { hover = ""; S.dirty = true; }); on(m, "focus", () => { pick = m.dataset.mark; say(pick); S.dirty = true; }); });
-      ui.hidden = false; qr.classList.add("q-tearing"); document.documentElement.classList.add("q-lock"); openBtn.querySelector("span").textContent = "Open it up"; openBtn.hidden = true; S.fresh?.(); S.dirty = true; $("[data-tear-close]").focus({ preventScroll: true });
+    const picker = $("[data-picker]"), card = $("[data-about]"), toolbar = $(".q-tbar");
+    const title = $("[data-about-name]"), spec = $("[data-about-spec]"), description = $("[data-about-text]");
+    const labels = new Map();
+    const choose = (id) => {
+      pick = id;
+      hover = "";
+      const info = T.info[id];
+      picker.value = id;
+      spec.textContent = info?.spec ?? "Pick a part";
+      title.textContent = info?.name ?? "Twenty parts, one screwdriver.";
+      description.textContent = info?.text ?? "Select a part to see what it does.";
+      labels.forEach((button, key) => button.setAttribute("aria-pressed", String(key === id)));
+      S.dirty = true;
     };
-    const leave = () => { if (!mode) return; want = 0; pick = hover = ""; S.dirty = true; setTimeout(() => { mode = false; byHand = false; ui.hidden = true; qr.classList.remove("q-tearing"); document.documentElement.classList.remove("q-lock"); openBtn.hidden = false; openBtn.focus({ preventScroll: true }); go(); }, calm ? 0 : 1400); };
-    on(openBtn, "click", enter); on($("[data-tear-close]"), "click", leave); on(window, "keydown", (k) => { if (k.key === "Escape" && mode) leave(); });
-    all("[data-zoom]").forEach((z) => on(z, "click", () => { const n = +z.dataset.zoom; zoom = n ? clamp(zoom * (n > 0 ? 0.8 : 1.25), 0.35, 1.6) : 1; if (!n) hand.toYaw = hand.toPitch = 0; S.dirty = true; }));
+    const buildIndex = () => {
+      if (labels.size) return;
+      const banks = [0, 1].map(() => {
+        const bank = document.createElement("div");
+        bank.className = "q-bank";
+        marks.append(bank);
+        return bank;
+      });
+      picker.add(new Option("Choose a part", ""));
+      T.order.forEach((id, i) => {
+        const number = String(i + 1).padStart(2, "0");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "q-mark";
+        const index = document.createElement("span");
+        index.textContent = number;
+        button.append(index, T.info[id].name);
+        banks[Math.floor(i / Math.ceil(T.order.length / 2))].append(button);
+        labels.set(id, button);
+        picker.add(new Option(number + " · " + T.info[id].name, id));
+        on(button, "click", () => choose(id));
+        on(button, "pointerenter", () => { hover = id; S.dirty = true; });
+        on(button, "pointerleave", () => { hover = ""; S.dirty = true; });
+      });
+      on(picker, "change", () => choose(picker.value));
+    };
+    const pin = box.parentElement;
+    const lock = (active) => {
+      qr.classList.toggle("q-tearing", active);
+      document.documentElement.classList.toggle("q-lock", active);
+      pin.toggleAttribute("data-lenis-prevent", active);
+      openBtn.setAttribute("aria-expanded", String(active));
+      openBtn.hidden = active;
+      ui.hidden = !active;
+    };
+    const enter = async () => {
+      if (mode || openBtn.disabled) return;
+      openBtn.disabled = true;
+      openBtn.querySelector("span").textContent = "Opening…";
+      try {
+        await need();
+        if (signal.aborted) return;
+        buildIndex();
+        mode = byHand = true;
+        want = zoom = 1;
+        hand.toYaw = hand.toPitch = 0;
+        choose("");
+        lock(true);
+        S.fresh?.();
+        $("[data-tear-close]").focus({ preventScroll: true });
+      } catch (error) {
+        loading = null;
+        openBtn.querySelector("span").textContent = "Retry";
+        console.warn(error);
+      } finally {
+        openBtn.disabled = false;
+        if (mode) openBtn.querySelector("span").textContent = "Open it up";
+      }
+    };
+    const leave = () => {
+      if (!mode) return;
+      mode = byHand = false;
+      pick = hover = "";
+      hand.toYaw = hand.toPitch = 0;
+      S.camera.clearViewOffset();
+      lock(false);
+      openBtn.focus({ preventScroll: true });
+      go();
+    };
+    signal.addEventListener("abort", () => { if (mode) lock(false); });
+    on(openBtn, "click", enter);
+    on($("[data-tear-close]"), "click", leave);
+    on(window, "keydown", (event) => { if (event.key === "Escape") leave(); });
+    const resize = new ResizeObserver(() => { S.dirty = true; });
+    resize.observe(card);
+    resize.observe(toolbar);
+    signal.addEventListener("abort", () => resize.disconnect());
+    all("[data-zoom]").forEach((z) => on(z, "click", () => {
+      const n = +z.dataset.zoom;
+      zoom = n ? clamp(zoom * (n > 0 ? 0.8 : 1.25), 0.35, 1.6) : 1;
+      if (!n) { hand.toYaw = hand.toPitch = 0; choose(""); }
+      S.dirty = true;
+    }));
     on(box, "wheel", (w) => { if (!mode) return; w.preventDefault(); zoom = clamp(zoom * Math.exp(w.deltaY * 0.0012), 0.35, 1.6); S.dirty = true; }, { passive: false });
     let pinch = 0; on(box, "touchmove", (t) => { if (!mode || t.touches.length !== 2) return; const dd = Math.hypot(t.touches[0].clientX - t.touches[1].clientX, t.touches[0].clientY - t.touches[1].clientY); if (pinch) zoom = clamp(zoom * (pinch / dd), 0.35, 1.6); pinch = dd; S.dirty = true; }, { passive: true }); on(box, "touchend", () => (pinch = 0));
     /* Picking: the ray finds a mesh, the mesh knows which part it belongs to. */
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let downAt = null;
     const partAt = (x, y) => { if (!T) return ""; const r = box.getBoundingClientRect(); ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, S.camera); const hits = ray.intersectObject(b.base, true); for (const h of hits) { const id = h.object.userData.part; if (id && T.info[id]) return id; } return ""; };
     on(box, "pointermove", (p) => { if (!mode || p.buttons) return; const id = partAt(p.clientX, p.clientY); if (id !== hover) { hover = id; box.style.cursor = id ? "pointer" : ""; S.dirty = true; } });
-    on(box, "pointerdown", (p) => (downAt = [p.clientX, p.clientY])); on(box, "pointerup", (p) => { if (!mode || !downAt || Math.hypot(p.clientX - downAt[0], p.clientY - downAt[1]) > 6) return; const id = partAt(p.clientX, p.clientY); pick = id; if (id) say(id); S.dirty = true; });
+    on(box, "pointerleave", () => { hover = ""; S.dirty = true; });
+    on(box, "pointerdown", (p) => (downAt = [p.clientX, p.clientY])); on(box, "pointerup", (p) => { if (!mode || !downAt || Math.hypot(p.clientX - downAt[0], p.clientY - downAt[1]) > 6) return; choose(partAt(p.clientX, p.clientY)); });
     /* A thin outline box around whatever is picked or hovered. */
     const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: "#e2572b", transparent: true, opacity: 0.95, depthTest: false })); edge.renderOrder = 9; edge.visible = false; S.scene.add(edge);
     const bb = new THREE.Box3(), cv = new THREE.Vector3(), sz = new THREE.Vector3();
 
     const cam = { yaw: 0.62, pitch: 0.42, dist: 0.95, tx: 0, ty: 0.03, tz: 0, ox: -0.18, oy: 0.2 }, s = { ...cam }, w3 = new THREE.Vector3(), probe = { display: [0, 1, 0.9], lid: [0.5, 1, 0.6], deck: [0.45, 0, 0.3], top: [0.5, 0, -0.2], board: [0.1, 0, -0.3], battery: [-0.35, 0, 0.3], bottom: [-0.45, 0, 0.35] };
-    const spots = {}, place = () => {
-      if (!mode) return; const list = [], half = S.w / 2, small = S.w < 760;
-      for (const id of T.order) { const g = T.groups[id]; if (!g) continue; bb.setFromObject(g); if (bb.isEmpty()) continue; bb.getCenter(cv); cv.y = bb.max.y; w3.copy(cv).project(S.camera); list.push({ id, x: ((w3.x + 1) / 2) * S.w, y: ((1 - w3.y) / 2) * S.h }); }
-      if (!leads.firstChild) leads.innerHTML = T.order.map((id) => `<polyline data-l="${id}"/><circle data-c="${id}" r="2.6"/>`).join("");
-      const H = 46, byX = [...list].sort((a, b2) => a.x - b2.x), cut = Math.ceil(byX.length / 2); byX.forEach((p, i) => (p.side = i < cut ? 0 : 1)); const left = list.filter((p) => !p.side).sort((a, b2) => a.y - b2.y), right = list.filter((p) => p.side).sort((a, b2) => a.y - b2.y), topY = small ? 70 : 80, botY = S.h - (small ? 210 : 150);
-      const stack = (arr) => { let y = topY; for (const p of arr) { p.ly = Math.max(y, Math.min(p.y, botY)); y = p.ly + H; } for (let i = arr.length - 1, lim = botY; i >= 0; i--) { arr[i].ly = Math.min(arr[i].ly, lim); lim = arr[i].ly - H; } };
-      stack(left); stack(right); 
-      for (const p of list) { const el = marks.querySelector(`[data-mark="${p.id}"]`); if (!el) continue; const isL = !p.side, lx = small ? p.x : isL ? 28 : S.w - 28, ly = small ? p.y : p.ly; el.classList.toggle("r", !isL); el.classList.toggle("on", p.id === pick || p.id === hover); el.style.transform = `translate(${lx}px, ${ly}px)`; el.style.opacity = clamp((e - 0.55) * 3).toFixed(2); const pl = leads.querySelector(`[data-l="${p.id}"]`), ci = leads.querySelector(`[data-c="${p.id}"]`); if (!small) { const ex = isL ? lx + 210 : lx - 210; pl.setAttribute("points", `${p.x.toFixed(1)},${p.y.toFixed(1)} ${(isL ? ex + 18 : ex - 18).toFixed(1)},${ly.toFixed(1)} ${ex.toFixed(1)},${ly.toFixed(1)}`); pl.classList.toggle("on", p.id === pick || p.id === hover); ci.setAttribute("cx", p.x.toFixed(1)); ci.setAttribute("cy", p.y.toFixed(1)); } pl.style.display = ci.style.display = small ? "none" : ""; }
-      leads.setAttribute("viewBox", `0 0 ${S.w} ${S.h}`); leads.style.opacity = clamp((e - 0.55) * 3);
+    // Project each layer separately so empty corners of the exploded assembly
+    // don't shrink the laptop. Reserve the actual space taken by the controls.
+    const place = () => {
+      const camera = S.camera;
+      camera.clearViewOffset();
+      const bounds = new THREE.Box2();
+      for (const group of [b.lid, ...Object.values(T.groups)]) {
+        bb.setFromObject(group);
+        if (bb.isEmpty()) continue;
+        for (let corner = 0; corner < 8; corner++) {
+          w3.set(corner & 1 ? bb.max.x : bb.min.x, corner & 2 ? bb.max.y : bb.min.y,
+            corner & 4 ? bb.max.z : bb.min.z).project(camera);
+          bounds.expandByPoint(ndc.set((w3.x + 1) * S.w / 2, (1 - w3.y) * S.h / 2));
+        }
+      }
+      const bank = marks.firstElementChild;
+      const side = bank.offsetWidth ? bank.offsetLeft + bank.offsetWidth + 12 : 12;
+      const horizontal = card.offsetLeft > S.w * .55 && card.offsetWidth < S.w * .45;
+      const top = toolbar.offsetTop + toolbar.offsetHeight + 10;
+      const bottom = (horizontal ? S.h : card.offsetTop) - 10;
+      const right = horizontal ? card.offsetLeft - 10 : S.w - side;
+      const scale = Math.max(.01, Math.min(
+        (right - side) / (bounds.max.x - bounds.min.x),
+        (bottom - top) / (bounds.max.y - bounds.min.y)
+      ) * .96 / zoom);
+      camera.setViewOffset(S.w, S.h,
+        (bounds.max.x + bounds.min.x - (side + right) / scale) / 2,
+        (bounds.max.y + bounds.min.y - (top + bottom) / scale) / 2,
+        S.w / scale, S.h / scale);
+      const id = hover || pick;
+      labels.forEach((el, key) => el.classList.toggle("on", key === id));
+      const button = labels.get(id);
+      const visible = !!button && !!bank.offsetWidth;
+      leads.toggleAttribute("hidden", !visible);
+      if (!visible) return;
+      const bar = button.parentElement.getBoundingClientRect(), origin = ui.getBoundingClientRect();
+      const row = button.getBoundingClientRect();
+      const left = button.parentElement === bank;
+      const x = (left ? bar.right : bar.left) - origin.left;
+      const y = row.top - origin.top + row.height / 2;
+      bb.setFromObject(T.groups[id]).getCenter(cv);
+      cv.y = bb.max.y;
+      cv.project(camera);
+      const px = (cv.x + 1) * S.w / 2, py = (1 - cv.y) * S.h / 2;
+      leads.setAttribute("viewBox", `0 0 ${S.w} ${S.h}`);
+      leads.firstElementChild.setAttribute("points", `${x},${y} ${x + (left ? 20 : -20)},${y} ${px},${py}`);
+      leads.lastElementChild.setAttribute("cx", px);
+      leads.lastElementChild.setAttribute("cy", py);
     };
     S.frame = (t, d) => {
       let moved = hand.step(d) | b.step(d); const q = calm ? 1 : 1 - Math.exp(-(mode ? 2.2 : 4) * d);
@@ -165,7 +292,7 @@ export function controls({ root, page, signal }) {
       const k = T ? (mode ? T.apart(e) : (T.apart(e), ease(e))) : ease(e);
       if (!T) for (const [name, y] of Object.entries(lift)) P[name] && (P[name].position.y = at[name].y + y * k);
       const kg = T ? ease(clamp(e / 0.12)) : 0; b.group.position.y = 0.065 * kg; b.open(lerp(1.92, T ? 1.75 : 1.62, k)); b.hingeAt.position.y = b.dims.F + b.dims.TOP / 2 - b.dims.F / 2 + (T ? 0.17 : 0.2) * k; b.hingeAt.position.z = -b.d / 2 + 0.0044 - (T ? 0.2 : 0.06) * k; b.panel.position.y = -0.03 * k;
-      const goal = mode ? { yaw: 0.72 + hand.yaw, pitch: 0.42 + hand.pitch, dist: (S.w < 760 ? 0.72 : 1.25) * zoom, tx: 0, ty: 0.115, tz: -0.07, ox: S.w < 760 ? 0 : -0.04, oy: S.w < 760 ? 0.08 : 0.04 } : { ...cam, dist: cam.dist + 0.32 * k, ty: 0.03 + 0.12 * k, tz: -0.06 * k, yaw: cam.yaw + hand.yaw, pitch: cam.pitch + hand.pitch };
+      const goal = mode ? { yaw: 0.72 + hand.yaw, pitch: 0.42 + hand.pitch, dist: 1.35, tx: 0, ty: 0.2, tz: -0.1, ox: 0, oy: 0 } : { ...cam, dist: cam.dist + 0.32 * k, ty: 0.03 + 0.12 * k, tz: -0.06 * k, yaw: cam.yaw + hand.yaw, pitch: cam.pitch + hand.pitch };
       for (const f in goal) { const x = goal[f] - s[f]; if (Math.abs(x) > 1e-5) { s[f] += x * q; moved = true; } } aim(THREE, S.camera, s, S.wide); b.light(0.35 * k);
       b.group.updateMatrixWorld(true);
       const lit = mode && (hover || pick) && T?.groups[hover || pick]; edge.visible = !!lit; if (lit) { bb.setFromObject(lit); bb.getCenter(cv); bb.getSize(sz); edge.position.copy(cv); edge.scale.copy(sz).addScalar(0.003); }

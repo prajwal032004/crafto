@@ -47,11 +47,11 @@ const chapters = [
 const home = `
 <section class="sa-flight" data-flight aria-label="A flight over Dubai">
   <div class="sa-stick">
-    ${set("hero", "A white and teal airliner seen from above, flying over the sea at golden hour", "Boarding")}
+    ${set("hero", "A white and teal airliner approaching Palm Jumeirah with the Dubai Marina skyline ahead", "Boarding")}
     <div class="sa-hud" aria-hidden="true">
-      <p><i>ALT</i><b data-hud="alt">4,900</b><span>ft</span></p><p><i>GS</i><b data-hud="spd">290</b><span>kt</span></p><p><i>HDG</i><b data-hud="hdg">128</b><span>°</span></p><p><i>DXB</i><b data-hud="clock">17:31</b><span>local</span></p>
+      <p><i>ALT</i><b data-hud="alt">3,540</b><span>ft</span></p><p><i>GS</i><b data-hud="spd">290</b><span>kt</span></p><p><i>HDG</i><b data-hud="hdg">116</b><span>°</span></p><p><i>DXB</i><b data-hud="clock">17:31</b><span>local</span></p>
     </div>
-    <ol class="sa-route" aria-label="Chapters of the flight">${chapters.map((c, i) => `<li><button type="button" data-jump="${(c.at + 0.012).toFixed(3)}" aria-label="Skip to ${c.k}"><span>${String(i + 1).padStart(2, "0")}</span><em>${c.k}</em></button></li>`).join("")}<li class="sa-route-bar" aria-hidden="true"><i data-bar></i></li></ol>
+    <ol class="sa-route" aria-label="Chapters of the flight">${chapters.map((c, i) => `<li><button type="button" data-jump="${(i ? c.at + 0.012 : 0).toFixed(3)}" aria-label="Skip to ${c.k}"><span>${String(i + 1).padStart(2, "0")}</span><em>${c.k}</em></button></li>`).join("")}<li class="sa-route-bar" aria-hidden="true"><i data-bar></i></li></ol>
     <div class="sa-chapters">${chapters.map((c, i) => `<article class="sa-ch${i ? "" : " on"}" data-ch data-at="${c.at}" data-to="${c.to}"><p class="sa-k">${String(i + 1).padStart(2, "0")} / ${c.k}</p>${i ? `<h2>${c.h}</h2>` : `<h1>${c.h}</h1>`}<p>${c.t}</p></article>`).join("")}</div>
     <p class="sa-drag" aria-hidden="true">Drag to look around</p>
     <p class="sa-osm">${OSM}</p>

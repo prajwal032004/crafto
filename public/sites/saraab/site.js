@@ -1,5 +1,5 @@
 /* Saraab Air. The home page is one scroll-directed flight into Dubai; the rest of the site keeps the aircraft, the globe and the city close. */
-const V = "?v=10", HERE = "/sites/saraab/";
+const V = "?v=11", HERE = "/sites/saraab/";
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -16,6 +16,12 @@ export function controls({ root, page, signal }) {
     const read = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
     const show = () => {
       p = read(); flight?.set(p);
+      if (!flight) itinerary(p);
+    };
+    let lastProgress = -1;
+    const itinerary = (p) => {
+      if (lastProgress === p) return;
+      lastProgress = p;
       const i = Math.max(0, chs.findIndex((c) => p >= +c.dataset.at && p < +c.dataset.to));
       // Map unequal flight segments to equally spaced stops on the itinerary.
       const start = +chs[i].dataset.at, end = Math.min(1, +chs[i].dataset.to);
@@ -39,7 +45,7 @@ export function controls({ root, page, signal }) {
     const fmt = (n) => Math.round(n).toLocaleString("en-GB");
     const tick = () => {
       if (signal.aborted) return;
-      if (flight) { const s = flight.read(); hud.alt.textContent = fmt(s.alt * 3.281 / 10) + "0"; hud.spd.textContent = fmt(s.spd); hud.hdg.textContent = String(Math.round(s.hdg) || 360).padStart(3, "0"); const m = 31 + s.t * 39; hud.clock.textContent = `${17 + Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, "0")}`; }
+      if (flight) { const s = flight.read(); itinerary(s.t); hud.alt.textContent = fmt(Math.round(s.alt * .3281) * 10); hud.spd.textContent = fmt(s.spd); hud.hdg.textContent = String(Math.round(s.hdg) || 360).padStart(3, "0"); const m = 31 + s.t * 39; hud.clock.textContent = `${17 + Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, "0")}`; }
       requestAnimationFrame(tick);
     };
     import(HERE + "flight.js" + V).then(async ({ fly }) => { flight = await fly(box, { signal, progress }); if (!flight) return fail(); box.saraab = flight; frame(); flight.jump(read()); show(); tick(); document.fonts?.ready.then(frame); }).catch(fail);

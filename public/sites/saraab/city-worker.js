@@ -29,8 +29,11 @@ const PALETTE = {
   tile: [[0.56, 0.32, 0.23], [0.48, 0.28, 0.2], [0.4, 0.36, 0.32]],
 };
 function buildTile(list, heads, verts) {
+  // Recess the mechanical level on simple high rises. Keep both
+  // the mapped base footprint and the original top elevation.
+  const recessed = b => heads.n[b] === 4 && heads.h[b] - heads.mh[b] > 65;
   let nv = 0, ni = 0;
-  for (const b of list) { const n = heads.n[b]; nv += n * 4 + n; ni += n * 6 + (n - 2) * 3; }
+  for (const b of list) { const n = heads.n[b]; const bands = recessed(b) ? 3 : 1; nv += n * 4 * bands + n; ni += n * 6 * bands + (n - 2) * 3; }
   const pos = new Float32Array(nv * 3), nor = new Int8Array(nv * 3), uv = new Float32Array(nv * 2), tint = new Uint8Array(nv * 3), meta = new Uint8Array(nv * 2), idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
   let v = 0, i = 0; const xs = [], zs = [];
   for (const b of list) {
@@ -44,18 +47,44 @@ function buildTile(list, heads, verts) {
     const pal = villa ? PALETTE.villa : glass > 0.5 ? PALETTE.glass : PALETTE.stone, c = pal[Math.floor(r2 * pal.length) % pal.length];
     const roofC = villa && r > 0.62 ? PALETTE.tile[Math.floor(r * 7) % 3] : c.map((x) => x * 0.95);
     const g8 = Math.round(glass * 255), s8 = Math.round(r * 255);
+    const setback = recessed(b);
+    const shoulder = setback ? top - Math.min(22, (top - bot) * (.035 + .055 * r)) : top;
     // Walls
     let run = r * 40;
     for (let k = 0; k < n; k++) {
       const j = (k + 1) % n, ax = xs[k], az = zs[k], bx = xs[j], bz = zs[j], dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz) || 1, nx = dz / L, nz = -dx / L;
       const base = v;
-      for (const [x, y, z, u] of [[ax, bot, az, run], [bx, bot, bz, run + L], [bx, top, bz, run + L], [ax, top, az, run]]) {
+      for (const [x, y, z, u] of [[ax, bot, az, run], [bx, bot, bz, run + L], [bx, shoulder, bz, run + L], [ax, shoulder, az, run]]) {
         pos[v * 3] = x; pos[v * 3 + 1] = y; pos[v * 3 + 2] = z; nor[v * 3] = Math.round(nx * 127); nor[v * 3 + 1] = 0; nor[v * 3 + 2] = Math.round(nz * 127);
         uv[v * 2] = u; uv[v * 2 + 1] = y - bot + (bot > 0 ? 0 : 0); tint[v * 3] = c[0] * 255; tint[v * 3 + 1] = c[1] * 255; tint[v * 3 + 2] = c[2] * 255; meta[v * 2] = g8; meta[v * 2 + 1] = s8; v++;
       }
       // a0 b0 b1 a1  ->  (a0, b1, b0) (a0, a1, b1)
       idx[i++] = base; idx[i++] = base + 2; idx[i++] = base + 1; idx[i++] = base; idx[i++] = base + 3; idx[i++] = base + 2;
       run += L;
+    }
+    if (setback) {
+      const cx = (xs[0] + xs[2]) / 2, cz = (zs[0] + zs[2]) / 2;
+      const insetX = xs.map(x => cx + (x - cx) * (.52 + .33 * r2));
+      const insetZ = zs.map(z => cz + (z - cz) * (.52 + .33 * r2));
+      for (let k = 0; k < n; k++) {
+        const j = (k + 1) % n, dx = xs[j] - xs[k], dz = zs[j] - zs[k], len = Math.hypot(dx, dz) || 1;
+        for (const ledge of [true, false]) {
+          const base = v;
+          for (const [a, inner] of [[k,false],[j,false],[j,true],[k,true]]) {
+            const x = ledge && !inner ? xs[a] : insetX[a], z = ledge && !inner ? zs[a] : insetZ[a];
+            const y = !ledge && inner ? top : shoulder;
+            pos.set([x,y,z], v * 3);
+            nor.set(ledge ? [0,127,0] : [Math.round(127 * dz / len),0,Math.round(-127 * dx / len)], v * 3);
+            uv.set([a === k ? 0 : len, y - shoulder], v * 2);
+            tint.set(c.map(value => value * (ledge ? 255 : 180)), v * 3);
+            meta.set([ledge ? 0 : g8,s8], v * 2);
+            v++;
+          }
+          idx.set([base,base+2,base+1,base,base+3,base+2], i);
+          i += 6;
+        }
+      }
+      for (let k = 0; k < n; k++) { xs[k] = insetX[k]; zs[k] = insetZ[k]; }
     }
     // Roof
     const rb = v;

@@ -92,10 +92,12 @@ const pages: SitePage[] = [
     html: `
 <section class="q-apart" data-apart>
   <div class="q-pin">${stage("inside", "A Quire Book 14 taken apart into seven layers floating above an oak desk", "Undoing eight screws")}<div class="q-tags" data-tags aria-hidden="true">${parts.map(([id, , , tag, sub]) => `<span data-tag="${id}"><b>${tag}</b><i>${sub}</i></span>`).join("")}</div><label class="q-slide">Apart<input type="range" min="0" max="1" step="0.01" value="0" data-explode></label>
-    <button class="q-go d q-open" type="button" data-tear><span>Open it up</span></button>
-    <div class="q-tear" data-tear-ui hidden><svg class="q-leads" data-leads aria-hidden="true"></svg><div class="q-marks" data-marks></div>
-      <div class="q-tbar"><button class="q-go" type="button" data-tear-close><span>Close it up</span></button><div class="q-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Reset view">Reset</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button></div><p class="q-thint">Drag to turn. Scroll or pinch to zoom. Click a part.</p></div>
-      <aside class="q-card2" data-about aria-live="polite"><p class="q-k" data-about-spec>Pick a part</p><h2 data-about-name>Twenty parts, one screwdriver.</h2><p data-about-text>Hover or tap anything to read what it is and why it is there.</p></aside>
+    <button class="q-go d q-open" type="button" data-tear aria-expanded="false" aria-controls="quire-bench"><span>Open it up</span></button>
+    <div id="quire-bench" class="q-tear" data-tear-ui hidden aria-label="Explore the components" role="region">
+      <svg class="q-leads" data-leads aria-hidden="true" hidden><polyline/><circle r="4"/></svg>
+      <div class="q-tbar" data-lenis-prevent><button class="q-go" type="button" data-tear-close><span>Close it up</span></button><div class="q-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Reset view">Reset</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button></div><p class="q-thint">Drag to rotate · Scroll to zoom</p></div>
+      <div class="q-marks" data-marks></div>
+      <aside class="q-card2" data-about><select aria-label="Choose a component" data-picker></select><div aria-live="polite"><p class="q-k" data-about-spec>Pick a part</p><h2 data-about-name>Twenty parts, one screwdriver.</h2><p data-about-text>Select a part to see what it does.</p></div></aside>
     </div></div>
   <div class="q-parts"><header><p class="q-n">ii</p><h1>Inside.</h1><p>Scroll to take it apart. It goes back together the same way, which is more than you can say for most things.</p></header>${parts.map(([id, h, t], i) => `<article data-part="${id}"><p class="q-k">${i + 1} of ${parts.length}</p><h2>${h}</h2><p>${t}</p></article>`).join("")}<section class="q-spec" aria-labelledby="spec-h"><h2 id="spec-h">Spec sheet</h2><dl>${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section><footer><h2>Fixable on a kitchen table.</h2><p>Every part has a number on it and a price on our site. The battery takes eleven minutes to change. We timed a stranger.</p>${go("make", "Make yours", "d")}</footer></div>
 </section>`,

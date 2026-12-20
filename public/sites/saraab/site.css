@@ -36,7 +36,7 @@
 /* Home: the flight. */
 .sa-flight { position: relative; height: 1100svh; background: #0c1b1e; }
 .sa-stick { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); overflow: hidden; color: #fff; }
-.sa-stick::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(8,18,20,.62), rgba(8,18,20,.18) 38%, rgba(8,18,20,0) 58%), linear-gradient(0deg, rgba(8,18,20,.45), rgba(8,18,20,0) 22%); }
+.sa-stick::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(4,17,23,.82), rgba(4,17,23,.51) 35%, transparent 62%), linear-gradient(0deg, rgba(4,17,23,.8), transparent 26%); }
 .sa-chapters { position: absolute; z-index: 3; left: var(--m); top: calc(var(--head) + 1.5rem); bottom: 6.5rem; width: min(31rem, 44vw); pointer-events: none; }
 .sa-ch { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-40%); opacity: 0; visibility: hidden; transition: opacity .7s, filter .7s, transform .9s cubic-bezier(.2,.8,.2,1), visibility 0s .7s; text-shadow: 0 2px 24px rgba(0,0,0,.4); }
 .sa-ch.on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity .8s .1s, filter .9s .1s, transform 1s .1s cubic-bezier(.2,.8,.2,1), visibility 0s; }
@@ -45,7 +45,7 @@
 .sa-hud p { background: rgba(10,22,25,.62); padding: .55rem .8rem .5rem; display: grid; grid-template-columns: auto auto; column-gap: .35rem; align-items: baseline; min-width: 5.6rem; }
 .sa-hud i { grid-column: 1 / -1; font-style: normal; font-size: .52rem; letter-spacing: .2em; color: #f2c14b; } .sa-hud b { font-weight: 400; font-size: 1rem; font-variant-numeric: tabular-nums; } .sa-hud span { font-size: .55rem; color: rgba(255,255,255,.6); letter-spacing: .1em; }
 .sa-route { position: absolute; z-index: 3; left: var(--m); right: var(--m); bottom: 2.1rem; display: flex; gap: 0; margin: 0; padding: 0; list-style: none; }
-.sa-route li { flex: 1; position: relative; } .sa-route li:not(.sa-route-bar) { border-left: 1px solid rgba(255,255,255,.35); }
+.sa-route li { flex: 1; min-width: 0; position: relative; } .sa-route li:not(.sa-route-bar) { border-left: 1px solid rgba(255,255,255,.35); }
 .sa-route button { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; width: 100%; padding: .2rem .5rem .9rem; text-align: left; color: rgba(255,255,255,.6); transition: color .3s; }
 .sa-route button span { font-size: .56rem; letter-spacing: .16em; } .sa-route button em { font-style: normal; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .sa-route button:hover, .sa-route button[aria-current="step"] { color: #fff; } .sa-route button[aria-current="step"] span { color: #f2c14b; }
@@ -162,7 +162,7 @@
   .sa-logo { padding: .45rem .6rem; } .sa-logo svg { width: 1.6rem; } .sa-logo span { font-size: .68rem; letter-spacing: .1em; }
   .sa-nav a i { min-width: 1.9rem; height: 1.7rem; } .sa-nav a { min-height: 2.3rem; padding: 0 .1rem; }
   .sa-flight { height: 1000svh; }
-  .sa-stick::after { background: linear-gradient(0deg, rgba(8,18,20,.75), rgba(8,18,20,.1) 55%, rgba(8,18,20,0) 70%); }
+  .sa-stick::after { background: linear-gradient(0deg, rgba(4,17,23,.9), rgba(4,17,23,.52) 34%, rgba(4,17,23,.04) 55%, rgba(8,18,20,0) 70%); }
   .sa-chapters { left: var(--m); right: var(--m); width: auto; top: auto; bottom: 5.6rem; height: 15rem; }
   .sa-ch { top: auto; bottom: 0; transform: translateY(10%); } .sa-ch.on { transform: none; }
   .sa-ch h1, .sa-ch h2 { font-size: 1.55rem; margin-bottom: .7rem; } .sa-ch p:last-child { font-size: .95rem; }
@@ -199,6 +199,11 @@
 @media (max-width: 760px) { .sa-cabins, .sa-small { display: none; } }
 
 .sa .sa-flight { height: 900svh; }
+@media (min-width: 761px) and (max-width: 1240px) {
+  .sa .sa-route button { padding-inline: .32rem; justify-content: flex-start; min-height: 4rem; }
+  .sa .sa-route button em { white-space: normal; font-size: .55rem; letter-spacing: .05em; line-height: 1.4; }
+  .sa .sa-flight .sa-drag { bottom: 7rem; }
+}
 .sa .sa-flight [data-still] { object-position: 73% center; }
 .sa .sa-flight:has([data-three=none]) :is(.sa-drag,.sa-hud) { display: none; }
 .sa .sa-route button { min-height: 44px; color: #fff; justify-content: center; }
