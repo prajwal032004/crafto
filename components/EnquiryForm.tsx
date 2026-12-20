@@ -15,6 +15,7 @@ import {
 } from "@/lib/enquiry";
 import { EnquiryDialog, dialogPrimary, dialogSecondary } from "./EnquiryDialog";
 import { PillFace, pillClass, pillPointer } from "./PillLink";
+import styles from "./ContactSection.module.css";
 
 const empty: Enquiry = {
   name: "",
@@ -119,7 +120,7 @@ export function EnquiryForm() {
 
   return (
     <div>
-      <form ref={form} onSubmit={submit} noValidate>
+      <form ref={form} onSubmit={submit} noValidate className={styles.form} aria-label="Project enquiry">
         {values.template && (
           <p className="mb-6 flex w-fit max-w-full items-center gap-3 bg-fog py-1 pl-4 pr-1 text-[1.0625rem] leading-[1.3] text-ink">
             <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
@@ -134,13 +135,14 @@ export function EnquiryForm() {
             </button>
           </p>
         )}
-        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-[1fr_1.3fr_1.1fr] lg:items-start">
+        <div className={styles.identity}>
           <Field label="Your name" name="name" error={errors.name}>
             {(props) => (
               <input
                 {...props}
                 type="text"
                 autoComplete="name"
+                placeholder="Full name"
                 maxLength={80}
                 value={values.name}
                 onChange={(e) => set("name", e.target.value)}
@@ -154,14 +156,15 @@ export function EnquiryForm() {
                 type="email"
                 inputMode="email"
                 autoComplete="email"
+                placeholder="name@company.com"
                 maxLength={120}
                 value={values.email}
                 onChange={(e) => set("email", e.target.value)}
               />
             )}
           </Field>
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Field label="WhatsApp (optional)" name="whatsapp" error={errors.whatsapp} optional>
+          <div>
+            <Field label="WhatsApp" name="whatsapp" error={errors.whatsapp} optional>
               {(props) => (
                 <input
                   {...props}
@@ -178,7 +181,7 @@ export function EnquiryForm() {
           </div>
         </div>
 
-        <div className="lg:grid lg:grid-cols-2 lg:gap-x-6">
+        <div className={styles.options}>
           <Choice
             legend="What do you need?"
             name="type"
@@ -195,16 +198,18 @@ export function EnquiryForm() {
           />
         </div>
 
-        <div className="mt-9 lg:mt-[clamp(0.625rem,2.8svh,2.25rem)]">
-          <Field label="About the project" name="message" error={errors.message}>
+        <div className={styles.message}>
+          <Field label="About the project" name="message" error={errors.message}
+            counter={`${values.message.length} / ${MESSAGE_LIMIT}`}>
             {(props) => (
               <textarea
                 {...props}
                 rows={3}
+                placeholder="What are you building, and who is it for?"
                 maxLength={MESSAGE_LIMIT}
                 value={values.message}
                 onChange={(e) => set("message", e.target.value)}
-                className={`${props.className} block min-h-36 resize-y lg:min-h-[clamp(4rem,15svh,11rem)] leading-[1.4]`}
+                className={`${props.className} resize-y`}
               />
             )}
           </Field>
@@ -218,7 +223,7 @@ export function EnquiryForm() {
           </label>
         </div>
 
-        <div className="mt-7 lg:mt-[clamp(0.5rem,2svh,1.5rem)]">
+        <div className={styles.consent}>
           <div className="relative flex items-center gap-3">
             <input
               id="enquiry-agreed"
@@ -260,16 +265,17 @@ export function EnquiryForm() {
           {errors.agreed && (
             <p
               id="enquiry-agreed-error"
-              className="mt-1 flex items-center gap-2 text-[0.9375rem] text-ink"
+              className={styles.error}
+              role="alert"
             >
               <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
               {errors.agreed}
             </p>
           )}
-          <p className="mt-1 text-[0.9375rem] leading-[1.35] text-stone">{enquiry.extraCosts}</p>
+          <p className={styles.note}>{enquiry.extraCosts}</p>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center lg:mt-[clamp(0.625rem,2.8svh,2.25rem)] gap-x-6 gap-y-4">
+        <div className={styles.actions}>
           <button
             type="submit"
             aria-disabled={status.kind === "sending"}
@@ -279,7 +285,7 @@ export function EnquiryForm() {
           >
             <PillFace label={status.kind === "sending" ? "Sending" : enquiry.submit} />
           </button>
-          <p className="max-w-[22em] text-[0.9375rem] leading-[1.35] text-stone">
+          <p className={styles.note}>
             {enquiry.note}{" "}
             <a
               href={`${links.terms}#privacy`}
@@ -380,34 +386,35 @@ type ControlProps = {
 function Field({
   label,
   name,
+  counter,
   error,
   optional = false,
   children,
 }: {
   label: string;
   name: string;
+  counter?: string;
   error?: string;
   optional?: boolean;
   children: (props: ControlProps) => React.ReactNode;
 }) {
   const id = `enquiry-${name}`;
   return (
-    <div>
-      <label htmlFor={id} className="text-[0.9375rem] text-stone">
-        {label}
-      </label>
+    <div className={styles.field}>
+      <div className={styles.fieldTitle}>
+        <label htmlFor={id}>{label}{optional && <span> (optional)</span>}</label>
+        {counter && <span id={`${id}-count`}>{counter}</span>}
+      </div>
       {children({
         id,
         name,
         required: !optional,
         "aria-invalid": Boolean(error),
-        "aria-describedby": error ? `${id}-error` : undefined,
-        className: `mt-1 w-full rounded-none border-b bg-transparent py-2.5 text-[1.25rem] tracking-[-0.02em] text-ink outline-none placeholder:text-[#737274] lg:py-[clamp(0.25rem,1.2svh,0.625rem)] lg:text-[1.125rem] transition-[border-color,box-shadow] duration-300 focus:border-ink focus:shadow-[inset_0_-1px_0_var(--color-ink)] ${
-          error ? "border-ember" : "border-[#8d8c8f] hover:border-ink"
-        }`,
+        "aria-describedby": error ? `${id}-error` : counter ? `${id}-count` : undefined,
+        className: styles.control,
       })}
       {error && (
-        <p id={`${id}-error`} className="mt-2 flex items-center gap-2 text-[0.9375rem] text-ink">
+        <p role="alert" id={`${id}-error`} className={styles.error}>
           <span aria-hidden className="size-2 shrink-0 rounded-full bg-ember" />
           {error}
         </p>
@@ -430,9 +437,9 @@ function Choice({
   onChange: (value: string) => void;
 }) {
   return (
-    <fieldset className="mt-9 lg:mt-[clamp(0.625rem,2.8svh,2.25rem)]">
-      <legend className="text-[0.9375rem] text-stone">{legend} (optional)</legend>
-      <div className="mt-3 flex flex-wrap gap-1.5 lg:mt-2">
+    <fieldset>
+      <legend>{legend} <span>(optional)</span></legend>
+      <div className={styles.pills}>
         {options.map((option) => (
           <Pill
             key={option}
@@ -459,7 +466,7 @@ function Pill({
   onChange: () => void;
 }) {
   return (
-    <label className="meta relative flex min-h-11 cursor-pointer items-center rounded-full border border-graphite/25 px-4 lg:min-h-9 lg:px-3.5 text-graphite transition-colors duration-300 hover:border-ink has-checked:border-onyx has-checked:bg-onyx has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ember">
+    <label className={styles.pill}>
       <input
         type="radio"
         name={name}
@@ -468,6 +475,7 @@ function Pill({
         onChange={onChange}
         className="sr-only"
       />
+      <span aria-hidden className={styles.dot}><Check size={12} strokeWidth={3} /></span>
       {label}
     </label>
   );
