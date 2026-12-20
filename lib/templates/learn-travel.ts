@@ -263,49 +263,6 @@ export const learnTravel: Record<string, string> = {
     ],
   ),
 
-  "slow-water": build(
-    "Slow Water",
-    { f: ["newsreader", "hanken"], c: ["#0f3d3a", "#f6f0dc", "#f2c14e", "#e98a6b"], hs: 9, hm: 14, weight: 400, lead: 0.94, track: -0.045, italic: true, radius: 10, look: "line", nav: "bar", fx: "blur" },
-    "Four houseboats on the backwaters",
-    hero("ledger", {
-      k: "Backwater houseboats with a cook on board",
-      t: "Eight knots is *too fast*",
-      p: "Two nights through coconut country at walking pace. No engine after sunset, no schedule after lunch.",
-      b: ["Choose a boat", "The route"],
-      art: svg(1600, 560, `
-        <rect width="1600" height="560" fill="#f2c14e"/><circle data-a="par" cx="520" cy="230" r="150" fill="#fff1c7"/>
-        <g data-a="drift"><path d="M-100 300c200-50 400-20 600-40s500-30 700 0 300 10 600-10v120H-100z" fill="#4f8a6a"/></g>
-        ${[[90, 1], [230, 0.8], [1290, 1.1], [1440, 0.85], [1560, 1]].map(([x, s]) => `<g data-a="sway"><g transform="translate(${x} 340) scale(${s})"><path d="M0 0C-10-90 10-160 0-240" fill="none" stroke="#1d3a2c" stroke-width="14"/><g fill="#1d5a40">${times(7, (i) => `<path d="M0-240c30-26 80-30 116 14-44-14-80-10-116-14z" transform="rotate(${i * 51 - 20} 0 -240)"/>`)}</g></g></g>`).join("")}
-        <rect y="330" width="1600" height="230" fill="#17625c"/><g data-a="drift" stroke="#f6f0dc" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"><path d="M120 420h140M420 500h200M1180 450h190M1380 520h110M240 530h70"/></g>
-        <g data-a="float"><path d="M560 360h620c60 0 96-30 120-76-16 96-70 150-160 150H650c-70 0-120-44-150-130 10 34 30 56 60 56z" fill="#3b2417"/><path d="M620 360c-20-120 40-190 130-190h280c90 0 130 70 120 190z" fill="#b98548"/><g stroke="#8a5a2b" stroke-width="5" fill="none"><path d="M640 280c160-30 340-30 500 0M660 230c140-26 320-26 460 0"/></g>${[690, 810, 930, 1050].map((x) => `<path d="M${x} 356v-44a26 26 0 0 1 52 0v44z" fill="#fff1c7"/>`).join("")}<path d="M1180 360V250M1150 258h66" stroke="#3b2417" stroke-width="8"/></g>
-        <path d="M600 470h560" stroke="#f2c14e" stroke-opacity=".5" stroke-width="9" stroke-linecap="round" stroke-dasharray="70 34"/>`),
-    }),
-    [
-      cards("Boats", "Four boats, *one* each", [
-        ["Kingfisher", "One cabin. For two people and a lot of silence.", "₹14,000 a night", "boat"],
-        ["Heron", "Two cabins and a hammock people fight over.", "₹21,000 a night", "wave"],
-        ["Otter", "Three cabins, top deck, best for families.", "₹28,000 a night", "sun"],
-      ]),
-      steps("Route", "Two nights, *drifting*", [
-        ["Noon, cast off", "Lunch arrives before the bends do."],
-        ["Dusk, moor up", "Engine off. Frogs on."],
-        ["Morning, canoe", "Narrow canals where the boat can't go."],
-        ["Last day, drift", "Back by eleven. Slightly sunburnt."],
-      ], "alt"),
-      menu("On board", "Cooked six feet *away*", [
-        ["Karimeen in banana leaf", "Pearl spot, shallots, green pepper", "Night one"],
-        ["Red rice and sambar", "With whatever the canal shop has", "Lunch"],
-        ["Puttu and kadala", "Steamed in bamboo", "Breakfast"],
-        ["Toddy-shop prawns", "Spicy. We'll warn you twice", "Night two"],
-      ]),
-      duo("The water", "We *leave it* as it was", "Solar lights, sealed tanks, no plastic on board. The crew grew up on this lake.", ["No engine between sunset and sunrise", "Waste comes back to shore with us", "Village stops only where we're invited"], "leaf", "", 2),
-      end("Choose a boat", "Which *bend* will you sleep on?", "Best between September and March. June is for people who love rain.", "Ask about dates", "ac", [
-        ["Boat", ["Kingfisher", "Heron", "Otter"]],
-        ["Nights", ["1", "2", "3"]],
-      ]),
-    ],
-  ),
-
   offramp: build(
     "Offramp",
     { f: ["krona", "outfit"], c: ["#2b1a5a", "#fff3e6", "#ff5d73", "#ffc45c"], hs: 6.8, hm: 9.6, lead: 1, track: -0.06, radius: 40, look: "glass", nav: "pill", fx: "skew" },

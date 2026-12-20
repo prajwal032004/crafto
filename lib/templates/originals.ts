@@ -64,47 +64,6 @@ export const originals: Record<string, string> = {
   <footer><span>© Brightline Dental Studio</span><span>27th Main, HSR Layout, Bengaluru</span></footer>
 <p class="concept">Concept design by Tevanza. Fictional brand.</p>
 </div>`,
-  "aster-residences": `<div data-fx="blur" class="tpl t-aster">
-  <nav aria-label="Aster Residences"><div class="brand">ASTER <b>✦</b></div><div class="links sans"><a href="#s1">Residences</a><a href="#end">Amenities</a><a href="#end">Location</a><a href="#end">Enquire</a></div></nav>
-  <section id="start" class="hero">
-    <div class="sky"></div>
-    <svg class="city" viewBox="0 0 1280 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs><pattern id="win-aster" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="6" height="8" fill="#E9B86A" opacity=".55"/></pattern>
-      <pattern id="win-aster2" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="6" height="8" fill="#E9B86A" opacity=".18"/></pattern></defs>
-      <g fill="#0b0a08">
-        <rect x="0" y="330" width="140" height="190"/><rect x="120" y="270" width="90" height="250"/><rect x="230" y="300" width="120" height="220"/>
-        <rect x="380" y="200" width="70" height="320"/><rect x="760" y="40" width="150" height="480"/><rect x="930" y="230" width="110" height="290"/>
-        <rect x="1060" y="300" width="90" height="220"/><rect x="1160" y="250" width="120" height="270"/><rect x="470" y="340" width="260" height="180"/>
-      </g>
-      <rect x="760" y="40" width="150" height="480" fill="url(#win-aster)"/>
-      <rect x="120" y="270" width="90" height="250" fill="url(#win-aster2)"/><rect x="380" y="200" width="70" height="320" fill="url(#win-aster2)"/>
-      <rect x="930" y="230" width="110" height="290" fill="url(#win-aster2)"/><rect x="1160" y="250" width="120" height="270" fill="url(#win-aster2)"/>
-      <rect x="760" y="40" width="150" height="3" fill="#C8A96A"/><rect x="832" y="0" width="2" height="40" fill="#C8A96A" opacity=".7"/>
-    </svg>
-    <div class="hero-copy">
-      <div class="sans">Sky residences · Lavelle Road, Bengaluru</div>
-      <h1 data-t>Live above<br><i>the ordinary.</i></h1>
-      <p>Forty-two residences. One address. Possession 2028.</p>
-    </div>
-    <div class="search sans">
-      <div><small>Location</small><span>Lavelle Road</span></div>
-      <div><small>Residence</small><span>3 &amp; 4 BHK</span></div>
-      <div><small>Budget</small><span>₹4 Cr +</span></div>
-      <a href="#end">Enquire →</a>
-    </div>
-  </section>
-  <section id="s1" class="listings">
-    <div class="lhead"><h2 data-t>The <i>Residences</i></h2><span class="sans">03 Layouts · Private lift lobbies · Sky decks</span></div>
-    <div class="props">
-      <div data-r class="prop"><div class="ph" style="background:linear-gradient(170deg,#1c1712,#5d4126 70%,#b47b42)"><svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMax slice"><rect x="30" y="18" width="40" height="107" fill="#0b0a08"/><rect x="30" y="18" width="40" height="107" fill="url(#win-aster)"/></svg><span class="badge sans">Few left</span></div><h3>The Meridian</h3><div class="row sans"><span>3 BHK · 2,850 sq ft</span><b>₹4.1 Cr</b></div></div>
-      <div data-r class="prop"><div class="ph" style="background:linear-gradient(170deg,#121821,#2c3a4d 65%,#7d8aa0)"><svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMax slice"><rect x="18" y="40" width="30" height="85" fill="#0b0a08"/><rect x="52" y="10" width="32" height="115" fill="#0b0a08"/><rect x="52" y="10" width="32" height="115" fill="url(#win-aster2)"/></svg><span class="badge sans">New</span></div><h3>The Solstice</h3><div class="row sans"><span>4 BHK · 3,600 sq ft</span><b>₹5.6 Cr</b></div></div>
-      <div data-r class="prop"><div class="ph" style="background:linear-gradient(170deg,#1e1410,#6b3a22 70%,#c9824d)"><svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMax slice"><path d="M25 125V40l25-22 25 22v85z" fill="#0b0a08"/><path d="M25 125V40l25-22 25 22v85z" fill="url(#win-aster)"/></svg><span class="badge sans">Penthouse</span></div><h3>The Crown</h3><div class="row sans"><span>4 BHK · 5,200 sq ft</span><b>₹9 Cr+</b></div></div>
-    </div>
-  </section>
-  <section id="end" class="quote"><p>"Every residence faces the canopy of Cubbon Park, with light from three sides."</p><a class="sans" href="#end">Book a private viewing</a></section>
-  <footer class="sans"><span>© Aster Residences</span><span>RERA No. PRM/KA/RERA/XXXX (sample)</span><span>Instagram · LinkedIn</span></footer>
-<p class="concept">Concept design by Tevanza. Fictional brand.</p>
-</div>`,
   "fluxboard": `<div data-fx="rise" class="tpl t-flux">
   <div class="glow g1"></div><div class="glow g2"></div>
   <nav aria-label="Fluxboard"><div class="brand"><i></i>fluxboard</div><div class="links"><a href="#end">Product</a><a href="#end">Pricing</a><a href="#end">Docs</a><a href="#end">Changelog</a><a class="btn" href="#end">Start free</a></div></nav>

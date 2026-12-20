@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820">
+<defs>
+<linearGradient id="leaf" x2=".85" y2=".55"><stop stop-color="#a5ad78"/><stop offset=".52" stop-color="#5e713b"/><stop offset="1" stop-color="#263d20"/></linearGradient>
+<clipPath id="outline"><path d="M0 0Q-110-154 20-325Q6-249 32-172Q58-82 0 0"/></clipPath>
+<g id="sprig" clip-path="url(#outline)">
+<path d="M0 0Q-110-154 20-325Q6-249 32-172Q58-82 0 0" fill="url(#leaf)"/>
+<path d="M0 0Q-18-150 20-325Q6-249 32-172Q58-82 0 0" fill="#142e18" opacity=".32"/>
+<g stroke="#dfd9a3" fill="none" opacity=".48">
+<path stroke-width="2" d="M0 0Q-18-150 20-325"/>
+<path d="M0 -14q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-2 -29q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-3 -44q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-4 -59q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-5 -74q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-5 -89q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-6 -104q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-6 -119q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-6 -134q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-5 -149q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-4 -164q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-3 -179q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-2 -194q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M-1 -209q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M1 -224q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M3 -239q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M5 -254q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M8 -269q-23-22 -32-52m32 52q18-16 30-42"/>
+<path d="M10 -284q-23-22 -32-52m32 52q18-16 30-42"/>
+</g></g></defs>
+<path d="M578 850Q260 551 308 250M369 611Q261 521 180 506M423 684Q425 565 478 463" stroke="#444c29" stroke-width="7" fill="none"/>
+<use href="#sprig" transform="translate(300 356) rotate(-6) scale(0.98)"/>
+<use href="#sprig" transform="translate(305 414) rotate(31) scale(1)"/>
+<use href="#sprig" transform="translate(314 479) rotate(-38) scale(1.13)"/>
+<use href="#sprig" transform="translate(351 561) rotate(21) scale(0.87)"/>
+<use href="#sprig" transform="translate(238 532) rotate(-51) scale(0.86)"/>
+<use href="#sprig" transform="translate(306 570) rotate(-83) scale(0.91)"/>
+<use href="#sprig" transform="translate(465 487) rotate(7) scale(1.12)"/>
+<use href="#sprig" transform="translate(429 620) rotate(45) scale(0.89)"/>
+<use href="#sprig" transform="translate(442 704) rotate(-66) scale(1.12)"/>
+<use href="#sprig" transform="translate(535 803) rotate(-82) scale(1.25)"/>
+<use href="#sprig" transform="translate(521 791) rotate(11) scale(0.84)"/>
+</svg>

@@ -19,8 +19,8 @@ const finishes: [string, string, string][] = [
 ];
 
 const chapters: [string, string, string, string][] = [
-  ["closed", `<h1><span>Quire</span> <span>Book 14</span></h1>`, "Shut, it is 15.5 millimetres. Open, it is where the work happens. A quire is twenty-four sheets of paper, folded once, which seemed like the right amount of computer.", `<p class="q-cue">Scroll, and it opens</p>`],
-  ["open", `<h2>Opens with<br>one finger.</h2>`, "The hinge is weighted so the base stays on the desk while the lid comes up. We tested it on a stack of post, a tablecloth and a train out of Bristol. It stops where you leave it.", ""],
+  ["closed", `<h1><span>Quire</span> <span>Book 14</span></h1>`, "A 14-inch notebook that folds down to 15.5 mm. Lift the lid and try the desktop.", `<p class="q-cue">Scroll, and it opens</p>`],
+  ["open", `<h2>Opens with<br>one finger.</h2>`, "The weighted hinge keeps the base on the desk. Lift the lid with one finger and it stops where you leave it.", ""],
   ["keys", `<h2>Keys that go<br>somewhere.</h2>`, "1.1 millimetres of travel and a firm floor under every key. Type on your own keyboard now. This one is listening.", `<p class="q-typed" data-typed aria-live="polite"></p>`],
   ["side", `<h2>Ports,<br>plural.</h2>`, "Power and two USB-C on the left. One more USB-C on the right, a card slot, and a headphone socket for people who still own good headphones. No adapters in a drawer.", ""],
   ["thin", `<h2>15.5 mm.<br>1.36 kg.</h2>`, "Thinner than the notebook next to it, and the notebook has fewer pages. It goes in a bag next to a lunch and nobody gets hurt.", ""],

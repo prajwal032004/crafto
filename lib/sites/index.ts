@@ -2,21 +2,27 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { aster } from "./aster-residences";
+import { barkwell } from "./barkwell-vets";
 import { bytehook } from "./bytehook";
 import { commitSchool } from "./commit-school";
+import { coverDrive } from "./cover-drive";
 import { darkfield } from "./darkfield";
 import { fluxboard } from "./fluxboard";
 import { halflight } from "./halflight";
 import { hotelParasol } from "./hotel-parasol";
 import { karvane } from "./karvane";
+import { kindroom } from "./kindroom";
 import { kickfold } from "./kickfold";
 import { longSunday } from "./long-sunday";
 import { maisonNoor } from "./maison-noor";
 import { palisadeSecurity } from "./palisade-security";
+import { petrichorHouse } from "./petrichor-house";
 import { parley } from "./parley";
 import { popsmith } from "./popsmith";
 import { saffronTable } from "./saffron-table";
 import { saraab } from "./saraab";
+import { slowWater } from "./slow-water";
 import { sevrin } from "./sevrin";
 import { quire } from "./quire";
 import { studioFerro } from "./studio-ferro";
@@ -25,22 +31,28 @@ import { tinyOrchard } from "./tiny-orchard";
 import type { Site } from "./types";
 
 export const sites: Record<string, Site> = {
+  "aster-residences": aster,
+  "barkwell-vets": barkwell,
   bytehook,
   "commit-school": commitSchool,
+  "cover-drive": coverDrive,
   "saffron-table": saffronTable,
   "studio-ferro": studioFerro,
   "hotel-parasol": hotelParasol,
   "maison-noor": maisonNoor,
   halflight,
   kickfold,
+  kindroom,
   karvane,
   "long-sunday": longSunday,
   sevrin,
+  "slow-water": slowWater,
   quire,
   saraab,
   fluxboard,
   popsmith,
   parley,
+  "petrichor-house": petrichorHouse,
   tillo,
   darkfield,
   "palisade-security": palisadeSecurity,

@@ -1,5 +1,5 @@
 /* Saraab Air. The home page is one scroll-directed flight into Dubai; the rest of the site keeps the aircraft, the globe and the city close. */
-const V = "?v=9", HERE = "/sites/saraab/";
+const V = "?v=10", HERE = "/sites/saraab/";
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -15,8 +15,12 @@ export function controls({ root, page, signal }) {
     let flight = null, p = 0, current = -1;
     const read = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
     const show = () => {
-      p = read(); flight?.set(p); bar?.style.setProperty("--p", p.toFixed(4));
+      p = read(); flight?.set(p);
       const i = Math.max(0, chs.findIndex((c) => p >= +c.dataset.at && p < +c.dataset.to));
+      // Map unequal flight segments to equally spaced stops on the itinerary.
+      const start = +chs[i].dataset.at, end = Math.min(1, +chs[i].dataset.to);
+      const route = (i + clamp((p - start) / (end - start))) / chs.length;
+      bar.parentElement.style.setProperty("--progress", route.toFixed(4));
       if (i !== current) { current = i; chs.forEach((c, k) => c.classList.toggle("on", k === i)); steps.forEach((s, k) => (k === i ? s.setAttribute("aria-current", "step") : s.removeAttribute("aria-current"))); }
     };
     // The part of the picture no words cover: the aircraft is kept inside it.

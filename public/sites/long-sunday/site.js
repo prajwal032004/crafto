@@ -3,7 +3,11 @@ const LIB = "/sites/long-sunday/room.js", KIT = "/lib/three-kit.js", key = "long
 const gbp = (n) => `£${n.toLocaleString("en-GB")}`, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => x * x * (3 - 2 * x);
 const STANDARD = { w: 4.6, d: 3.8, wall: "sage", items: [["matinee", 0.35, -1.35, 0, "rust"], ["feet", 0.35, 0, 0], ["nap", -1.6, 0.55, 1.15, "navy"], ["plant", 1.95, -1.5, 0], ["dusk", 0.35, -0.1, 0]] };
 
+import { tour } from "../tour.js";
+
 export function controls({ root, page, signal }) {
+  if (page === "home") tour(root.querySelector("[data-house]"), ["Garden","Nap","Matinée","Second Cup","Out of Sight","Half Read"], signal,
+    ["home", "p-nap", "p-matinee", "p-cup", "p-sight", "p-half"].map(name => `/sites/long-sunday/${name}.webp`));
   const $ = (s) => root.querySelector(s), all = (s) => [...root.querySelectorAll(s)], on = (el, t, f) => el?.addEventListener(t, f, { signal });
   const ls = $(".ls"), box = $("[data-set]"), load = $("[data-load]"), pieces = JSON.parse($("[data-pieces]").textContent), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const progress = (k) => { const n = Math.round(k * 100); if (load && n > +load.textContent) load.textContent = n; }, fail = (e) => { if (e) console.warn(e); box.dataset.three = "none"; };
@@ -13,7 +17,7 @@ export function controls({ root, page, signal }) {
   if (page === "home") import(LIB).then(async ({ house }) => {
     const h = await house(box, { signal, progress }); if (!h) return fail(); const sec = $("[data-house]"), arts = all("[data-room]"), sw = $("[data-lamps]"); let last = -1, asked = null; sec.classList.add("live");
     // The first stretch is the garden: the whole house, closed. Then the camera walks up to each room in turn.
-    const go = () => { const r = sec.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight)) * (arts.length - 1), q = Math.max(0, p - 1), i = Math.min(arts.length - 3, Math.floor(q)), k = ease(clamp((q - i - 0.15) / 0.7)), o = ease(clamp(1 - p * 1.1)), tall = h.S.wide < 0.9, mix = (a, b) => a + (b - a) * o; h.aim.x = mix((i + k) * h.W, h.mid); h.aim.z = mix((tall ? 8.4 : 10.9) + Math.sin(k * Math.PI) * 2.2, 29); h.aim.y = mix(tall ? 1.15 : 1.42, 1.05); h.aim.lift = mix(tall ? 1.95 : 2.15, 5.6); h.aim.turn = Math.sin(k * Math.PI) * 0.35 * (1 - o); h.aim.out = o; const n = Math.round(p); if (n !== last) { last = n; arts.forEach((a, q) => a.classList.toggle("on", q === n)); if (asked === null) set(n === 4); } };
+    const go = () => { const r = sec.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight)) * (arts.length - 1), q = Math.max(0, p - 1), i = Math.min(arts.length - 3, Math.floor(q)), k = ease(clamp((q - i - 0.1) / 0.8)), o = ease(clamp(1 - p * 1.1)), tall = h.S.wide < 0.9, mix = (a, b) => a + (b - a) * o; h.aim.x = mix((i + k) * h.W, h.mid); h.aim.z = mix((tall ? 8.4 : 10.2) + Math.sin(k * Math.PI) * 2.8, 29); h.aim.y = mix(tall ? 1.15 : 1.42, 1.05); h.aim.lift = mix(tall ? 1.95 : 2.15, 5.6); h.aim.turn = Math.sin(2 * k * Math.PI) * 0.22 * (1 - o); h.aim.out = o; const n = Math.round(p); if (n !== last) { last = n; if (asked === null) set(n === 4); } };
     const set = (eve) => { h.day.want = eve ? 0 : 1; ls.classList.toggle("eve", eve); sw.setAttribute("aria-pressed", eve); sw.lastElementChild.textContent = eve ? "Open the curtains" : "Draw the curtains"; };
     on(sw, "click", () => { asked = !(asked ?? last === 4); set(asked); }); on(window, "scroll", go); on(window, "resize", go); on(window, "pointermove", (e) => { if (e.pointerType === "mouse") { h.look.x = (e.clientX / innerWidth - 0.5) * 2; h.look.y = (e.clientY / innerHeight - 0.5) * 2; } }); go(); Object.assign(h.cam, h.aim, { z: h.aim.z + (still ? 0 : 6) });
   }).catch(fail);

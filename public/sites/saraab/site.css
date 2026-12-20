@@ -50,7 +50,7 @@
 .sa-route button span { font-size: .56rem; letter-spacing: .16em; } .sa-route button em { font-style: normal; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .sa-route button:hover, .sa-route button[aria-current="step"] { color: #fff; } .sa-route button[aria-current="step"] span { color: #f2c14b; }
 .sa-route-bar { position: absolute !important; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.2); border: 0 !important; }
-.sa-route-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: #f2c14b; }
+.sa-route-bar i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); background: #f2c14b; }
 .sa-flight .sa-drag { bottom: 6.4rem; } .sa-flight .sa-osm { bottom: .6rem; }
 
 .sa-after { padding: clamp(5rem, 12vw, 10rem) var(--m) clamp(3rem, 6vw, 5rem); }
@@ -197,3 +197,25 @@
 .sa-ch .sa-k { letter-spacing: .22em; font-size: .68rem; }
 @media (prefers-reduced-motion: reduce) { .sa-ch { filter: none; } }
 @media (max-width: 760px) { .sa-cabins, .sa-small { display: none; } }
+
+.sa .sa-flight { height: 900svh; }
+.sa .sa-flight [data-still] { object-position: 73% center; }
+.sa .sa-flight:has([data-three=none]) :is(.sa-drag,.sa-hud) { display: none; }
+.sa .sa-route button { min-height: 44px; color: #fff; justify-content: center; }
+.sa .sa-route button span { font-size: .7rem; }
+.sa .sa-route button[aria-current] { background: linear-gradient(transparent,#f2c14b30); }
+.sa .sa-route-bar::after { content: "✈"; position: absolute; bottom: 0; left: calc(100% * var(--progress,0)); transform: translate(-50%,50%); color: #ffda70; font: 1.45rem/1 system-ui; }
+.sa .sa-ch .sa-k { font-size: .75rem; }
+.sa .sa-ch h1 { letter-spacing: -.045em; }
+@media (max-width: 760px) {
+  .sa .sa-route button { align-items: center; }
+  .sa .sa-ch h1, .sa .sa-ch h2 { font-size: clamp(1.45rem,6vw,2rem); margin-bottom: .65rem; }
+  .sa .sa-ch p:last-child { font-size: 1rem; }
+}
+@media (max-height: 32rem) {
+  .sa .sa-flight :is(.sa-drag,.sa-hud) { display: none; }
+  .sa .sa-flight .sa-chapters { bottom: 4.7rem; top: calc(var(--head) + .5rem); width: 48%; height: auto; }
+  .sa .sa-ch :is(h1,h2) { font-size: 1.35rem; margin-bottom: .35rem; }
+  .sa .sa-ch p:last-child { font-size: .85rem; }
+  .sa .sa-route button em { display: none; }
+}

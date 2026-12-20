@@ -29,7 +29,7 @@ export const categories: Category[] = [
     name: "Health & Care",
     note: "Calm first, then clear prices and an easy booking.",
     templates: [
-      t("barkwell-vets", "Barkwell Vets", "Animal clinic", "Cheerful, illustrated"),
+      t("barkwell-vets", "Barkwell Vets", "Animal clinic", "Playful, photo-led"),
       t("brightline-dental", "Brightline Dental", "Dentist", "Clean, friendly"),
       t("halden-skin", "Halden Skin", "Skin clinic", "Soft, refined"),
       t("kindroom", "Kindroom", "Therapy", "Gentle, rounded"),
@@ -65,7 +65,7 @@ export const categories: Category[] = [
     name: "Sport & Fitness",
     note: "Timetables and passes with some energy in them.",
     templates: [
-      t("cover-drive", "Cover Drive", "Cricket academy", "Sporting, painterly"),
+      t("cover-drive", "Cover Drive", "Cricket academy", "Sporting, interactive 3D"),
       t("ironhouse", "Ironhouse", "Gym", "Bold, high-energy"),
       t("sunday-strides", "Sunday Strides", "Running club", "Fast, slanted"),
       t("chalk-and-crux", "Chalk & Crux", "Climbing gym", "Chunky, colourful"),

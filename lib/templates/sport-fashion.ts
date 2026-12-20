@@ -47,51 +47,6 @@ export const sportFashion: Record<string, string> = {
     ],
   ),
 
-  "cover-drive": build(
-    "Cover Drive",
-    { f: ["oswald", "libre"], c: ["#eef0e4", "#10291c", "#c5202f", "#86b85c"], hs: 10, hm: 14.5, weight: 600, lead: 0.96, track: -0.025, upper: true, radius: 4, look: "print", nav: "center", fx: "lines" },
-    "Indoor nets and full-size ground",
-    hero("full", {
-      k: "Cricket academy, ages 8 to 18",
-      t: "Head still.|Elbow *high.*",
-      p: "Qualified coaches, twelve lanes and one proper pavilion clock. We teach the forward defence first and don't apologise.",
-      b: ["Book a trial net", "Our programmes"],
-      art: svg(1600, 900, `
-        <rect width="1600" height="900" fill="#bcd9e6"/><circle data-a="par" cx="1330" cy="180" r="80" fill="#fff6d8"/>
-        <g data-a="drift" fill="#fff"><path d="M260 190a52 52 0 0 1 98-18 42 42 0 0 1 64 34 34 34 0 0 1-6 68H274a44 44 0 0 1-14-84z"/></g>
-        <path d="M0 470c300-80 500-20 800-50s500-60 800 10v470H0z" fill="#5f9148"/><path d="M0 560c400-50 1200-50 1600 0v340H0z" fill="#86b85c"/>
-        <g transform="translate(690 104) scale(0.8)"><path d="M140 430h330v90H140zM190 430l115-80 115 80z" fill="#fbf7ea"/><path d="M190 430l115-80 115 80z" fill="#c5202f"/><circle cx="305" cy="404" r="17" fill="#fff"/>${times(6, (i) => `<rect x="${162 + i * 52}" y="452" width="28" height="68" fill="#10291c"/>`)}</g>
-        <path d="M760 560h220l260 340H600z" fill="#d9bf86"/>
-        <g data-a="sway"><g transform="translate(1060 300)"><path d="M60 200L10 440h66l34-170 60 170h66L170 200z" fill="#fbf7ea"/><path d="M36 60h130l22 160H40z" fill="#fff"/><circle cx="104" cy="16" r="44" fill="#8c5a36"/><path d="M58 10a48 48 0 0 1 94-6l24 10v14H60z" fill="#10291c"/><path d="M60 84L-30 150l50 24M150 84l-60 80-70 10" fill="none" stroke="#8c5a36" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 160L-120 290" stroke="#d9a35a" stroke-width="40" stroke-linecap="round"/><path d="M22 260h50v180H4zM176 260h50l8 180h-66z" fill="#e8e4d2"/></g></g>
-        <path data-a="draw" d="M860 620C760 520 560 420 300 250" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 16" stroke-linecap="round"/><circle data-a="pulse" cx="300" cy="250" r="22" fill="#c5202f"/>`),
-      x: ["12 lanes", "Bowling machines", "Girls' and boys' squads"],
-    }),
-    [
-      cards("Programmes", "Start where you *are*", [
-        ["First bat", "Soft ball, big smiles, proper grip.", "Ages 8 to 10", "bat"],
-        ["Development", "Three sessions a week and a match on Saturday.", "Ages 11 to 14", "ball"],
-        ["Squad", "Video review, fitness and away fixtures.", "Ages 15 to 18, by trial", "seal"],
-      ]),
-      table("Nets", "Weekly *order of play*", [
-        ["Day", "4:00 PM", "5:30 PM", "7:00 PM"],
-        ["Monday", "First bat", "Development, batting", "Squad, spin"],
-        ["Wednesday", "Fielding for all", "Development, pace", "Squad, batting"],
-        ["Friday", "First bat", "Keepers only", "Squad, fitness"],
-        ["Saturday", "*Match day*", "*Match day*", "Tea"],
-      ], "alt"),
-      words("What we teach", "Runs matter. So does *walking back* when you've nicked it."),
-      plans("Fees", "Per term, all *in*", [
-        ["First bat", "₹6,500", "12 weeks", ["Two sessions weekly", "Bat and pads lent", "Progress card"]],
-        ["Development", "₹11,000", "12 weeks", ["Three sessions weekly", "Saturday match", "Training shirt"]],
-        ["Squad", "₹16,000", "12 weeks", ["Five sessions weekly", "Video review", "Away travel"]],
-      ]),
-      end("Trial net", "One net. No *pressure.*", "Forty-five minutes with a coach. Borrow our kit.", "Book the trial", "ac", [
-        ["Age", ["8 to 10", "11 to 14", "15 to 18"]],
-        ["Mostly a", ["Batter", "Bowler", "Keeper", "Not sure"]],
-      ]),
-    ],
-  ),
-
   "chalk-and-crux": build(
     "Chalk & Crux",
     { f: ["bowlby", "outfit"], c: ["#1f2a44", "#fdf0e0", "#ff7043", "#43d1c0"], hs: 8.6, hm: 12.2, lead: 0.96, track: -0.02, upper: true, radius: 24, look: "soft", nav: "pill", fx: "zoom" },
@@ -314,44 +269,4 @@ export const sportFashion: Record<string, string> = {
     ],
   ),
 
-  "petrichor-house": build(
-    "Petrichor House",
-    { f: ["caslon", "tenor"], c: ["#e6e1d6", "#2a2c24", "#586b3c", "#b7a6c9"], hs: 10.4, hm: 14.6, lead: 0.92, track: -0.045, look: "line", nav: "center", fx: "blur" },
-    "Blended and bottled in small numbers",
-    hero("side", {
-      k: "Perfume made from places",
-      t: "The smell of *first rain*",
-      p: "Four scents, each built from one hour in one landscape. Try them on paper before skin.",
-      b: ["Order samples", "Meet the four"],
-      art: svg(700, 900, `
-        <defs><linearGradient id="ph1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#aebd93"/><stop offset="1" stop-color="#586b3c"/></linearGradient></defs>
-        <rect width="700" height="900" fill="#b7a6c9"/><g data-a="drift"><path d="M-100 620c200-90 350-30 500-80s260-40 500 10v400H-100z" fill="#8f7da6"/></g><rect y="770" width="700" height="130" fill="#2a2c24"/>
-        <g stroke="#f4f0ff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round">${times(34, (i) => `<path data-a="rain" d="M${(i * 83) % 700} ${(i * 137) % 640}l-10 46"/>`)}</g>
-        <g data-a="float"><rect x="190" y="330" width="320" height="440" rx="26" fill="#f4f1ea" opacity=".9"/><rect x="212" y="450" width="276" height="298" rx="14" fill="url(#ph1)"/><rect x="300" y="262" width="100" height="70" fill="#d9d2c0"/><rect x="266" y="130" width="168" height="140" rx="12" fill="#2a2c24"/><rect x="262" y="520" width="176" height="150" fill="#f4f1ea"/><path d="M350 546c24 30 34 46 34 62a34 34 0 0 1-68 0c0-16 10-32 34-62z" fill="#586b3c"/><path d="M228 352v380" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/></g>
-        <g data-a="sway"><path d="M610 780C590 640 640 560 600 440M606 640c50-30 70-70 70-120-50 20-72 60-70 120M600 560c-50-20-70-60-72-110 46 16 74 56 72 110" fill="none" stroke="#2a2c24" stroke-width="7"/></g>`),
-    }),
-    [
-      pan("Scents", "Four *hours*, four places", [
-        ["4 PM, red soil", "Wet earth, vetiver and the minute before thunder.", "wave"],
-        ["6 AM, tea slope", "Green leaf, cold mist, woodsmoke far away.", "leaf"],
-        ["Noon, salt pan", "Mineral, bright, a little lonely.", "sun"],
-        ["10 PM, jasmine lane", "White flowers and someone's dinner.", "flower"],
-      ]),
-      words("How it's made", "We sit in a place for an hour and write down *everything*. The perfume is what's left when the notes are crossed out.", "alt"),
-      shop("Order", "Paper first, then *skin*", [
-        ["Sample set, all four", "₹650", "dropper", "Start here"],
-        ["Red Soil, 50 ml", "₹4,800", "flacon"],
-        ["Tea Slope, 50 ml", "₹4,800", "flacon"],
-        ["Jasmine Lane, 50 ml", "₹5,200", "flacon"],
-      ]),
-      faq("Wearing it", "Small *advice*", [
-        ["How long does it last?", "Six to eight hours on skin, days on a scarf."],
-        ["Is it safe for sensitive skin?", "Try the sample on your inner arm for a day. The full ingredient list is on every box."],
-        ["Can I refill the bottle?", "Yes, for a third less. Post it or bring it in."],
-      ]),
-      end("Samples", "Wear one for a *week*", "The price of the sample set comes off your first bottle.", "Send me samples", "ac", [
-        ["I like", ["Green", "Floral", "Smoky", "Surprise me"]],
-      ]),
-    ],
-  ),
 };

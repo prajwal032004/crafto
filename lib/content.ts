@@ -222,10 +222,10 @@ export const notFound = {
 export const templatesPage = {
   eyebrow: "Tevanza Templates",
   title: "Pick your direction.",
-  lead: "A wide range of concept websites across industries, all designed in-house. Open one, scroll it like a real site, then tell us which feels like you. We build yours from scratch around your brand.",
+  lead: "Explore working websites by industry. Try a design, then tell us what fits your brand.",
   built: "Built around your brand",
   setup: "We help with setup and deployment when you need it. Domains, hosting and any other third-party subscriptions are paid to those companies separately.",
-  premium: "Each of these is a production of its own: a detailed model, lighting set by hand, and scenes you can walk around. They cost more than our other templates, and we quote each one separately.",
+  premium: "Choose a preview, then open the site to explore it in 3D. We quote each experience separately.",
   premiumDetails: {
     karvane: "Scroll from night to sunrise around the car, open its doors, take it to pieces, then build your own.",
     "long-sunday": "Glide through five furnished rooms, draw the curtains, then move the furniture into a room of your own.",

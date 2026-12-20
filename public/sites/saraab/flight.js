@@ -123,8 +123,8 @@ export async function fly(box, { signal, progress }) {
     path.getPointAt(uu, pos); path.getPointAt(Math.min(1, uu + 0.002), ahead);
     if (uu > 0.998) { path.getPointAt(0.996, ahead); fwd.subVectors(pos, ahead).normalize(); } else fwd.subVectors(ahead, pos).normalize();
     // Bank into turns: compare the heading now with the heading a little further on.
-    const a1 = path.getTangentAt(Math.max(0, uu - 0.004)), a2 = path.getTangentAt(Math.min(1, uu + 0.004)), turnRate = Math.atan2(a1.x * a2.z - a1.z * a2.x, a1.x * a2.x + a1.z * a2.z);
-    const wantBank = THREE.MathUtils.clamp(-turnRate * 9, -0.45, 0.45) * (1 - THREE.MathUtils.smoothstep(uu, 0.93, 0.97));
+    const a1 = path.getTangentAt(Math.max(0, uu - 0.002)), a2 = path.getTangentAt(Math.min(1, uu + 0.006)), turnRate = Math.atan2(a1.x * a2.z - a1.z * a2.x, a1.x * a2.x + a1.z * a2.z);
+    const wantBank = THREE.MathUtils.clamp(-turnRate * 8, -0.4, 0.4) * (1 - THREE.MathUtils.smoothstep(uu, 0.93, 0.97));
     bank += (wantBank - bank) * (still ? 1 : 1 - Math.exp(-3 * d));
     const bob = still ? 0 : Math.sin(time * 0.7) * 2.2 + Math.sin(time * 1.9) * 0.6;
     A.group.position.copy(pos).y += bob * (1 - THREE.MathUtils.smoothstep(uu, 0.93, 0.97));

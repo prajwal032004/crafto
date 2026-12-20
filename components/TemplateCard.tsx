@@ -10,7 +10,7 @@ export function TemplateCard({ template, pages = 0, large = false }: { template:
 
   return (
     <a href={`${links.templates}${slug}/`} className="template-card group flex min-h-0 flex-col">
-      <div className="flex min-h-0 flex-col border border-ink/12 bg-white transition-[box-shadow,translate] duration-500 ease-weighted group-hover:-translate-y-1 group-hover:shadow-[0_28px_50px_-30px_rgb(0_0_0/0.5)] lg:grow">
+      <div className="flex min-h-0 flex-col border border-ink/12 bg-white transition-[box-shadow,translate] duration-500 ease-weighted group-hover:-translate-y-1 group-hover:shadow-[0_28px_50px_-30px_rgb(0_0_0/0.5)] md:grow">
         <div aria-hidden className="flex h-6 shrink-0 items-center gap-1 border-b border-ink/12 px-2.5">
           {[0, 1, 2].map((i) => (
             <i key={i} className="size-1.5 rounded-full bg-mist" />
@@ -19,7 +19,7 @@ export function TemplateCard({ template, pages = 0, large = false }: { template:
         </div>
         <div
           className={`template-window relative overflow-hidden bg-fog lg:aspect-auto lg:min-h-28 lg:grow ${
-            large ? "aspect-[4/3]" : "aspect-[4/5]"
+            large ? "aspect-[4/3] md:aspect-auto md:grow" : "aspect-[4/5]"
           }`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

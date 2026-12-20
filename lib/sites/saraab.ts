@@ -34,7 +34,7 @@ const dests: Dest[] = [
 ];
 
 const chapters = [
-  { at: 0.0, to: 0.085, k: "Over the Gulf", h: "Land in Dubai the long way round.", t: "Scroll to fly in. It takes about four minutes, or as long as you like. The seatbelt sign is off." },
+  { at: 0.0, to: 0.085, k: "Over the Gulf", h: "Land in Dubai the long way round.", t: "Scroll to descend, or choose a landmark along the route to Runway 12 Left." },
   { at: 0.085, to: 0.2, k: "The Palm", h: "Seventeen fronds and a breakwater.", t: "From up here it finally looks like the drawing. The crescent keeps the waves off, and the hotel on it keeps the crescent busy." },
   { at: 0.2, to: 0.33, k: "Marina and JBR", h: "A river someone dug.", t: "Dubai Marina is three kilometres of water lined with towers that were sand in 2002. The wheel on the island takes 38 minutes to go round once." },
   { at: 0.33, to: 0.43, k: "The sail", h: "321 metres, on its own island.", t: "It stands 280 metres out to sea so its shadow never falls on the beach. The helipad once held a tennis match. Nobody lobbed." },

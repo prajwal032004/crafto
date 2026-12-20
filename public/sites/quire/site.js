@@ -23,7 +23,10 @@ async function scene(box, { signal, progress, props = true }) {
   const [, room] = await Promise.all([fonts(), B.desk(S, { props })]); performance.mark("q-desk"); if (signal.aborted) return null; return { B, S, room, THREE: B.THREE };
 }
 
+import { tour } from "../tour.js";
+
 export function controls({ root, page, signal }) {
+  if (page === "home") tour(root.querySelector("[data-story]"), ["Book 14","Hinge","Keyboard","Ports","Profile","Desktop"], signal);
   const $ = (s) => root.querySelector(s), all = (s) => [...root.querySelectorAll(s)], on = (el, t, f, o = {}) => el?.addEventListener(t, f, { signal, ...o });
   const box = $("[data-stage]"), load = $("[data-load]"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const progress = (k) => { const n = Math.round(k * 100); if (load && n > +load.textContent) load.textContent = n; }, fail = (e) => { if (e) console.warn(e); if (box) box.dataset.three = "none"; };
@@ -53,7 +56,7 @@ export function controls({ root, page, signal }) {
     ];
     const hand = turn(box, { signal, low: -0.3, high: 0.55, left: -1.1, right: 1.1, onhold: () => $("[data-drag]")?.classList.add("gone") });
     let p = 0, last = -1, idle = 0, typed = "", demo = 0, dk = 0; const typedEl = $("[data-typed]"), dim = $("[data-dim]");
-    let keepY = 0; const place = () => { if (goal) return; const r = sec.getBoundingClientRect(); p = clamp(-r.top / Math.max(1, r.height - innerHeight)) * (arts.length - 1); const n = Math.round(p); if (n !== last) { last = n; arts.forEach((a, i) => a.classList.toggle("on", i === n)); hand.toYaw = hand.toPitch = 0; } S.dirty = true; };
+    let keepY = 0; const place = () => { if (goal) return; const r = sec.getBoundingClientRect(); p = clamp(-r.top / Math.max(1, r.height - innerHeight)) * (arts.length - 1); const n = Math.round(p); if (n !== last) { last = n; hand.toYaw = hand.toPitch = 0; } S.dirty = true; };
     on(window, "scroll", place, { passive: true }); on(window, "resize", place); place();
     const cur = { ...SHOTS[0], yaw: SHOTS[0].yaw + (calm ? 0 : 0.5), dist: SHOTS[0].dist * (calm ? 1 : 1.25) }, want = {}, story = new THREE.PerspectiveCamera(S.camera.fov), from = { p: new THREE.Vector3(), q: new THREE.Quaternion() }, n = new THREE.Vector3(), c = new THREE.Vector3(), v = new THREE.Vector3();
 
@@ -76,8 +79,15 @@ export function controls({ root, page, signal }) {
 
     S.frame = (t, d) => {
       let moved = room.day.step(d) | b.step(d) | hand.step(d);
-      const i = Math.min(SHOTS.length - 2, Math.floor(p)), k = ease(clamp((p - i - 0.22) / 0.56)), A = SHOTS[i], Z = SHOTS[i + 1];
+      const i = Math.min(SHOTS.length - 2, Math.floor(p)), k = ease(clamp((p - i - 0.12) / 0.76)), A = SHOTS[i], Z = SHOTS[i + 1];
       for (const f in A) want[f] = lerp(A[f], Z[f], k);
+      // Keep the lens clear of the hinge while the lid rises, then settle into the keys.
+      const arc = Math.sin(Math.PI * k);
+      if (i === 0 || i === 4) {
+        want.pitch += arc * 0.13;
+        want.dist += arc * 0.09;
+        want.lid = lerp(A.lid, Z.lid, 1 - (1 - k) ** 2);
+      }
       if (goal) want.lid = Math.max(want.lid, 1.9); want.yaw += hand.yaw; want.pitch += hand.pitch;
       const q = calm ? 1 : 1 - Math.exp(-4.2 * d); for (const f in want) { const s = want[f] - cur[f]; if (Math.abs(s) > 1e-5) { cur[f] += s * q; moved = true; } }
       b.open(cur.lid); story.fov = S.camera.fov; aim(THREE, story, cur, S.wide);

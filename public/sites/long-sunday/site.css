@@ -1,3 +1,4 @@
+@import url("../tour.css");
 /* Long Sunday: a picture book about a house. Paint colours, a fat friendly serif, round corners like cushions. */
 .ls { --bar: 3.375rem; --paper: #f3ead9; --ink: #2b2118; --m: clamp(1rem, 3vw, 3rem); --soft: #6d5f50; background: var(--paper); color: var(--ink); font: 400 clamp(1.0625rem, 1.2vw, 1.25rem)/1.5 var(--f-bricolage), sans-serif; overflow: clip; position: relative; transition: background 1.2s, color 1.2s; } .ls.eve { --paper: #1c2438; --ink: #f7e9d2; --soft: #b9b3b4; }
 .ls img { display: block; max-width: 100%; height: auto; } .ls a { color: inherit; } .ls button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; } .ls :focus-visible { outline: 3px solid #a3401f; outline-offset: 3px; } .ls.eve :focus-visible { outline-color: #ffd3a0; }
@@ -27,3 +28,20 @@
 @media (max-width: 60rem) { .ls-nav { left: .6rem; right: .6rem; transform: none; bottom: .6rem; } .ls-nav a { flex: 1 1 auto; padding: 0 .3rem; font-size: .8125rem; } .stayed > div, .try, .visit, .one, .plan, .ls-foot > div, .where { grid-template-columns: minmax(0, 1fr); } .stayed li { grid-template-columns: 1fr; gap: .25rem; } .stayed b, .stayed li:first-child b { left: auto; right: 0; top: .45rem; color: inherit; text-align: right; } .tiles, .tiles.t3, .with .tiles { grid-template-columns: 1fr 1fr; } .tile span { grid-template-columns: 1fr; } .tile i { grid-row: auto; } .tile b { font-size: 1.25rem; } .view { height: 52svh; z-index: 4; } .one article, .plan form { padding-top: 1.8rem; } .tools { top: auto; bottom: .7rem; right: .7rem; } .tools button { padding: 0 .85rem; } .mend > div { grid-template-columns: 1fr 1fr; } .visit > div { padding-top: 5.5rem; } .visit > img { max-height: 60svh; } .rooms h1, .rooms h2 { top: 5rem; } .rooms article > div { bottom: 5.8rem; } .sw span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tip { bottom: .5rem; font-size: .9375rem; } .held { top: .6rem; padding: .4rem .5rem; gap: .35rem; } .held .dots { margin: 0; } .held .dots label { width: 1.6rem; height: 1.6rem; } }
 @media (max-width: 30rem) { .adds { grid-template-columns: repeat(3, 1fr); } .mend > div { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .ls, .ls * { transition-duration: .01ms !important; } }
+
+.ls .house { height: 610svh; }
+.ls .scene-tour { --accent: #be552d; right: var(--m); bottom: 6.6rem; border: 2px solid; border-radius: 1rem; box-shadow: 0 4px 0; font-weight: 600; }
+.ls .rooms :is(h1,h2) { font-size: clamp(3rem, min(8vw, 14svh), 10rem); text-shadow: 0 2px 0 #fff8; }
+.ls .rooms article > div { border: 2px solid; box-shadow: 0 5px 0; }
+.ls .rooms a { justify-self: start; background: #f1ce7b; border-radius: 4rem; padding: .4rem 1rem; text-decoration: none; }
+.ls .house:has([data-three=none]) .sw { display: none; }
+@media (max-width: 60rem) {
+  .ls .rooms :is(h1,h2) { top: 4.8rem; font-size: min(11vw, 8svh); }
+  .ls .scene-tour { top: calc(6.5rem + min(11vw, 8svh)); left: 50%; right: auto; bottom: auto; transform: translateX(-50%); }
+  .ls .rooms article > div { bottom: 5.1rem; width: min(24rem, 92vw); padding: .85rem 1rem; font-size: 1rem; }
+}
+@media (max-height: 32rem) {
+  .ls .rooms :is(h1,h2) { top: 1rem; font-size: 2.25rem; }
+  .ls .rooms article > div { font-size: .88rem; bottom: 4.3rem; width: 44%; padding: .5rem; gap: .25rem; }
+  .ls .scene-tour { top: auto; bottom: 4.6rem; left: auto; right: 1rem; transform: none; }
+}

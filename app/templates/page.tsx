@@ -10,6 +10,7 @@ import { PillLink } from "@/components/PillLink";
 import { Reveal } from "@/components/Reveal";
 import { Tag } from "@/components/SectionHeading";
 import { TemplateCard } from "@/components/TemplateCard";
+import { TemplatesMain } from "@/components/TemplatesMain";
 import { TemplateWall } from "@/components/TemplateWall";
 import { links } from "@/lib/config";
 import { templatesPage as copy } from "@/lib/content";
@@ -52,12 +53,12 @@ export default function TemplatesPage() {
   return (
     <>
       <Navbar />
-      <main id="top">
+      <TemplatesMain>
         <section
           data-tone="dark"
           className="relative isolate flex min-h-[40rem] flex-col justify-center overflow-clip bg-[#0a0a0b] pt-28 pb-16 text-white lg:h-svh lg:min-h-[35rem] lg:pt-20 lg:pb-0"
         >
-          <TemplateWall rows={wall} />
+          <TemplateWall rows={wall} className="catalogue-wall" />
           <div className="shell relative">
             <p className="hero-fade meta flex flex-wrap items-center gap-x-3 gap-y-2 text-white/85">
               <span className="rounded-full border border-white/25 px-4 py-2">{copy.eyebrow}</span>
@@ -66,7 +67,7 @@ export default function TemplatesPage() {
             </p>
             <h1
               aria-label={copy.title}
-              className="display mt-7 max-w-[5em] text-[19vw] leading-[0.98] lg:mt-[3.5svh] lg:text-[min(11.5vw,23svh,13rem)]"
+              className="display mt-7 max-w-[5em] text-[18vw] sm:text-[min(14vw,15svh)] leading-[0.98] lg:mt-[3.5svh] lg:text-[min(11.5vw,23svh,13rem)]"
             >
               {copy.title.split(" ").map((word, i) => (
                 <span key={word} aria-hidden>
@@ -85,10 +86,6 @@ export default function TemplatesPage() {
           </div>
         </section>
 
-        <CategoryBar
-          categories={[{ id: premium.id, name: "Premium 3D" }, ...categories.map(({ id, name }) => ({ id, name }))]}
-        />
-
         <PremiumSection
           category={premium}
           body={copy.premium}
@@ -97,13 +94,16 @@ export default function TemplatesPage() {
           media={shelved()}
         />
 
+        <CategoryBar categories={categories.map(({ id, name }) => ({ id, name }))} />
+
         {categories.map(({ id, name, note, templates: [first, ...rest] }, c) => (
           <section
             key={id}
+            data-category
             id={id}
             data-fit
             aria-labelledby={`${id}-title`}
-            className="scroll-mt-[7.25rem] border-b border-ink/12 py-14 lg:[content-visibility:auto] lg:[contain-intrinsic-size:auto_calc(100svh-7.25rem)] lg:flex lg:h-[calc(100svh-7.25rem)] lg:min-h-[34rem] lg:flex-col lg:py-[clamp(1rem,3svh,2.25rem)]"
+            className="scroll-mt-14 border-b border-ink/12 py-10 sm:py-14 lg:[content-visibility:auto] lg:[contain-intrinsic-size:auto_calc(100svh-7.25rem)] lg:flex lg:h-[calc(100svh-7.25rem)] lg:min-h-[34rem] lg:flex-col lg:py-[clamp(1rem,3svh,2.25rem)]"
           >
             <div className="shell lg:flex lg:min-h-0 lg:grow lg:flex-col">
               <Reveal>
@@ -117,9 +117,9 @@ export default function TemplatesPage() {
                   <p className="lede text-stone">{note}</p>
                 </div>
               </Reveal>
-              <ul className={`mt-7 grid grid-cols-2 gap-x-3 gap-y-7 lg:mt-[clamp(0.75rem,2.4svh,1.75rem)] lg:min-h-0 lg:grow ${c % 2 ? "lg:grid-cols-[1fr_1fr_2fr]" : "lg:grid-cols-[2fr_1fr_1fr]"} lg:grid-rows-2 lg:gap-x-5 lg:gap-y-[clamp(0.5rem,2svh,1.25rem)]`}>
-                <li className={`col-span-2 lg:col-span-1 lg:row-span-2 lg:grid lg:min-h-0 ${c % 2 ? "lg:col-start-3 lg:row-start-1" : ""}`}>
-                  <Reveal className="lg:grid lg:min-h-0">
+              <ul className={`mt-7 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-[2fr_1fr_1fr] md:gap-x-5 lg:mt-[clamp(0.75rem,2.4svh,1.75rem)] lg:min-h-0 lg:grow ${c % 2 ? "lg:grid-cols-[1fr_1fr_2fr]" : "lg:grid-cols-[2fr_1fr_1fr]"} lg:grid-rows-2 lg:gap-x-5 lg:gap-y-[clamp(0.5rem,2svh,1.25rem)]`}>
+                <li className={`col-span-2 md:col-span-1 md:row-span-2 md:grid md:min-h-0 ${c % 2 ? "lg:col-start-3 lg:row-start-1" : ""}`}>
+                  <Reveal className="md:grid md:min-h-0">
                     <TemplateCard template={first} pages={pageCount(first.slug)} large />
                   </Reveal>
                 </li>
@@ -155,7 +155,7 @@ export default function TemplatesPage() {
             <p className="meta mt-6 text-white/65">{copy.note}</p>
           </div>
         </section>
-      </main>
+      </TemplatesMain>
       <Footer />
     </>
   );

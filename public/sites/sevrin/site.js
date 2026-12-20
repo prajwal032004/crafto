@@ -27,7 +27,10 @@ const NOTES = {
   strap: { ink: "Black calf, stitched in black. Formal, until it gets wet.", cognac: "Tan calf with cream stitching. Darker every year.", smoke: "Grey suede. Soft from the first day, which is rare in a strap.", olive: "Green calf. Goes with the forest dial and with corduroy.", bracelet: "Three links, brushed outer and polished centre, with a clasp that adjusts without tools." },
 };
 
+import { tour } from "../tour.js";
+
 export function controls({ root, page, signal }) {
+  if (page === "home") tour(root.querySelector("[data-story]"), ["Meridian","Dial","Crown","GMT","Case back","Movement","Lume","Collection"], signal);
   const $ = (s) => root.querySelector(s), all = (s) => [...root.querySelectorAll(s)], on = (el, t, f, o) => el?.addEventListener(t, f, { signal, ...o });
   const sv = $(".sv"), box = $("[data-stage]"), load = $("[data-load]"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const progress = (k) => { const n = Math.round(k * 100); if (load && n > +load.textContent) load.textContent = n; }, fail = (e) => { if (e) console.warn(e); if (box) box.dataset.three = "none"; };
@@ -63,11 +66,21 @@ export function controls({ root, page, signal }) {
   }).catch(fail);
 
   if (page === "home") begin({ bloom: true }).then((r) => {
-    if (!r) return; const { w, hand, step } = r, story = $("[data-story]"), chs = all("[data-ch]"), names = chs.map((c) => c.dataset.ch), tags = all("[data-tag]"); let last = -1, lastP = -2;
+    if (!r) return; const { w, hand, step } = r, story = $("[data-story]"), chs = all("[data-ch]"), names = chs.map((c) => c.dataset.ch), tags = all("[data-tag]"); let lastP = -2;
     story.classList.add("live");
     const shot = () => { const rc = story.getBoundingClientRect(), p = clamp(-rc.top / (rc.height - innerHeight)) * (names.length - 1); if (Math.abs(p - lastP) < 1e-4 && !w._resized) return false; w._resized = false; if (Math.abs(p - lastP) > 0.003 && !hand.held) { hand.toYaw *= 0.92; hand.toPitch *= 0.92; } lastP = p;
-      const i = Math.min(names.length - 2, Math.floor(p)), k = ease(clamp((p - i - 0.2) / 0.6)), a = SHOTS[names[i]], b = SHOTS[names[i + 1]], v = {}; for (const n of new Set([...Object.keys(a), ...Object.keys(b)])) v[n] = lerp(a[n] ?? 0, b[n] ?? 0, k);
-      look(w, v, names[i] === "apart" || names[i + 1] === "apart" ? 1.5 : 1.35); const n = Math.round(p); if (n !== last) { last = n; chs.forEach((c, q) => c.classList.toggle("on", q === n)); } return true; };
+      const i = Math.min(names.length - 2, Math.floor(p)), k = ease(clamp((p - i - 0.12) / 0.76)), a = SHOTS[names[i]], b = SHOTS[names[i + 1]], v = {}; for (const n of new Set([...Object.keys(a), ...Object.keys(b)])) v[n] = lerp(a[n] ?? 0, b[n] ?? 0, k);
+      // Give the crown clearance and let the case turn before the back releases.
+      if (names[i] === "gmt") {
+        v.dist += 4 * Math.sin(k * Math.PI);
+        v.open = ease(clamp((k - 0.62) / 0.38));
+      }
+      if (names[i] === "back") v.explode = ease(clamp((k - 0.25) / 0.75));
+      if (names[i] === "apart") {
+        v.explode = 1 - ease(clamp(k / 0.62));
+        v.night = ease(clamp((k - 0.55) / 0.45));
+      }
+      look(w, v, names[i] === "apart" || names[i + 1] === "apart" ? 1.5 : 1.35); return true; };
     w.each = (t, d) => { const m = step(d), s = shot(), e = w.now.explode; tags.forEach((tg) => { const id = tg.dataset.tag, [x, y, ok] = w.where(id, [id === "case" ? 2.4 : 1.75, 0.3, 0]); tg.style.opacity = ok ? clamp((e - 0.55) * 3) : 0; tg.style.transform = `translate(${x}px, ${y}px)`; }); return m || s; };
     on(window, "resize", () => { w._resized = true; }); shot(); w.jump();
     all("button[data-zone]").forEach((b) => on(b, "click", () => { w.setZone(b.dataset.zone); all("button[data-zone]").forEach((x) => x.setAttribute("aria-pressed", x === b)); }));

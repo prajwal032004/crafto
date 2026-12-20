@@ -1,3 +1,4 @@
+@import url("../tour.css");
 /* Sevrin: black, white, one red hand. A thin display face for the words, a mono face for the time. */
 .sv { --bar: 3.375rem; --nav: 4.25rem; --m: clamp(1.1rem, 3.4vw, 3.75rem); --ink: #ecebe6; --dim: #8f8d87; --rule: rgba(236,235,230,.14); --red: #d2462c; --lume: #6ef2c0; --bg: #060607;
   background: var(--bg); color: var(--ink); font: 400 clamp(1rem, 1.1vw, 1.125rem)/1.6 var(--f-geist), system-ui, sans-serif; position: relative; overflow: clip; -webkit-font-smoothing: antialiased; }
@@ -118,3 +119,31 @@
   .cities label { grid-template-columns: 1fr auto 4.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sv *, .sv *::before, .sv *::after { transition-duration: .01ms !important; } }
+
+.sv .story.live { height: 810svh; }
+.sv .story.live .chs { display: grid; position: absolute; inset: 0; margin: 0; }
+.sv .story.live .ch { position: sticky; top: var(--bar); align-self: start; grid-area: 1/1; min-height: 0; }
+.sv .story.live .ch > div { position: relative; top: auto; }
+.sv .scene-tour { --accent: var(--red); --paper: #101012; bottom: 1.5rem; left: var(--m); border: 1px solid var(--rule); font: .72rem var(--f-jetbrains); text-transform: uppercase; letter-spacing: .12em; }
+.sv .ch .k { color: #ef806a; }
+.sv .story .ch h1 span { font-size: .72em; }
+.sv .story:has([data-three=none]) :is(.drag,.models,button[data-zone]) { display: none; }
+@media (max-width: 60rem) {
+  .sv .scene-tour { top: calc(var(--nav) + .45rem); bottom: auto; left: 50%; transform: translateX(-50%); }
+  .sv .story .pin::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, #060607de 60%,var(--bg)); pointer-events: none; }
+  .sv .story .ch > div { padding-bottom: 1.25rem; gap: .7rem; }
+  .sv .story .drag { display: none; }
+}
+@media (max-height: 45rem) {
+  .sv .story .ch > div { gap: .45rem; line-height: 1.35; }
+  .sv .story .ch :is(h1,h2) { font-size: clamp(1.75rem,5svh,3rem); }
+}
+
+@media (min-width: 47.5rem) and (max-width: 60rem) {
+  .sv .story [data-still] { object-position: 86% center; }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .sv .story.live .ch > div { max-width: 48vw; padding-bottom: .5rem; }
+  .sv .story.live .ch p { font-size: .8rem; }
+  .sv .scene-tour { left: auto; right: 1rem; bottom: .5rem; top: auto; transform: none; }
+}

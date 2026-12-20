@@ -13,14 +13,14 @@ const stats = [
 export function WhyTevanzaSection() {
   return (
     <section id="about" className="relative overflow-clip bg-fog max-lg:pb-20 lg:pb-[clamp(1.5rem,5svh,4rem)]">
-      <div data-tone="dark" className="relative z-10 border-t border-white/10 bg-[#0c0e16]">
-        <dl className="shell grid grid-cols-2 gap-x-4 gap-y-8 py-9 sm:gap-y-12 sm:py-12 lg:min-h-[25svh] lg:grid-cols-4 lg:content-center lg:py-8">
+      <div data-tone="dark" className="relative z-10 bg-linear-to-b from-[#0f0f12] to-onyx">
+        <dl className="shell grid grid-cols-2 gap-x-5 gap-y-8 pt-6 pb-10 sm:gap-x-8 sm:pb-12 lg:min-h-[25svh] lg:grid-cols-4 lg:content-center lg:py-9">
           {stats.map(([label, value]) => (
-            <div key={label} className="row-span-2 grid grid-rows-subgrid gap-y-3 sm:gap-y-5">
-              <dt className="text-balance font-mono text-[clamp(0.6875rem,1.7vw,0.875rem)] font-normal uppercase leading-snug tracking-[0.12em] text-[#aaaab1] lg:text-[clamp(0.6875rem,0.94vw,0.875rem)]">
+            <div key={label} className="relative row-span-2 grid grid-rows-subgrid gap-y-3 border-t border-white/20 pt-4 before:absolute before:-top-px before:h-0.5 before:w-6 before:bg-ember sm:gap-y-4">
+              <dt className="meta text-balance text-[clamp(0.6875rem,1.5vw,0.8125rem)] text-mist">
                 {label}
               </dt>
-              <dd className="font-['Times_New_Roman',serif] text-[clamp(2.5rem,11vw,5rem)] font-normal leading-none tracking-[-0.055em] text-canvas lg:text-[clamp(3.5rem,5.5vw,5.25rem)]">
+              <dd className="display whitespace-nowrap text-[clamp(2rem,9.6vw,4rem)] text-fog lg:text-[clamp(3rem,4.65vw,4.75rem)]">
                 {value}
               </dd>
             </div>
