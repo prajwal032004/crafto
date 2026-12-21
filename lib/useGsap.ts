@@ -2,7 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 
-async function load() {
+export async function loadGsap() {
   const [{ gsap }, { ScrollTrigger }] = await Promise.all([
     import("gsap"),
     import("gsap/ScrollTrigger"),
@@ -11,7 +11,7 @@ async function load() {
   return { gsap, ScrollTrigger };
 }
 
-export type GsapTools = Awaited<ReturnType<typeof load>>;
+export type GsapTools = Awaited<ReturnType<typeof loadGsap>>;
 
 /**
  * Runs `setup` once GSAP has loaded, scoped to `scope`, and reverts it on unmount.
@@ -23,17 +23,23 @@ export function useGsap(
   setup: (tools: GsapTools) => void | (() => void),
 ) {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let disposed = false;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     let context: gsap.Context | undefined;
-
-    load().then((tools) => {
-      if (disposed || !scope.current) return;
+    let version = 0;
+    const sync = async () => {
+      context?.revert();
+      context = undefined;
+      const token = ++version;
+      if (!motion.matches) return;
+      const tools = await loadGsap();
+      if (token !== version || !scope.current) return;
       context = tools.gsap.context(() => setup(tools), scope.current);
-    });
-
+    };
+    void sync();
+    motion.addEventListener("change", sync);
     return () => {
-      disposed = true;
+      version++;
+      motion.removeEventListener("change", sync);
       context?.revert();
     };
     // Set up once per mount; `setup` only reads refs.

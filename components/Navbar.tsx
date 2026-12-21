@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, Plus, X } from "lucide-react";
+import { WhatsAppButton, WhatsAppDialog } from "./WhatsApp";
 import { navigation, site } from "@/lib/config";
 
 type Tone = "clear" | "dark" | "light";
@@ -70,7 +71,8 @@ export function Navbar() {
     : "border-graphite/15 bg-canvas/95 text-graphite shadow-[0_24px_60px_-15px_rgb(0_0_0/0.16)]";
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${tones[tone]}`}>
+    <header data-studio-nav data-scrolled={scrolled} className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${tones[tone]}`}>
+      <span aria-hidden className="reading-progress" />
       <div className="shell flex h-16 items-center justify-between">
         <Wordmark />
         <nav aria-label="Primary" className="hidden lg:block">
@@ -115,6 +117,7 @@ export function Navbar() {
                   </a>
 
                   <div
+                    inert={!isOpen}
                     className={`absolute top-full z-50 pt-2 transition-all duration-200 ease-weighted ${
                       alignRight ? "right-0 origin-top-right" : "left-0 origin-top-left"
                     } ${
@@ -185,6 +188,9 @@ export function Navbar() {
                           </li>
                         ))}
                       </ul>
+                      {label === "Contact" && (
+                        <div className="px-3 py-2"><WhatsAppButton compact /></div>
+                      )}
                     </div>
                   </div>
                 </li>
@@ -217,16 +223,17 @@ export function Navbar() {
             <X size={14} aria-hidden /> Close
           </button>
         </div>
-        <nav aria-label="Mobile" className="shell flex grow flex-col justify-end overflow-y-auto pb-8 pt-4">
-          <ul>
-            {navigation.map(({ label, href, items }) => (
-              <li key={label} className="border-t border-white/15 py-2.5">
+        <nav aria-label="Mobile" className="shell flex min-h-0 grow flex-col overflow-y-auto overscroll-contain pb-8 pt-4">
+          <ul className="my-auto grid gap-x-8 md:grid-cols-2">
+            {navigation.map(({ label, href, items }, i) => (
+              <li key={label} style={{ "--i": i } as React.CSSProperties} className="border-t border-white/15 py-2.5">
                 <a
                   href={href}
                   onClick={() => menu.current?.close()}
-                  className="display block text-[clamp(2.35rem,12vw,4rem)] leading-none"
+                  className="display flex items-center justify-between text-[clamp(2rem,min(10vw,5svh),3.5rem)] leading-none"
                 >
                   {label}
+                  <ArrowUpRight aria-hidden size={23} className="text-ember" />
                 </a>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {items.map((sub) => (
@@ -236,11 +243,12 @@ export function Navbar() {
                       target={sub.external ? "_blank" : undefined}
                       rel={sub.external ? "noopener" : undefined}
                       onClick={() => menu.current?.close()}
-                      className="meta rounded-full border border-white/15 px-3 py-1 text-[0.6875rem] text-white/75 transition-colors hover:border-white/40 hover:text-white"
+                      className="meta rounded-full border border-white/15 px-3 py-2 text-[0.6875rem] text-white/75 transition-colors hover:border-white/40 hover:text-white"
                     >
                       {sub.label}
                     </a>
                   ))}
+                  {label === "Contact" && <WhatsAppButton compact />}
                 </div>
               </li>
             ))}
@@ -248,6 +256,7 @@ export function Navbar() {
           <p className="meta mt-6 text-white/65">{site.descriptor}</p>
         </nav>
       </dialog>
+      <WhatsAppDialog />
     </header>
   );
 }

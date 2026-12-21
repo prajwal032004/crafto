@@ -6,7 +6,7 @@ import { links } from "@/lib/config";
 import { projects, work, type Project } from "@/lib/content";
 import { useGsap } from "@/lib/useGsap";
 import { PillLink } from "./PillLink";
-import { WindowBar } from "./SiteWindow";
+import { SiteWindow, WindowBar } from "./SiteWindow";
 
 /**
  * Full-height sheets. Each one docks, holds still for the length of the empty `hold`
@@ -25,6 +25,37 @@ const copy = "flex flex-col lg:col-span-4 lg:justify-between";
 const title = "display text-[clamp(3.5rem,6.6vw,7.25rem)]";
 const frame =
   "relative block text-[clamp(11px,1vw,16px)] lg:col-span-8 lg:self-center lg:ml-auto lg:w-full pinned:max-w-[calc((100svh-12rem)*1.5)]";
+
+/** Project shortcuts reuse the real site captures from the studio monitor. */
+export function WorkPreview() {
+  const root = useRef<HTMLDivElement>(null);
+  useGsap(root, ({ gsap }) => {
+    const hero = root.current!.parentElement;
+    const cards = root.current!.querySelectorAll("a");
+    gsap.from(cards, {
+      opacity: 0, stagger: .12, duration: .85, ease: "power3.out",
+    });
+    gsap.to(root.current, {
+      yPercent: 28, scale: .9, ease: "none",
+      scrollTrigger: { trigger: hero, start: "top top", end: "bottom 20%", scrub: .4 },
+    });
+    cards.forEach((card) => {
+      gsap.to(card.querySelector("img"), {
+        yPercent: -14, ease: "none",
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: .35 },
+      });
+    });
+  });
+  return (
+    <div ref={root} className="work-preview">
+      {projects.map((project, i) => (
+        <a key={project.domain} href={`#project-${i + 1}`} aria-label={project.name}>
+          <SiteWindow project={project} eager className="size-full" />
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export function WorkGallery() {
   const root = useRef<HTMLDivElement>(null);
@@ -129,7 +160,7 @@ export function WorkGallery() {
       <div data-screen aria-hidden className="pointer-events-none invisible absolute h-svh" />
       {projects.map((project, i) => (
         <Fragment key={project.domain}>
-          <ProjectSheet project={project} dark={i % 2 === 0} />
+          <ProjectSheet index={i} project={project} dark={i % 2 === 0} />
           <div aria-hidden className={hold} />
         </Fragment>
       ))}
@@ -139,9 +170,10 @@ export function WorkGallery() {
   );
 }
 
-function ProjectSheet({ project, dark }: { project: Project; dark: boolean }) {
+function ProjectSheet({ index, project, dark }: { index: number; project: Project; dark: boolean }) {
   return (
     <article
+      id={`project-${index + 1}`}
       data-tone={dark ? "dark" : undefined}
       className={`${sheet} ${dark ? "bg-onyx text-white" : "bg-mist text-ink"}`}
     >

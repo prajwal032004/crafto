@@ -52,7 +52,7 @@ export function HeroSection() {
                   className={`hero-word ${i > 1 ? "hero-word-low" : ""}`}
                   style={{ "--i": i } as React.CSSProperties}
                 >
-                  <span>{text}</span>
+                  <span>{text.endsWith(".") ? <>{text.slice(0, -1)}<span className="text-ember">.</span></> : text}</span>
                 </span>{" "}
                 {breakAfter && <br className={breakAfter} />}
               </Fragment>
@@ -60,7 +60,7 @@ export function HeroSection() {
           </span>
         </h1>
 
-        <p className="hero-fade mt-6 max-w-[34em] text-[1.0625rem] leading-[1.4] tracking-[-0.012em] text-white max-lg:text-center lg:col-start-3 lg:row-start-2 lg:mt-[15svh] lg:max-w-[17.5em] lg:justify-self-end">
+        <p className="studio-intro hero-fade mt-6 max-w-[34em] text-[1.0625rem] leading-[1.4] tracking-[-0.012em] text-white max-lg:text-center lg:col-start-3 lg:row-start-2 lg:mt-[15svh] lg:max-w-[17.5em] lg:justify-self-end">
           {hero.body}
         </p>
 

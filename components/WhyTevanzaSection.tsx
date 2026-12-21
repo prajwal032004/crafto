@@ -12,9 +12,9 @@ const stats = [
 
 export function WhyTevanzaSection() {
   return (
-    <section id="about" className="relative overflow-clip bg-fog max-lg:pb-20 lg:pb-[clamp(1.5rem,5svh,4rem)]">
+    <section id="about" className="relative lg:scroll-mt-16 overflow-clip bg-fog max-lg:pb-20 lg:pb-[clamp(1.5rem,5svh,4rem)]">
       <div data-tone="dark" className="relative z-10 bg-linear-to-b from-[#0f0f12] to-onyx">
-        <dl className="shell grid grid-cols-2 gap-x-5 gap-y-8 pt-6 pb-10 sm:gap-x-8 sm:pb-12 lg:min-h-[25svh] lg:grid-cols-4 lg:content-center lg:py-9">
+        <dl className="studio-stats shell grid grid-cols-2 gap-x-5 gap-y-8 pt-6 pb-10 sm:gap-x-8 sm:pb-12 lg:min-h-[25svh] lg:grid-cols-4 lg:content-center lg:py-9">
           {stats.map(([label, value]) => (
             <div key={label} className="relative row-span-2 grid grid-rows-subgrid gap-y-3 border-t border-white/20 pt-4 before:absolute before:-top-px before:h-0.5 before:w-6 before:bg-ember sm:gap-y-4">
               <dt className="meta text-balance text-[clamp(0.6875rem,1.5vw,0.8125rem)] text-mist">
@@ -30,7 +30,7 @@ export function WhyTevanzaSection() {
       <div className="relative lg:pt-24">
         <p
           aria-hidden
-          className="ghost -mb-[8vw] -ml-[1vw] -mt-[3vw] lg:absolute lg:bottom-[-2.2vw] lg:left-0 lg:m-0 lg:-ml-[1vw]"
+          className="ghost -mb-[8vw] ml-[3vw] -mt-[2vw] text-[18.9vw] lg:absolute lg:bottom-[-2.2vw] lg:left-[3vw] lg:m-0"
         >
           Why Tevanza
         </p>

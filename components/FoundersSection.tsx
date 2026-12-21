@@ -60,10 +60,10 @@ export function FoundersSection() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="size-[clamp(4.5rem,18vw,17.5rem)] lg:size-[min(18vw,27svh,17.5rem)] shrink-0 rounded-full object-cover"
+                className="size-[clamp(3.25rem,18vw,17.5rem)] lg:size-[min(18vw,27svh,17.5rem)] shrink-0 rounded-full object-cover"
               />
               <div className={`flex flex-col ${i ? "items-end" : "items-start"}`}>
-                <span className="meta flex items-center gap-2 text-white/75">
+                <span className="meta flex items-center gap-2 text-white/75 max-[360px]:gap-1 max-[360px]:text-[.7rem]">
                   <span aria-hidden className="size-2 rounded-full bg-ember" />
                   {founders.role}
                   <a
@@ -80,7 +80,7 @@ export function FoundersSection() {
                   </a>
                 </span>
                 <span className="hero-word mt-2">
-                  <span className="display whitespace-nowrap text-[clamp(2.75rem,12.5vw,11.25rem)] lg:text-[min(12.5vw,21svh,11.25rem)] leading-[0.98] [animation:none]">
+                  <span className="display whitespace-nowrap text-[clamp(2rem,12vw,11.25rem)] lg:text-[min(12.5vw,21svh,11.25rem)] leading-[0.98] [animation:none]">
                     {name}
                   </span>
                 </span>

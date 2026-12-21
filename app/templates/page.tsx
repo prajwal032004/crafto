@@ -60,7 +60,7 @@ export default function TemplatesPage() {
         >
           <TemplateWall rows={wall} className="catalogue-wall" />
           <div className="shell relative">
-            <p className="hero-fade meta flex flex-wrap items-center gap-x-3 gap-y-2 text-white/85">
+            <p className="catalogue-kicker hero-fade meta flex flex-wrap items-center gap-x-3 gap-y-2 text-white/85">
               <span className="rounded-full border border-white/25 px-4 py-2">{copy.eyebrow}</span>
               <ArrowRight aria-hidden size={16} className="text-ember" />
               <span className="rounded-full border border-white/25 px-4 py-2">{copy.built}</span>

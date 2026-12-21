@@ -25,7 +25,7 @@ export default function TermsPage() {
     <>
       <Navbar />
       <main id="top">
-        <section data-tone="dark" className="bg-onyx pb-12 pt-32 text-white lg:pb-16 lg:pt-44">
+        <section data-tone="dark" className="legal-hero bg-onyx pb-12 pt-32 text-white lg:pb-16 lg:pt-44">
           <div className="shell">
             <h1 className="hero-word">
               <span className="display text-[clamp(3.5rem,12.6vw,11.5rem)] leading-[0.98]">
@@ -43,7 +43,7 @@ export default function TermsPage() {
 
         <div className="shell grid gap-x-10 py-16 lg:grid-cols-12 lg:py-24">
           <nav aria-label="On this page" className="max-lg:mb-14 lg:col-span-4">
-            <div className="lg:sticky lg:top-24">
+            <div className="legal-index lg:sticky lg:top-24" data-lenis-prevent>
               <ul className="flex flex-wrap gap-1.5">
                 {[legal.services, ...legal.parts].map((part) => (
                   <li key={part.id}>

@@ -6,6 +6,7 @@ import { enquiry } from "@/lib/content";
 import { site } from "@/lib/config";
 import { useGsap } from "@/lib/useGsap";
 import { AnimatedText } from "./AnimatedText";
+import { WhatsAppButton } from "./WhatsApp";
 import { EnquiryForm } from "./EnquiryForm";
 import styles from "./ContactSection.module.css";
 
@@ -13,6 +14,18 @@ export function ContactSection() {
   const root = useRef<HTMLElement>(null);
   useGsap(root, ({ gsap }) => {
     const section = root.current!;
+    // Let the card settle before the first field reaches the visitor.
+    gsap.from(section.querySelector("[data-contact-panel]"), {
+      y: () => Math.min(34, window.innerHeight * .04),
+      ease: "power1.out",
+      scrollTrigger: {
+        trigger: section.querySelector("[data-contact-panel]"),
+        start: "top bottom",
+        end: "top 55%",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
     gsap.timeline({
       scrollTrigger: { trigger: section, start: "top 75%", once: true },
     })
@@ -21,7 +34,7 @@ export function ContactSection() {
   });
 
   return (
-    <section ref={root} id="contact" data-fit data-tone="dark" className={`fit ${styles.contact}`}>
+    <section ref={root} id="contact" tabIndex={-1} data-fit data-tone="dark" className={`fit ${styles.contact}`}>
       <div className={`shell ${styles.layout}`}>
         <div className={styles.invite}>
           <div>
@@ -41,9 +54,10 @@ export function ContactSection() {
           <div className={styles.direct}>
             <p className="meta"><Clock3 size={15} aria-hidden /> Reply within 12 hours</p>
             <a href={`mailto:${site.email}`}>{site.email} <ArrowUpRight aria-hidden /></a>
+            <WhatsAppButton />
           </div>
         </div>
-        <div className={styles.panel} data-tone="light"><EnquiryForm /></div>
+        <div data-contact-panel className={styles.panel} data-tone="light"><EnquiryForm /></div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { WorkGallery } from "@/components/WorkGallery";
+import { WorkPreview, WorkGallery } from "@/components/WorkGallery";
 import { work } from "@/lib/content";
 
 const title = "Our Work | Tevanza";
@@ -28,9 +28,10 @@ export default function WorkPage() {
       <main id="top">
         <section
           data-tone="dark"
-          className="hero-sky flex min-h-[72svh] flex-col lg:min-h-svh justify-end text-white"
+          className="work-hero relative isolate flex flex-col justify-end overflow-clip text-white"
         >
-          <h1 className="display px-2 pt-24 text-center text-[24.5vw] lg:text-[min(24.5vw,56svh)] leading-[0.98]">
+          <WorkPreview />
+          <h1 className="display relative text-center text-[min(24vw,44svh)] leading-[0.98]">
             <span className="sr-only">{work.title}</span>
             <span aria-hidden>
               {work.title.split(" ").map((word, i) => (

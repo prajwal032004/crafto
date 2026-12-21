@@ -99,6 +99,23 @@ export function HeroMonitor() {
         .from("[data-glare]", { xPercent: -45, duration: 1.8, ease: "power3.out" }, 0.7);
     }
 
+    const hero = root.current!.closest("section")!;
+    const about = document.getElementById("about");
+    gsap.to(hero.querySelector("h1"), {
+      yPercent: 16, opacity: .2, ease: "none",
+      scrollTrigger: { trigger: hero, start: "top top", end: "55% top", scrub: .3 },
+    });
+    if (about) {
+      const stats = about.querySelectorAll("dl > div");
+      gsap.from(stats, {
+        y: 16, opacity: .5, duration: .65, stagger: .075, ease: "power3.out",
+        scrollTrigger: { trigger: about, start: "top 96%", once: true },
+      });
+      gsap.to(about.querySelector(".ghost"), {
+        xPercent: 1.25, ease: "none",
+        scrollTrigger: { trigger: about, start: "top bottom", end: "top -50%", scrub: .5 },
+      });
+    }
     // Scrolling turns the monitor to face the visitor.
     gsap.fromTo(
       "[data-body]",
@@ -136,8 +153,11 @@ export function HeroMonitor() {
       shadowX(nx * -46);
       glareX(nx * 190);
     };
-    const onMove = (e: PointerEvent) =>
-      aim(e.clientX / window.innerWidth - 0.5, e.clientY / window.innerHeight - 0.5);
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && window.scrollY < hero.offsetHeight) {
+        aim(e.clientX / window.innerWidth - 0.5, e.clientY / window.innerHeight - 0.5);
+      }
+    };
     const onLeave = () => aim(0, 0);
 
     window.addEventListener("pointermove", onMove, { passive: true });

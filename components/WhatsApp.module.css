@@ -1,0 +1,178 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+  min-height: 46px;
+  margin-top: .8rem;
+  padding: .6rem 1rem;
+  font-size: 1.0625rem;
+  letter-spacing: -.02em;
+  border-radius: 99px;
+  background: #1b3027;
+  color: #e2ffec;
+  border: 1px solid #64ed9c55;
+}
+.trigger svg:first-child, .top span svg { color: #70e6a3; }
+.trigger svg:last-child { margin-left: .4rem; }
+.trigger:is(:hover,:focus-visible) { background: #27553e; border-color: #70e6a3; }
+.compact { margin: 0; min-height: 42px; padding-inline: .8rem; font-size: .95rem; }
+.dialog {
+  margin: auto;
+  width: min(53rem, 100vw - 2rem);
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--color-ink);
+  background: var(--color-canvas);
+  border-radius: 1.6rem;
+  box-shadow: 0 2rem 7rem #0007, 0 0 0 1px #ffffff30;
+}
+.dialog::backdrop { background: #070909b8; backdrop-filter: blur(12px); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+.panel { position: relative; display: grid; grid-template-columns: 41% 1fr; }
+.close {
+  position: absolute;
+  top: .875rem;
+  right: .875rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #15191730;
+  border-radius: 50%;
+}
+.close:hover { background: #0001; }
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 2.25rem 2rem;
+  color: white;
+  background:
+    radial-gradient(ellipse at 80% 70%, #16634880, transparent 68%),
+    linear-gradient(135deg, #101915, #123327);
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#c0ffdf2e .85px, transparent 1px) 0 0 / 17px 17px;
+  mask-image: linear-gradient(145deg,transparent 20%,black);
+}
+.channel, .cover p { display: flex; align-items: center; gap: .6rem; }
+.channel { color: #94f8b9; letter-spacing: .09em; font-size: .75rem; }
+.cover h2 { margin-top: 2rem; font-size: clamp(3.3rem, 7.6vw, 4.5rem); }
+.cover h2 span { color: var(--color-ember); }
+.cover p { margin-top: auto; font-size: .93rem; color: #dcf7e7; }
+.cover p svg { color: #85efb3; }
+.flight { width: calc(100% + 3rem); margin: auto 0 auto -2rem; overflow: visible; }
+.plane { filter: drop-shadow(0 12px 10px #00221877); }
+.composer { padding: 4rem clamp(1.5rem,4vw,2.5rem) 2rem; min-width: 0; }
+.composer h3 { font-size: clamp(1.7rem,3.3vw,2.15rem); letter-spacing: -.045em; line-height: 1.1; }
+.starters { display: flex; flex-wrap: wrap; gap: .375rem; margin-block: 1.125rem 1.75rem; }
+.starters button {
+  padding: .5rem .85rem;
+  min-height: 42px;
+  border-radius: 2rem;
+  border: 1px solid #1f2f2738;
+  font-size: .925rem;
+}
+.starters button:hover { border-color: #107041; }
+.starters button[aria-pressed="true"] { color: white; background: #154635; }
+.composer label { display: block; margin-bottom: .5rem; font-size: .95rem; font-weight: 650; }
+.composer textarea {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  min-height: 6rem;
+  border: 1px solid #cecfca;
+  border-radius: .9rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+  background: white;
+}
+.composer textarea:focus { outline: none; border-color: #12714b; box-shadow: 0 0 0 4px #22cb7d23; }
+.composer textarea::placeholder { color: #636862; }
+.composer p { margin-top: .875rem; color: #565b58; font-size: .875rem; line-height: 1.4; text-align: center; }
+.continue {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-radius: 99px;
+  padding: .45rem .5rem .45rem 1.35rem;
+  font-size: 1.125rem;
+  letter-spacing: -.025em;
+  color: #102218;
+  background: #62eca0;
+}
+.continue span {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  color: white;
+  background: #123a29;
+}
+.continue:enabled:hover { background: #4ee797; }
+.continue:disabled { color: #52655b; background: #dae6dc; cursor: default; }
+.continue:disabled span { background: #677b70; }
+
+@media (max-width: 740px) {
+  .trigger:not(.compact) { margin: 0; width: 100%; }
+}
+@media (max-width: 44rem) {
+  .dialog { width: min(29rem,100vw - 1.25rem); border-radius: 1.25rem; }
+  .panel { display: block; }
+  .close { top: .6rem; right: .6rem; border-color: #ffffff4a; color: white; }
+  .cover { padding: 1.35rem; }
+  .cover h2 { margin: 1rem 0; font-size: clamp(2.5rem,11vw,3.5rem); }
+  .cover p { font-size: .81rem; }
+  .flight { position: absolute; width: 55%; margin: 0; right: -1%; top: 34%; z-index: -1; }
+  .composer { padding: 1.45rem 1.25rem 1.25rem; }
+  .composer h3 { font-size: 1.65rem; }
+  .starters { margin-block: .9rem 1.2rem; }
+  .starters button { font-size: .855rem; padding-inline: .72rem; }
+  .composer textarea { height: clamp(7rem,16dvh,9rem); padding: .8rem; }
+  .continue { margin-top: 1rem; font-size: 1.05rem; }
+  .composer p { margin-top: .75rem; font-size: .82rem; }
+}
+@media (max-width: 360px) {
+  .compact { padding-inline: .55rem; gap: .35rem; font-size: .875rem; }
+  .compact svg:last-child { display: none; }
+  .composer, .cover { padding: 1rem; }
+  .starters button { font-size: .785rem; padding-inline: .52rem; }
+}
+@media (min-width: 44.01rem) and (max-height: 560px) {
+  .cover { padding: 1.25rem; }
+  .cover h2 { font-size: 2.8rem; margin-top: .65rem; }
+  .flight { height: 26dvh; }
+  .composer { padding: 1.25rem; }
+  .composer h3 { font-size: 1.5rem; padding-right: 2.4rem; }
+  .close { width: 40px; height: 40px; top: .5rem; right: .5rem; }
+  .starters { margin-block: .65rem; }
+  .starters button { min-height: 36px; font-size: .85rem; padding-block: .35rem; }
+  .composer textarea { min-height: 4rem; height: 21dvh; padding: .6rem; }
+  .continue { margin-top: .65rem; font-size: 1rem; padding-block: .3rem; }
+  .composer p { margin-top: .5rem; font-size: .78rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: arrive .38s var(--ease-weighted); }
+  .dialog[open] .plane { animation: glide .85s var(--ease-weighted) both; }
+  .dialog[open] .trail { animation: trace 1s ease-out both; }
+  .trigger, .continue, .starters button { transition: background-color .24s, border-color .24s, color .24s; }
+  .trigger svg:last-child, .continue svg { transition: transform .35s var(--ease-weighted); }
+  .trigger:hover svg:last-child, .continue:enabled:hover svg { transform: translate(2px,-2px); }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.975); } }
+@keyframes glide { from { opacity: 0; transform: translate(-55px,35px); } }
+@keyframes trace { from { opacity: 0; stroke-dashoffset: 44; } }

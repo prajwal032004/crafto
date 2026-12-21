@@ -13,24 +13,34 @@ export function TemplateStrip({ rows, className = "", windowClass }: Props) {
   const root = useRef<HTMLDivElement>(null);
 
   useGsap(root, ({ gsap, ScrollTrigger }) => {
+    const events = new AbortController();
     gsap.utils.toArray<HTMLElement>("[data-strip]").forEach((row, i) => {
       const loop = gsap.fromTo(
         row,
         { xPercent: i % 2 ? -50 : 0 },
-        { xPercent: i % 2 ? 0 : -50, duration: 70, ease: "none", repeat: -1 },
+        { xPercent: i % 2 ? 0 : -50, duration: 70, ease: "none", repeat: -1, paused: true },
       );
+      let hovering = false;
+      const speedTo = gsap.quickTo(loop, "timeScale", { duration: .45, ease: "power2.out" });
+      const settle = gsap.delayedCall(.2, () => speedTo(hovering ? 0 : 1)).pause();
       ScrollTrigger.create({
         trigger: root.current,
         onToggle: ({ isActive }) => (isActive ? loop.play() : loop.pause()),
         onUpdate: (self) => {
-          const speed = 1 + Math.min(7, Math.abs(self.getVelocity()) / 260);
-          gsap.to(loop, { timeScale: speed, duration: 0.25, overwrite: true });
-          gsap.to(loop, { timeScale: 1, duration: 1.4, delay: 0.25 });
+          if (hovering) return;
+          speedTo(1 + Math.min(3, Math.abs(self.getVelocity()) / 550));
+          settle.restart(true);
         },
       });
-      row.addEventListener("pointerenter", () => gsap.to(loop, { timeScale: 0, duration: 0.6, overwrite: true }));
-      row.addEventListener("pointerleave", () => gsap.to(loop, { timeScale: 1, duration: 0.6, overwrite: true }));
+      const hover = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        hovering = event.type === "pointerenter";
+        speedTo(hovering ? 0 : 1);
+      };
+      row.addEventListener("pointerenter", hover, { signal: events.signal });
+      row.addEventListener("pointerleave", hover, { signal: events.signal });
     });
+    return () => events.abort();
   });
 
   return (

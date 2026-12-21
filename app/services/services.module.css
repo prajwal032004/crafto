@@ -3,7 +3,7 @@
   overflow: clip;
   color: var(--color-fog);
   background:
-    radial-gradient(ellipse at 80% 43%, #373234 0%, transparent 49%),
+    radial-gradient(ellipse at 80% 43%, #44312d 0%, transparent 49%),
     linear-gradient(165deg, #101012 10%, #1c1c20 66%, #101012);
 }
 
@@ -85,6 +85,7 @@
 }
 
 .stage::after {
+  border-color: #ff906345;
   inset: 4% 14%;
   border-style: dashed;
   transform: rotate(35deg);
@@ -130,7 +131,24 @@
 }
 
 .index span { color: #aaa9ae; justify-content: space-between; margin-bottom: 10px; }
-.index a[data-selected="true"] { border-color: var(--color-ember); }
+.index a[data-selected="true"] {
+  border-color: var(--color-ember);
+  background: linear-gradient(175deg,#ff643612,transparent 75%);
+}
+.index a { position: relative; }
+.index a::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--color-ember);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.index a:is(:hover,:focus-visible,[data-selected="true"])::before { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .index a::before { transition: transform .48s var(--ease-weighted); }
+}
 .index a[data-selected="true"] span { color: var(--color-ember); }
 .index a:hover svg { transform: translate(3px,3px); }
 

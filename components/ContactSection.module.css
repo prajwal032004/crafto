@@ -1,6 +1,6 @@
 .contact {
   color: var(--color-fog);
-  background: radial-gradient(ellipse at 10% 55%, #272429, transparent 60%), var(--color-onyx);
+  background: radial-gradient(ellipse at 10% 55%, #2f2422, transparent 60%), var(--color-onyx);
   border-block: 1px solid #ffffff1f;
   overflow: clip;
 }
@@ -56,7 +56,10 @@
   background: var(--color-canvas);
   border-radius: 22px;
   padding: clamp(24px, 2.8vw, 46px);
-  box-shadow: 0 20px 65px #0003;
+  box-shadow: 0 24px 70px #0004, 0 0 0 1px #ffffff35;
+}
+.field:focus-within .fieldTitle {
+  color: #963316;
 }
 
 .form { --space: clamp(19px, 2.65svh, 32px); }
