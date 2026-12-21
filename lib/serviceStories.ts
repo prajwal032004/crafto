@@ -9,11 +9,26 @@ type Story = {
   delivery: string;
   timing: string;
   faq: [string, string][];
+  /** One line under the title in the list */
+  kicker: string;
+  /** The deliverables, as a checklist */
+  deliverables: string[];
+  /** Tools and outputs, as tags */
+  tools: string[];
+  /** Short timing label */
+  duration: string;
+  /** Where to read more */
+  more: { label: string; href: string };
 };
 
 export const stories: Story[] = [
   {
     id: "design",
+    kicker: "Research, wireframes and a visual system",
+    deliverables: ["Page map and content order", "Wireframes for key pages", "Responsive UI for phone, tablet and desktop", "Type, colour and spacing rules"],
+    tools: ["Figma", "User research", "Design system", "Accessible contrast"],
+    duration: "Agreed after discovery",
+    more: { label: "Website Design", href: "/services/#website-design" },
     title: "Website Design",
     summary: "For a trekking company, the first design decision is what a traveller needs to know before booking.",
     visual: "A wireframe becomes a mountain travel website with a sunrise illustration, a route finder and a booking button.",
@@ -32,6 +47,11 @@ export const stories: Story[] = [
   },
   {
     id: "development",
+    kicker: "Next.js, React and tested integrations",
+    deliverables: ["Responsive React components", "Next.js routes and page structure", "Agreed booking or enquiry integrations", "Tested preview link for review"],
+    tools: ["Next.js", "React", "Tailwind", "Keyboard & screen-reader checks"],
+    duration: "Milestones by page complexity",
+    more: { label: "Website Development", href: "/services/#website-development" },
     title: "Website Development",
     summary: "A trip card appears across the site. One React component keeps its details and behaviour consistent wherever it appears.",
     visual: "Lines of React code assemble a working trip card. A route connects it to a booking tool.",
@@ -50,6 +70,11 @@ export const stories: Story[] = [
   },
   {
     id: "landing",
+    kicker: "One clear offer, one clear action",
+    deliverables: ["Offer and call-to-action plan", "Trust section with real proof", "Mobile-first layout", "Working enquiry route and confirmation"],
+    tools: ["Conversion copy", "Responsive layout", "Enquiry forms", "Analytics events"],
+    duration: "Set by copy and page count",
+    more: { label: "Landing & Business Pages", href: "/services/#landing-pages" },
     title: "Business & Landing Pages",
     summary: "A campaign page takes a visitor from a single promise to a clear action. A business site adds room to explore the company behind it.",
     visual: "The same offer appears on a desktop browser and phone. A visitor selects a trip and reaches the enquiry confirmation.",
@@ -68,6 +93,11 @@ export const stories: Story[] = [
   },
   {
     id: "apps",
+    kicker: "Dashboards and portals built around tasks",
+    deliverables: ["User roles and task flows", "Navigation and key-number layout", "Charts, filters and lists on your data", "Empty, error and small-screen states"],
+    tools: ["React", "Data views", "Third-party services", "Frontend only"],
+    duration: "Estimated per workflow",
+    more: { label: "All services", href: "/services/" },
     title: "Custom Web Applications",
     summary: "A trip operator needs to see bookings, compare departures and spot requests waiting for a reply. We design the interface around those tasks.",
     visual: "A trip dashboard assembles from navigation, booking totals, a weekly chart and a list of departures.",
@@ -86,6 +116,11 @@ export const stories: Story[] = [
   },
   {
     id: "process",
+    kicker: "From first call to handover, in six steps",
+    deliverables: ["Written scope", "Milestone plan", "Review previews", "Tested website and handover notes"],
+    tools: ["Milestones", "Two revision rounds", "Shared previews", "Handover notes"],
+    duration: "Typically 3–4 weeks",
+    more: { label: "Our approach", href: "/#approach" },
     title: "Our Six-Step Approach",
     summary: "Follow one project from the first conversation to the moment your team takes over.",
     visual: "A six-step production board follows the brief, page plan, design, review comments, quality checks and handover.",
@@ -101,6 +136,11 @@ export const stories: Story[] = [
   },
   {
     id: "delivery",
+    kicker: "Launch, domain, HTTPS and 30 days of fixes",
+    deliverables: ["Pre-launch review of links and forms", "Deployment to your host or Vercel", "Domain, DNS and HTTPS checks", "Handover documentation"],
+    tools: ["Vercel", "Your hosting", "DNS & HTTPS", "30-day defect cover"],
+    duration: "After approval and access",
+    more: { label: "What's included", href: "/services/#included" },
     title: "Delivery & Support",
     summary: "Already have a domain and hosting plan? We can deploy there. If Vercel costs less for your project, we can deploy on Vercel and connect your custom domain instead.",
     visual: "An approved build travels from preview to hosting. A globe lights up as domain, HTTPS and launch checks complete.",

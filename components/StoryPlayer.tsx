@@ -11,7 +11,7 @@ const Artwork = memo(Scene);
 
 type Story = (typeof stories)[number];
 
-export function StoryPlayer({ story }: { story: Story }) {
+export function StoryPlayer({ story, index }: { story: Story; index: number }) {
   const root = useRef<HTMLDivElement>(null);
   const range = useRef<HTMLInputElement>(null);
   const controls = useRef<{ seek: (seconds: number, chapter?: boolean) => void; toggle: () => void } | null>(null);
@@ -43,6 +43,8 @@ export function StoryPlayer({ story }: { story: Story }) {
           setStep(index);
         }
         slider.style.setProperty("--played", (100 * time / length) + "%");
+        // the list item and step timeline read this to show how far the scene has played
+        node.closest("section")?.style.setProperty("--story", (time / length).toFixed(4));
         const value = time.toFixed(1);
         if (slider.valueAsNumber !== Number(value)) slider.value = value;
         const label = story.steps[index][0] + ", " + Math.round(time) + " seconds";
@@ -96,7 +98,14 @@ export function StoryPlayer({ story }: { story: Story }) {
 
   return (
     <div className={s.player} ref={root}>
+      <div className={s.monitor} aria-hidden>
+        <span className={s.live}><i />{mode === "play" ? "Playing" : mode === "end" ? "Finished" : mode === "still" ? "Still" : mode === "loading" ? "Loading" : "Paused"}</span>
+        <span className={s.monitorTitle}>Scene {String(index + 1).padStart(2, "0")} <em>· {story.title}</em></span>
+        <span className={s.monitorStep}>{story.steps[step][0]}</span>
+      </div>
       <div className={s.picture} role="img" aria-label={story.visual}>
+        <span className={s.corner} data-c="tl" /><span className={s.corner} data-c="tr" />
+        <span className={s.corner} data-c="bl" /><span className={s.corner} data-c="br" />
         <Artwork id={story.id} />
       </div>
       <div className={s.transport} hidden={mode === "still"}>
@@ -109,15 +118,24 @@ export function StoryPlayer({ story }: { story: Story }) {
           onChange={event => controls.current?.seek(event.target.valueAsNumber)} />
         <span className="meta">{String(step + 1).padStart(2, "0")} / {String(story.steps.length).padStart(2, "0")}</span>
       </div>
-      <div className={s.steps} role="group" aria-label="Workflow stages">
-        {story.steps.map(([label], index) => (
-          <button type="button" key={label} aria-pressed={step === index} onClick={() => {
-            if (controls.current) controls.current.seek(index * beat, true);
-            else setStep(index);
-          }}>{label}</button>
+      <ol className={s.steps} aria-label="Workflow stages" style={{ "--n": story.steps.length } as React.CSSProperties}>
+        {story.steps.map(([label], i) => (
+          <li key={label} style={{ "--i": i } as React.CSSProperties}>
+            <button type="button" aria-pressed={step === i} onClick={() => {
+              if (controls.current) controls.current.seek(i * beat, true);
+              else setStep(i);
+            }}>
+              <span className={s.track} aria-hidden><i /></span>
+              <span className="meta">{String(i + 1).padStart(2, "0")}</span>
+              {label}
+            </button>
+          </li>
         ))}
-      </div>
-      <p className={s.caption}>{story.steps[step][1]}</p>
+      </ol>
+      <p className={s.caption} key={step}>
+        <span className="meta">Step {String(step + 1).padStart(2, "0")}</span>
+        {story.steps[step][1]}
+      </p>
     </div>
   );
 }
