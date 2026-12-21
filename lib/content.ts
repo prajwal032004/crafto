@@ -139,7 +139,7 @@ export const enquiry = {
   eyebrow: "Contact",
   headline: "Tell Us About Your Project.",
   body: "Fill this in and it goes straight to our inbox. We'll send a confirmation to your email, then reply there.",
-  types: ["Website", "Web application", "Design", "Something else"],
+  types: ["Website", "Web application", "Design", "Consultation", "Something else"],
   timings: ["As soon as possible", "In 1 to 3 months", "Still planning"],
   submit: "Send enquiry",
   note: "Your details are only used to answer your enquiry.",

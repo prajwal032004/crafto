@@ -184,6 +184,7 @@
   .form { --space: 24px; }
   .control { padding: 12px; }
   .options fieldset:first-child .pills { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .options fieldset:first-child .pill:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .pill { font-size: 14px; min-height: 46px; }
   .message textarea { min-height: 130px; }
   .actions { flex-direction: column; text-align: center; gap: 15px; }

@@ -6,7 +6,7 @@ import { SectionHeading } from "./SectionHeading";
 const stats = [
   ["Projects in the portfolio", "2"],
   ["Typical build time", "3–4 wks"],
-  ["Template Ready", "50+"],
+  ["Templates Ready", "50+"],
   ["Reply time", "< 12 hrs"],
 ];
 
