@@ -6,6 +6,7 @@ import { FoundersSection } from "@/components/FoundersSection";
 import { HeroSection } from "@/components/HeroSection";
 import { Navbar } from "@/components/Navbar";
 import { ProcessSection } from "@/components/ProcessSection";
+import { ServiceExplainer } from "@/components/ServiceExplainer";
 import { TemplatesSection } from "@/components/TemplatesSection";
 import { WhyTevanzaSection } from "@/components/WhyTevanzaSection";
 
@@ -24,6 +25,7 @@ export default function Page() {
         <WhyTevanzaSection />
         <FoundersSection />
         <ProcessSection />
+        <ServiceExplainer />
         <ComparisonSection />
         <TemplatesSection />
         <ClosingSection />

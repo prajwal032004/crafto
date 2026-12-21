@@ -4,9 +4,9 @@ import { MeaningLine } from "./MeaningLine";
 import { SectionHeading } from "./SectionHeading";
 
 const stats = [
-  ["Projects in the portfolio", "20"],
+  ["Projects in the portfolio", "2"],
   ["Typical build time", "3–4 wks"],
-  ["WhatsApp agent go-live", "7 days"],
+  ["Template Ready", "50+"],
   ["Reply time", "< 12 hrs"],
 ];
 
