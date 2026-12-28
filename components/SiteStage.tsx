@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const hasGraphics = () => {
+  const gl = document.createElement("canvas").getContext("webgl2");
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  return !!gl;
+};
 
 /**
  * Runs a concept website's own script once its markup is on the page. The script always wires its
@@ -8,6 +14,27 @@ import { useEffect, useRef } from "react";
  */
 export function SiteStage({ html, script, page }: { html: string; script: string; page: string }) {
   const root = useRef<HTMLDivElement>(null);
+  const [run, setRun] = useState(0);
+
+  // A busy or resetting graphics chip can drop the page's 3D. Start the site again once the chip is back.
+  useEffect(() => {
+    if (run >= 4) return;
+    const el = root.current!;
+    const off = new AbortController();
+    let timer = 0;
+    const retry = (wait: number) => {
+      timer = window.setTimeout(() => {
+        if (document.hidden || !hasGraphics()) retry(Math.min(wait * 2, 15000));
+        else setRun(run + 1);
+      }, wait);
+    };
+    // The event does not bubble, so catch it on the way down. Sites that close a view remove its canvas first.
+    el.addEventListener("webglcontextlost", () => { if (!timer) retry(800); }, { capture: true, signal: off.signal });
+    return () => {
+      off.abort();
+      clearTimeout(timer);
+    };
+  }, [script, page, run]);
 
   useEffect(() => {
     const el = root.current!;
@@ -39,7 +66,7 @@ export function SiteStage({ html, script, page }: { html: string; script: string
       off.abort();
       context?.revert();
     };
-  }, [script, page]);
+  }, [script, page, run]);
 
-  return <div ref={root} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div key={run} ref={root} dangerouslySetInnerHTML={{ __html: html }} />;
 }
