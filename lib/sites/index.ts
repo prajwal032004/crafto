@@ -26,6 +26,7 @@ import { slowWater } from "./slow-water";
 import { sevrin } from "./sevrin";
 import { quire } from "./quire";
 import { studioFerro } from "./studio-ferro";
+import { tevanzaResidence } from "./tevanza-residence";
 import { tillo } from "./tillo";
 import { tinyOrchard } from "./tiny-orchard";
 import type { Site } from "./types";
@@ -53,6 +54,7 @@ export const sites: Record<string, Site> = {
   popsmith,
   parley,
   "petrichor-house": petrichorHouse,
+  "tevanza-residence": tevanzaResidence,
   tillo,
   darkfield,
   "palisade-security": palisadeSecurity,

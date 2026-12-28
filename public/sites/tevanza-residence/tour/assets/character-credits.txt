@@ -1,0 +1,8 @@
+CC0 1.0 male models from Mint
+https://mint.gg/free-3d-models/realistic-young-indian-man
+https://mint.gg/free-3d-models/indian-businessman-in-suit
+https://mint.gg/free-3d-models/realistic-man
+https://mint.gg/free-3d-models/realistic-young-arab-man
+These are textured digital figures. The walkway, driver, seated and staff poses are applied in src/humans.js.
+The first-person arm controller retains the Quaternius Man rig identified in README.md.
+Dialogue uses the Microsoft Ravi clips generated with tools/deviceGreetings.ps1.

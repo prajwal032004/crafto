@@ -84,8 +84,8 @@ export const navigation: readonly NavItem[] = [
     label: "Templates",
     href: links.templates,
     items: [
-      { label: "All 55 Templates", href: links.templates, note: "Explore every industry concept" },
-      { label: "Premium 3D", href: `${links.templates}#premium-3d`, note: "Karvane, Long Sunday, Sevrin, Quire, Saraab" },
+      { label: "All 56 Templates", href: links.templates, note: "Explore every industry concept" },
+      { label: "Premium 3D", href: `${links.templates}#premium-3d`, note: "Karvane, Long Sunday, Sevrin, Quire, Saraab, Tevanza Residence" },
       { label: "Tech & SaaS", href: `${links.templates}#tech`, note: "Tillo, Fluxboard, Parley, Bytehook & more" },
       { label: "Learning & Kids", href: `${links.templates}#education`, note: "Tiny Orchard, Commit School & more" },
       { label: "Food & Property", href: `${links.templates}#food`, note: "Saffron Table, Studio Ferro & more" },

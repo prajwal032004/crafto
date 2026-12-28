@@ -91,7 +91,7 @@ export function PremiumSection({ category, body, details, pages, media }: Props)
             </a>
             <div className="mt-5 flex items-start justify-between gap-3">
               <div aria-live="polite">
-                <p className="meta text-white/60">{industry} · {pages[slug]} pages</p>
+                <p className="meta text-white/60">{industry} · {pages[slug] === 1 ? "Walk-through tour" : `${pages[slug]} pages`}</p>
                 <h3 className="mt-1 text-3xl tracking-tight sm:text-4xl">{title}</h3>
               </div>
               <div className="flex gap-2">
@@ -105,11 +105,11 @@ export function PremiumSection({ category, body, details, pages, media }: Props)
             </div>
             <p className="mt-2 min-h-[4.5em] max-w-[42em] leading-normal text-white/75 sm:min-h-[3em]">{details[slug]}</p>
           </div>
-          <div role="group" aria-label="Select a website preview" className="grid grid-cols-5 gap-1.5 max-lg:order-first sm:gap-3 lg:flex lg:flex-col lg:gap-0">
+          <div role="group" aria-label="Select a website preview" className="grid grid-cols-3 gap-1.5 max-lg:order-first sm:grid-cols-6 sm:gap-3 lg:flex lg:flex-col lg:gap-0">
             {templates.map((site, i) => (
               <button key={site.slug} data-choice type="button" aria-pressed={i === open}
                 onClick={() => setOpen(i)}
-                className="group flex flex-col items-center gap-2 border-t-2 border-white/15 pt-2 text-white/65 transition-colors hover:text-white aria-pressed:border-ember aria-pressed:text-white lg:flex-row lg:gap-4 lg:py-[1.6svh] lg:text-left">
+                className="group flex flex-col items-center gap-2 border-t-2 border-white/15 pt-2 text-white/65 transition-colors hover:text-white aria-pressed:border-ember aria-pressed:text-white lg:flex-row lg:gap-4 lg:py-[1.25svh] lg:text-left">
                 <img src={poster(site.slug)} alt="" loading="lazy" className="aspect-[4/3] w-full rounded object-cover opacity-60 group-hover:opacity-100 group-aria-pressed:opacity-100 lg:w-[30%] lg:max-h-20" />
                 <span className="text-xs leading-tight sm:text-base lg:text-xl">
                   {site.name}

@@ -1,0 +1,20 @@
+/* Tevanza Residence: dusk, teak and lamplight. The film does the talking until the visitor walks in. */
+.tr { --ink: #fdf7ea; --lamp: #ffd98f; --leaf: #111b17; position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 3.375rem); background: var(--leaf); color: var(--ink); font: 400 clamp(1.0625rem, 1.2vw, 1.25rem)/1.5 var(--f-hanken), sans-serif; }
+.tr video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.tr::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(10 18 15 / .93), rgb(10 18 15 / .6) 38%, transparent 78%); }
+.tr-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 2rem clamp(2rem, 6vw, 7rem); padding: 6rem clamp(1.1rem, 4vw, 4.5rem) clamp(1.5rem, 4svh, 3rem); }
+.tr h1 { margin: 0; font: 400 clamp(2.75rem, 7.4vw, 7.5rem)/.98 var(--f-youngserif), serif; letter-spacing: -.035em; text-wrap: balance; }
+.tr-lead { max-width: 32em; margin: 1.1rem 0 0; text-wrap: pretty; }
+.tr button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.tr :focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+.tr .tr-enter { min-height: 3.5rem; margin-top: 1.6rem; padding: .5rem 1.9rem; border-radius: 1rem; background: var(--lamp); color: #1c2119; font-weight: 650; transition: background .25s; }
+.tr .tr-enter:hover { background: #fff; }
+.tr-size { margin: .8rem 0 0; font-size: .9375rem; color: rgb(253 247 234 / .78); }
+.tr-doors { margin: 0; padding: 0; list-style: none; }
+.tr-doors li { border-top: 1px solid rgb(253 247 234 / .28); }
+.tr-doors button { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3rem; padding: .6rem 0; text-align: left; transition: color .25s, padding .25s; }
+.tr-doors button:hover { color: var(--lamp); padding-left: .5rem; }
+.tr-doors span { font-size: .9375rem; color: rgb(253 247 234 / .72); text-align: right; }
+.tr iframe { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; background: #1a2523; }
+@media (max-width: 860px) { .tr-in { grid-template-columns: minmax(0, 1fr); padding-top: 9rem; } }
+@media (prefers-reduced-motion: reduce) { .tr * { transition: none !important; } }

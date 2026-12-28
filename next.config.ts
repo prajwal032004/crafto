@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
     },
     {
+      source: "/sites/tevanza-residence/tour/assets/:path*",
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+    },
+    {
       source: "/templates/:path*",
       headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'self'" }],
     },

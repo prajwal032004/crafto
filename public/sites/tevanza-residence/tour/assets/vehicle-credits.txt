@@ -1,0 +1,16 @@
+The auto-rickshaw.glb model was supplied by the project owner. Glass, wheel hubs, lighting and trim were adapted in the walkthrough.
+Additional road vehicles from Mint, listed as CC0 1.0. Downloaded as GLB.
+https://mint.gg/free-3d-models/modern-commuter-scooter
+https://mint.gg/free-3d-models/refrigerated-truck
+https://mint.gg/free-3d-models/flatbed-truck
+https://mint.gg/free-3d-models/compact-boxy-minivan
+
+Honda traffic uses the project owner's supplied Fit asset.
+The Sarige and highway coaches use the project's original GLB from tools/sarige.mjs.
+The train remains the custom animated railway model.
+
+Additional CC0 Mint models used in the garage and passing traffic
+https://mint.gg/free-3d-models/red-sports-car
+https://mint.gg/free-3d-models/black-suv
+https://mint.gg/free-3d-models/navy-blue-luxury-sedan
+Vehicle names, added registration marks and handling figures for these three are fictional.
