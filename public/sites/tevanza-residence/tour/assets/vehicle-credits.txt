@@ -5,8 +5,34 @@ https://mint.gg/free-3d-models/refrigerated-truck
 https://mint.gg/free-3d-models/flatbed-truck
 https://mint.gg/free-3d-models/compact-boxy-minivan
 
-Honda traffic uses the project owner's supplied Fit asset.
-The Sarige and highway coaches use the project's original GLB from tools/sarige.mjs.
+Models supplied by the project owner, converted for the tour (lighter geometry, separate wheels and glass, new paint where noted)
+
+Honda Jazz (grey paint, right-hand cabin added): "2009 Honda Fit Sport" by Ddiaz Design
+https://sketchfab.com/3d-models/2009-honda-fit-sport-c06f564420a242f4a863aac68a7c1be3
+Licence CC BY-NC-SA 4.0: NON-COMMERCIAL use only, share alike
+
+Toyota Fortuner: "2025 Toyota Fortuner Sigma 4 Neo Drive" by Ddiaz Design
+https://sketchfab.com/3d-models/2025-toyota-fortuner-sigma-4-neo-drive-f0a74cbf36d94b3099410312d7abf154
+Licence CC BY-NC-SA 4.0: NON-COMMERCIAL use only, share alike
+
+Renault Triber: "Renault Triber" by BHP3D
+https://sketchfab.com/3d-models/renault-triber-ab5d7009da494dc0bff20fb0f0d3d8e9
+Licence CC BY 4.0
+
+Highway coach (new paint, wheel arches and wheels): "K.S.R.T.C Airavat Club Class" by Baawik Sharma
+https://sketchfab.com/3d-models/ksrtc-airavat-club-class-93f589d38d5b47abb2d7696c5c0732b2
+Licence CC BY 4.0
+
+Station bus (TEVANZA lettering, interior, wheels, front door only): "Karnataka ksrtc" by Meshmill
+https://sketchfab.com/3d-models/karnataka-ksrtc-b1edefac029340a4a60f1c12263c7314
+Licence CC BY 4.0
+
+Grandparents' house (shape and colours as supplied, furniture and garden are separate objects of this project):
+"Grandparents' Old Country House" by Cristian Brustur
+https://sketchfab.com/3d-models/grandparents-old-country-house-860b771fa27745c6a63d34c6a7f5a9ec
+Licence CC BY-ND 4.0: no adapted versions may be shared
+
+Licences: https://creativecommons.org/licenses/
 The train remains the custom animated railway model.
 
 Additional CC0 Mint models used in the garage and passing traffic
