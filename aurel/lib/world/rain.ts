@@ -1,0 +1,9 @@
+import * as THREE from 'three';
+/** Streaks in a box that wraps round the camera, blown by the wind and the yacht's own speed. */
+export class Rain {
+  mesh: THREE.LineSegments; private u = { uT: { value: 0 }, uA: { value: 0 }, uW: { value: new THREE.Vector3() }, uC: { value: new THREE.Color() } };
+  constructor(n: number) { const p = new Float32Array(n * 6), e = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const a = [Math.random(), Math.random(), Math.random()]; p.set(a, i * 6); p.set(a, i * 6 + 3); e[i * 2 + 1] = 1; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('aE', new THREE.BufferAttribute(e, 1));
+    this.mesh = new THREE.LineSegments(g, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, vertexShader: `attribute float aE;uniform float uT;uniform vec3 uW;varying float vA;void main(){vec3 b=vec3(36.,22.,36.);vec3 v=vec3(uW.x,-11.,uW.z);vec3 o=cameraPosition-b*.5;vec3 p=mod(position*b+v*uT-o,b)+o;p-=v*aE*.032;vec4 m=viewMatrix*vec4(p,1.);vA=(1.-aE*.6)*smoothstep(18.,4.,-m.z)*smoothstep(.4,1.6,-m.z);gl_Position=projectionMatrix*m;}`, fragmentShader: `uniform float uA;uniform vec3 uC;varying float vA;void main(){gl_FragColor=vec4(uC,vA*uA*.34);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` })); this.mesh.frustumCulled = false; this.mesh.renderOrder = 8; this.mesh.visible = false; }
+  update(t: number, amount: number, wx: number, wz: number, c: THREE.Color, inside: boolean) { this.mesh.visible = amount > 0.02 && !inside; this.u.uT.value = t % 1000; this.u.uA.value = amount; this.u.uW.value.set(wx, 0, wz); this.u.uC.value.copy(c).multiplyScalar(1.6); }
+  dispose() { this.mesh.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }
+}

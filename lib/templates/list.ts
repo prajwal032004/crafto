@@ -146,6 +146,7 @@ export const premium: Category = {
     t("quire", "Quire", "Laptops", "Calm, hands-on"),
     t("saraab", "Saraab Air", "Airline, Dubai", "Aerial, golden hour"),
     t("tevanza-residence", "Tevanza Residence", "Real estate", "Tropical, walk-in"),
+    t("aurel", "AUREL", "Motor yachts", "Nautical, cinematic"),
   ],
 };
 

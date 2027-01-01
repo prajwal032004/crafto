@@ -1,0 +1,4 @@
+/* AUREL runs in its own frame, filling the window below the template bar. */
+.au { position: relative; overflow: clip; height: calc(100svh - 3.375rem); background: #050d17 url("/sites/aurel/app/posters/top.webp") center / cover; }
+.au h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.au iframe { display: block; width: 100%; height: 100%; border: 0; }

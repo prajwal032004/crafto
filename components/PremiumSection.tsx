@@ -105,12 +105,12 @@ export function PremiumSection({ category, body, details, pages, media }: Props)
             </div>
             <p className="mt-2 min-h-[4.5em] max-w-[42em] leading-normal text-white/75 sm:min-h-[3em]">{details[slug]}</p>
           </div>
-          <div role="group" aria-label="Select a website preview" className="grid grid-cols-3 gap-1.5 max-lg:order-first sm:grid-cols-6 sm:gap-3 lg:flex lg:flex-col lg:gap-0">
+          <div role="group" aria-label="Select a website preview" className="grid grid-cols-4 gap-1.5 max-lg:order-first sm:grid-cols-7 sm:gap-3 lg:flex lg:flex-col lg:gap-0">
             {templates.map((site, i) => (
               <button key={site.slug} data-choice type="button" aria-pressed={i === open}
                 onClick={() => setOpen(i)}
-                className="group flex flex-col items-center gap-2 border-t-2 border-white/15 pt-2 text-white/65 transition-colors hover:text-white aria-pressed:border-ember aria-pressed:text-white lg:flex-row lg:gap-4 lg:py-[1.25svh] lg:text-left">
-                <img src={poster(site.slug)} alt="" loading="lazy" className="aspect-[4/3] w-full rounded object-cover opacity-60 group-hover:opacity-100 group-aria-pressed:opacity-100 lg:w-[30%] lg:max-h-20" />
+                className="group flex flex-col items-center gap-2 border-t-2 border-white/15 pt-2 text-white/65 transition-colors hover:text-white aria-pressed:border-ember aria-pressed:text-white lg:flex-row lg:gap-4 lg:py-[1svh] lg:text-left">
+                <img src={poster(site.slug)} alt="" loading="lazy" className="aspect-[4/3] w-full rounded object-cover opacity-60 group-hover:opacity-100 group-aria-pressed:opacity-100 lg:w-[26%] lg:max-h-16" />
                 <span className="text-xs leading-tight sm:text-base lg:text-xl">
                   {site.name}
                   <span className="meta mt-1 hidden text-white/55 lg:block">{site.industry}</span>

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { aster } from "./aster-residences";
+import { aurel } from "./aurel";
 import { barkwell } from "./barkwell-vets";
 import { bytehook } from "./bytehook";
 import { commitSchool } from "./commit-school";
@@ -33,6 +34,7 @@ import type { Site } from "./types";
 
 export const sites: Record<string, Site> = {
   "aster-residences": aster,
+  aurel,
   "barkwell-vets": barkwell,
   bytehook,
   "commit-school": commitSchool,
