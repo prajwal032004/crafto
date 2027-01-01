@@ -1,5 +1,5 @@
 /* Quire. A laptop on a desk that opens as you scroll, a screen you can use, the parts it is made of, and a build of your own. */
-const BOOK = "/sites/quire/book.js", OS = "/sites/quire/os.js", KIT = "/lib/three-kit.js", BUILD = "quire-build";
+const BOOK = "/sites/quire/book.js", LAB = "/sites/quire/lab.js", OS = "/sites/quire/os.js", KIT = "/lib/three-kit.js", BUILD = "quire-build";
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = (x) => x * x * (3 - 2 * x), lerp = (a, b, k) => a + (b - a) * k, swing = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
 const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }), inr = (n) => rupees.format(n), emi = (n) => inr(Math.ceil(n / 12));
 const fonts = () => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]);
@@ -26,10 +26,14 @@ async function scene(box, { signal, progress, props = true }) {
 import { tour } from "../tour.js";
 
 export function controls({ root, page, signal }) {
-  if (page === "home") tour(root.querySelector("[data-story]"), ["Book 14","Hinge","Keyboard","Ports","Profile","Desktop"], signal);
+  if (page === "home") tour(root.querySelector("[data-story]"), ["Book 14","Hinge","Keyboard","Ports","Profile","Colour","Desktop"], signal);
   const $ = (s) => root.querySelector(s), all = (s) => [...root.querySelectorAll(s)], on = (el, t, f, o = {}) => el?.addEventListener(t, f, { signal, ...o });
   const box = $("[data-stage]"), load = $("[data-load]"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const progress = (k) => { const n = Math.round(k * 100); if (load && n > +load.textContent) load.textContent = n; }, fail = (e) => { if (e) console.warn(e); if (box) box.dataset.three = "none"; };
+
+  /* The bar goes solid once the page under it is writing, not the desk. */
+  { const top = $(".qr-top"), first = $("[data-story]"), bar = () => top.classList.toggle("solid", first ? first.getBoundingClientRect().bottom < 110 : scrollY > 8); on(window, "scroll", bar, { passive: true }); bar(); }
+  const lab = page === "home" ? import(LAB) : null; lab?.then((m) => { if (!signal.aborted) m.labs({ root, signal, calm }); }).catch(console.warn);
 
   /* ---------------- Home: the story, then the laptop in your hands ---------------- */
   if (page === "home") (async () => {
@@ -45,18 +49,21 @@ export function controls({ root, page, signal }) {
     const ray = new THREE.Raycaster(), tap = new THREE.Vector2(); let down = null;
     on(box, "pointerdown", (e) => { down = [e.clientX, e.clientY]; }); on(box, "pointerup", (e) => { if (!down || goal || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const r = box.getBoundingClientRect(); tap.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(tap, S.camera); if (b.angle > 1.2 && ray.intersectObject(b.face, false).length) use(true); down = null; });
 
-    /* Six shots, one per chapter. Lid in radians, distances in metres. */
+    /* Seven shots, one per chapter. Lid in radians, distances in metres. */
     const SHOTS = [
-      { lid: 0, tx: 0, ty: 0.008, tz: 0.0, yaw: 0.62, pitch: 0.56, dist: 1.2, ox: 0.3, oy: 0.22 },
+      { lid: 0, tx: 0, ty: 0.008, tz: 0.0, yaw: 0.58, pitch: 0.5, dist: 1.02, ox: 0.32, oy: 0.22 },
       { lid: 1.93, tx: 0, ty: 0.08, tz: -0.03, yaw: 0.42, pitch: 0.22, dist: 0.98, ox: 0.3, oy: 0.25 },
       { lid: 1.93, tx: 0.035, ty: 0.004, tz: -0.035, yaw: 0.2, pitch: 0.66, dist: 0.3, ox: 0.25, oy: 0.25 },
       { lid: 1.72, tx: -0.156, ty: 0.007, tz: -0.06, yaw: -1.2, pitch: 0.17, dist: 0.27, ox: 0.22, oy: 0.2 },
-      { lid: 0, tx: 0.02, ty: 0.008, tz: 0.11, yaw: 0.06, pitch: 0.05, dist: 0.46, ox: 0.22, oy: 0.12 },
+      { lid: 0, tx: 0.02, ty: 0.008, tz: 0.11, yaw: 0.06, pitch: 0.055, dist: 0.6, ox: 0.26, oy: 0.12 },
+      { lid: 0, tx: 0, ty: 0.01, tz: 0.0, yaw: 0.34, pitch: 0.98, dist: 0.72, ox: 0.34, oy: 0.3 },
       { lid: 1.9, tx: 0, ty: 0.1, tz: -0.05, yaw: -0.12, pitch: 0.12, dist: 0.95, ox: 0.28, oy: 0.25 },
     ];
     const hand = turn(box, { signal, low: -0.3, high: 0.55, left: -1.1, right: 1.1, onhold: () => $("[data-drag]")?.classList.add("gone") });
     let p = 0, last = -1, idle = 0, typed = "", demo = 0, dk = 0; const typedEl = $("[data-typed]"), dim = $("[data-dim]");
-    let keepY = 0; const place = () => { if (goal) return; const r = sec.getBoundingClientRect(); p = clamp(-r.top / Math.max(1, r.height - innerHeight)) * (arts.length - 1); const n = Math.round(p); if (n !== last) { last = n; hand.toYaw = hand.toPitch = 0; } S.dirty = true; };
+    /* Evening falls when the story reaches the keys, so their light can be seen. The lamp switch overrules it. */
+    let byLamp = false; const dusk = (y) => { lamp.setAttribute("aria-pressed", y); room.day.want = y ? 0 : 1; qr.classList.toggle("q-eve", y); S.dirty = true; }, lamp = $("[data-lamp]"), mood = () => { if (!byLamp) dusk(last === 2); };
+    let keepY = 0; const place = () => { if (goal) return; const r = sec.getBoundingClientRect(); p = clamp(-r.top / Math.max(1, r.height - innerHeight)) * (arts.length - 1); const n = Math.round(p); if (n !== last) { last = n; hand.toYaw = hand.toPitch = 0; mood(); } S.dirty = true; };
     on(window, "scroll", place, { passive: true }); on(window, "resize", place); place();
     const cur = { ...SHOTS[0], yaw: SHOTS[0].yaw + (calm ? 0 : 0.5), dist: SHOTS[0].dist * (calm ? 1 : 1.25) }, want = {}, story = new THREE.PerspectiveCamera(S.camera.fov), from = { p: new THREE.Vector3(), q: new THREE.Quaternion() }, n = new THREE.Vector3(), c = new THREE.Vector3(), v = new THREE.Vector3();
 
@@ -70,11 +77,18 @@ export function controls({ root, page, signal }) {
     const phoneOn = () => { if (phone) return; phone = document.createElement("div"); phone.className = "q-phone"; const back = document.createElement("button"); back.type = "button"; back.className = "q-go"; back.innerHTML = "<span>Step back</span>"; back.onclick = () => use(false); phone.append(back, inner); inner.classList.add("qo-phone"); qr.append(phone); requestAnimationFrame(() => phone.classList.add("on")); sys.focus(); };
     const phoneOff = () => { if (!phone) return; inner.classList.remove("qo-phone"); wrap.append(inner); phone.remove(); phone = null; };
     all("[data-use]").forEach((x) => on(x, "click", () => use(true))); on($("[data-leave]"), "click", () => use(false));
-    on(window, "keydown", (e) => { if (e.key === "Escape" && goal) { use(false); return; } if (e.repeat) return; if (b.press(e.code, true)) { idle = 0; S.dirty = true; } if (last === 2 && !goal && e.key.length === 1) { typed = (typed + e.key).slice(-28); typedEl.textContent = typed; } });
-    on(window, "keyup", (e) => { b.press(e.code, false); S.dirty = true; });
+    on(window, "keydown", (e) => { if (e.key === "Escape" && goal) { use(false); return; } if (e.repeat) return; if (b.press(e.code, true)) { idle = 0; S.dirty = true; } if (!mine(e)) return; if (e.key === " " && !e.target.closest?.("button,a")) e.preventDefault(); typed = (typed + e.key).slice(-28); typedEl.textContent = typed; tap2?.(rowX[e.key.toLowerCase()] ?? 0.5); const now = performance.now(); if (now - (beats.at(-1) ?? now) > 4000) beats = []; beats.push(now); if (beats.length > 60) beats.shift(); if (beats.length > 7) wpm.textContent = `${Math.round(((beats.length - 1) / 5) / ((now - beats[0]) / 60000))} words a minute`; });
+    on(window, "keyup", (e) => { b.press(e.code, false); if (tap2 && mine(e)) tap2(rowX[e.key.toLowerCase()] ?? 0.5, true); S.dirty = true; });
     const paints = all("[data-paint]"), paintTo = (id) => { b.paint(id); paints.forEach((x) => x.setAttribute("aria-checked", x.dataset.paint === id)); S.dirty = true; };
     paints.forEach((x) => on(x, "click", () => { paintTo(x.dataset.paint); save(BUILD, { ...read(BUILD, {}), finish: x.dataset.paint }); }));
-    const lamp = $("[data-lamp]"); on(lamp, "click", () => { const y = lamp.getAttribute("aria-pressed") !== "true"; lamp.setAttribute("aria-pressed", y); room.day.want = y ? 0 : 1; qr.classList.toggle("q-eve", y); S.dirty = true; });
+    on(lamp, "click", () => { byLamp = true; dusk(lamp.getAttribute("aria-pressed") !== "true"); });
+    const cut = $("[data-cut]"); if (saved.engrave) cut.value = saved.engrave; on(cut, "input", () => { b.engrave(cut.value.trim()); save(BUILD, { ...read(BUILD, {}), engrave: cut.value.trim() }); S.dirty = true; });
+    /* Key sounds and a word count, both yours to ignore. */
+    const clackBtn = $("[data-clack]"), wpm = $("[data-wpm]"), rowX = {}; "qwertyuiop".split("").forEach((c, i) => (rowX[c] = i / 9)); "asdfghjkl".split("").forEach((c, i) => (rowX[c] = i / 8)); "zxcvbnm".split("").forEach((c, i) => (rowX[c] = (i + 1) / 9)); let tap2 = null, beats = [];
+    on(clackBtn, "click", async () => { const y = clackBtn.getAttribute("aria-pressed") !== "true"; clackBtn.setAttribute("aria-pressed", y); tap2 = y ? (await lab).clack : null; tap2?.(0.5); });
+    const mine = (e) => last === 2 && !goal && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.("input,textarea,select") && sec.getBoundingClientRect().bottom > innerHeight;
+    /* The desk leans a little towards the pointer. */
+    const lean = { x: 0, y: 0, tx: 0, ty: 0 }; if (!calm && matchMedia("(pointer: fine)").matches) on(window, "pointermove", (e) => { lean.tx = e.clientX / innerWidth - 0.5; lean.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
     on(document, "visibilitychange", () => sys.sleep(document.hidden && !goal));
 
     S.frame = (t, d) => {
@@ -83,12 +97,13 @@ export function controls({ root, page, signal }) {
       for (const f in A) want[f] = lerp(A[f], Z[f], k);
       // Keep the lens clear of the hinge while the lid rises, then settle into the keys.
       const arc = Math.sin(Math.PI * k);
-      if (i === 0 || i === 4) {
+      if (i === 0 || i === 5) {
         want.pitch += arc * 0.13;
         want.dist += arc * 0.09;
         want.lid = lerp(A.lid, Z.lid, 1 - (1 - k) ** 2);
       }
       if (goal) want.lid = Math.max(want.lid, 1.9); want.yaw += hand.yaw; want.pitch += hand.pitch;
+      if (!goal) { const lq = 1 - Math.exp(-3 * d); lean.x += (lean.tx - lean.x) * lq; lean.y += (lean.ty - lean.y) * lq; want.yaw -= lean.x * 0.07; want.pitch += lean.y * 0.035; if (Math.abs(lean.tx - lean.x) > 1e-3) moved = true; }
       const q = calm ? 1 : 1 - Math.exp(-4.2 * d); for (const f in want) { const s = want[f] - cur[f]; if (Math.abs(s) > 1e-5) { cur[f] += s * q; moved = true; } }
       b.open(cur.lid); story.fov = S.camera.fov; aim(THREE, story, cur, S.wide);
       const u0 = using; using = calm ? goal : clamp(using + (goal ? d : -d) / 1.15); if (using !== u0) moved = true;
@@ -101,7 +116,7 @@ export function controls({ root, page, signal }) {
       S.camera.updateMatrixWorld();
       const seen = glass.check(); wrap.style.setProperty("--sheen", `${(cur.yaw * 40 + 50).toFixed(1)}%`);
       if (seen > 0.01 && b.angle > 1.2) sys.sleep(false); else if (seen < 0.01 && !goal) sys.sleep(true);
-      const open = clamp((b.angle - 0.6) / 0.6); b.light(keysLevel * (0.12 + 0.88 * (1 - room.day.k)) * open + (last === 2 ? 0.05 : 0));
+      const open = clamp((b.angle - 0.6) / 0.6); b.light(keysLevel * (0.12 + 0.88 * (1 - room.day.k)) * open * (last === 2 ? 1.7 : 1) + (last === 2 ? 0.05 : 0));
       /* The keyboard types by itself in its own chapter, until you take over. */
       idle += d; if (last === 2 && !goal && idle > 1.6 && !calm) { demo += d; if (demo > 0.16) { demo = 0; const s = "quire is listening ", ch = s[dk++ % s.length]; b.tap(codeOf(ch)); moved = true; } }
       /* The measurement in the profile chapter. */
@@ -306,21 +321,27 @@ export function controls({ root, page, signal }) {
 
   /* ---------------- Make yours: colour, size, keyboard, engraving ---------------- */
   if (page === "make") {
-    const f = $("[data-build]"), sum = $("[data-sum]"), saved = read(BUILD, null);
+    const f = $("[data-build]"), sum = $("[data-sum]"); let saved = read(BUILD, null);
+    /* A shared link carries the whole build. It wins over the one kept in this browser. */
+    { const q = new URLSearchParams(location.search), sent = {}; for (const k of ["finish", "size", "chip", "memory", "storage", "layout", "engrave"]) if (q.has(k)) sent[k] = q.get(k).slice(0, 22); if (q.has("acc")) sent.acc = q.get("acc").split("."); if (Object.keys(sent).length) { saved = sent; history.replaceState(history.state, "", location.pathname); } }
     if (saved) for (const [k, v] of Object.entries(saved)) { const el = f.elements[k]; if (!el) continue; if (el.length) { const r = [...el].find((x) => x.value === v); if (r) r.checked = true; } else el.value = v; }
     const val = (k) => f.elements[k].value, opt = (k) => f.querySelector(`[name=${k}]:checked`), names = { paper: "Paper", pencil: "Pencil", ink: "Ink", sage: "Sage", clay: "Clay" };
     const accs = all("[name=acc]"), label = (k) => opt(k).parentElement.querySelector("b").textContent;
     for (const a of accs) a.checked = (saved?.acc || []).includes(a.value);
-    let lines = [], sumAll = 0;
+    let lines = [], sumAll = 0, at = 0, rollId = 0;
+    /* The price counts to its new value, in the summary and in the bar that stays in view. */
+    const roll = (to) => { const from = at, t0 = performance.now(), els = all("[data-total]"); cancelAnimationFrame(rollId); const step = (t) => { const k = calm || !from ? 1 : clamp((t - t0) / 450); at = Math.round(lerp(from, to, 1 - (1 - k) ** 3)); els.forEach((x) => (x.textContent = inr(at))); if (k < 1 && !signal.aborted) rollId = requestAnimationFrame(step); }; step(t0); };
     const total = () => {
       lines = [["Quire Book " + val("size"), +opt("size").dataset.price], [`${names[val("finish")]} aluminium`, 0], [label("chip"), +opt("chip").dataset.price], [`${label("memory")} memory`, +opt("memory").dataset.price], [`${label("storage")} storage`, +opt("storage").dataset.price], [`${label("layout")} keyboard`, 0]];
       if (val("engrave").trim()) lines.push([`Engraved “${val("engrave").trim()}”`, 0]);
       for (const a of accs) if (a.checked) lines.push([a.parentElement.querySelector("b").textContent, +a.dataset.price]);
       sumAll = lines.reduce((a, [, p]) => a + p, 0);
-      sum.innerHTML = lines.map(([l, p]) => `<li><span>${l.replace(/</g, "&lt;")}</span><b>${p ? inr(p) : "Included"}</b></li>`).join(""); $("[data-total]").textContent = inr(sumAll); $("[data-emi] b").textContent = emi(sumAll); $("[data-finish-name]").textContent = names[val("finish")];
+      sum.innerHTML = lines.map(([l, p]) => `<li><span>${l.replace(/</g, "&lt;")}</span><b>${p ? inr(p) : "Included"}</b></li>`).join(""); roll(sumAll); $("[data-emi] b").textContent = emi(sumAll); $("[data-finish-name]").textContent = names[val("finish")];
       save(BUILD, { finish: val("finish"), size: val("size"), chip: val("chip"), memory: val("memory"), storage: val("storage"), layout: val("layout"), engrave: val("engrave").trim(), acc: accs.filter((a) => a.checked).map((a) => a.value) });
     };
     total(); on(f, "input", total); accs.forEach((a) => on(a, "change", total));
+    const bar = $("[data-stick]"), said = $("[data-share-status]"), watch = new IntersectionObserver(([e]) => { bar.classList.toggle("away", e.isIntersecting); bar.inert = e.isIntersecting; }, { threshold: 0.35 }); watch.observe($(".q-sum")); signal.addEventListener("abort", () => watch.disconnect());
+    on($("[data-share]"), "click", async () => { const b = read(BUILD, {}), q = new URLSearchParams(); for (const [k, v] of Object.entries(b)) if (v && v.length) q.set(k, Array.isArray(v) ? v.join(".") : v); const url = `${location.origin}${location.pathname}?${q}`; try { await navigator.clipboard.writeText(url); said.textContent = "Link copied. It opens with this exact build."; } catch { said.textContent = url; } });
     /* The bag: four steps, a total in rupees, and a last button that is honest about what it does. */
     const bag = $("[data-bag]"), flow = $("[data-flow]"); let step = 0;
     const extra = () => +(flow.querySelector("[name=ship]:checked")?.dataset.price || 0);
@@ -351,6 +372,8 @@ export function controls({ root, page, signal }) {
         for (const k in goal) { const x = goal[k] - s[k]; if (Math.abs(x) > 1e-5) { s[k] += x * q; moved = true; } } lid = s.lid; b.open(lid); aim(THREE, S.camera, s, S.wide); b.light(view === "keys" ? 0.35 : 0.08); return moved;
       };
       await S.go(); box.classList.add("live");
+      const snap = $("[data-snap]"); snap.hidden = false;
+      on(snap, "click", () => { S.draw(); S.canvas.toBlob((p) => { if (!p) return; const a = document.createElement("a"), u = URL.createObjectURL(p); a.href = u; a.download = `quire-book-${val("size")}-${val("finish")}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); said.textContent = "Picture saved to your downloads."; }, "image/png"); });
     })().catch(fail);
   }
 
@@ -358,6 +381,10 @@ export function controls({ root, page, signal }) {
   if (page === "compare") {
     const pick = (id) => { all("[data-pick]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.pick === id)); all("[data-col]").forEach((x) => x.classList.toggle("on", x.dataset.col === id)); chosen = id; if (S3) S3.dirty = true; };
     let chosen = "14", S3 = null; all("[data-pick]").forEach((x) => on(x, "click", () => pick(x.dataset.pick))); all("[data-col]").forEach((x) => on(x, "click", () => pick(x.dataset.col))); pick("14");
+    /* Three questions, one size. Every answer nudges the three scores. */
+    const find = $("[data-find]"), SAY = { 13: "It is the lightest, and the keyboard is the same one.", 14: "It has the better screen and eighteen hours in it, and still fits the bag.", 16: "It has the room, the faster chip and the longest battery." }, NUDGE = { lives: { bag: [3, 1, 0], both: [1, 3, 1], desk: [0, 1, 3] }, work: { write: [2, 2, 0], pictures: [0, 3, 2], film: [0, 1, 4] }, spend: { low: [4, 0, -4], mid: [1, 2, -3], open: [0, 1, 2] } };
+    const answer = () => { const s = [0, 0, 0]; let n = 0; for (const [q, set] of Object.entries(NUDGE)) { const v = find.elements[q].value; if (v) { n++; set[v].forEach((x, i) => (s[i] += x)); } } if (n < 3) { $("[data-found]").hidden = true; return; } const id = ["13", "14", "16"][s.indexOf(Math.max(...s))]; $("[data-found]").hidden = false; $("[data-found-name]").textContent = `The ${id} inch.`; $("[data-found-why]").textContent = SAY[id]; $("[data-found-go]").dataset.size = id; pick(id); };
+    on(find, "change", answer); on(find, "submit", (e) => e.preventDefault()); on($("[data-found-go]"), "click", (e) => save(BUILD, { ...read(BUILD, {}), size: e.currentTarget.dataset.size }));
     on($("[data-diff]"), "change", (e) => root.querySelector("table").classList.toggle("diff", e.target.checked));
     (async () => {
       const R = await scene(box, { signal, progress, props: false }); if (!R) return fail(); const { B, S, THREE } = R, { wallpaper } = await import(OS), { turn } = await import(KIT); S3 = S;
@@ -386,12 +413,24 @@ export function controls({ root, page, signal }) {
   }
 }
 
-export function motion({ root, page, gsap, SplitText }) {
-  const all = (s) => gsap.utils.toArray(s, root);
-  const h = root.querySelector(page === "home" ? "[data-ch='closed'] h1" : "h1");
-  if (h) { const s = SplitText.create(h, { type: "words,chars" }); gsap.from(s.chars, { yPercent: 110, opacity: 0, duration: 0.9, stagger: 0.025, ease: "power4.out", delay: 0.15, onComplete: () => s.revert() }); }
-  all(".q-facts dl > div").forEach((el, i) => gsap.from(el, { y: 40, opacity: 0, duration: 0.9, delay: i * 0.08, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" } }));
-  all(".q-card").forEach((el, i) => gsap.from(el, { y: 60, opacity: 0, duration: 1, delay: i * 0.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%" } }));
-  all(".q-quote blockquote p").forEach((el) => { const s = SplitText.create(el, { type: "words" }); gsap.from(s.words, { opacity: 0.12, stagger: 0.08, ease: "none", scrollTrigger: { trigger: el, start: "top 85%", end: "bottom 45%", scrub: 0.4 } }); });
-  all(".q-parts article, .q-where > div").forEach((el) => gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
+export function motion({ root, page, gsap, ScrollTrigger, SplitText, signal }) {
+  const all = (s) => gsap.utils.toArray(s, root), one = (s) => root.querySelector(s);
+  const words = (el) => SplitText.create(el, { type: "words", mask: "words", wordsClass: "q-w" });
+  if (page === "home") {
+    /* Chapters: the headline climbs out of its line, the rest follows. */
+    const arts = all("[data-ch]"), sec = one("[data-story]"); sec.classList.add("cued");
+    const cues = arts.map((a) => { const s = words(a.querySelector("h1,h2")), rest = [...a.firstElementChild.children].filter((x) => !/^H[12]$/.test(x.tagName)); return gsap.timeline({ paused: true }).fromTo(s.words, { yPercent: 112, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1.05, stagger: 0.07, ease: "expo.out" }, 0.26).fromTo(rest, { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.07, ease: "power3.out" }, 0.44); });
+    let now = -1; const cue = () => { const i = arts.findIndex((a) => a.classList.contains("on")); if (i === now) return; now = i; cues[i]?.restart(); };
+    const watch = new MutationObserver(cue); arts.forEach((a) => watch.observe(a, { attributes: true, attributeFilter: ["class"] })); signal.addEventListener("abort", () => watch.disconnect()); cue();
+    /* The desk shrinks to a picture as the page moves on. */
+    gsap.fromTo(one("[data-story] .q-pin"), { clipPath: "inset(0% 0% 0% 0% round 0px)" }, { clipPath: "inset(0% 4% 9% 4% round 28px)", ease: "none", scrollTrigger: { trigger: sec, start: "bottom bottom", end: "bottom 35%", scrub: true } });
+    all("[data-count]").forEach((el) => { const to = +el.dataset.count, dp = (el.dataset.count.split(".")[1] || "").length, o = { v: to ? 0 : 9 }; gsap.to(o, { v: to, duration: 1.6, ease: "power3.out", onUpdate: () => (el.textContent = o.v.toFixed(dp)), scrollTrigger: { trigger: el, start: "top 88%", once: true } }); });
+    gsap.fromTo(one("[data-glass]"), { scale: 0.72, y: 90 }, { scale: 1, y: 0, ease: "none", scrollTrigger: { trigger: one("[data-lab]"), start: "top 85%", end: "top 8%", scrub: 0.5 } });
+    all(".q-door").forEach((el) => gsap.fromTo(el.querySelector("img"), { yPercent: -6, scale: 1.14 }, { yPercent: 6, scale: 1.14, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }));
+    gsap.fromTo(all(".q-door"), { clipPath: "inset(14% 6% 14% 6% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: one(".q-doors"), start: "top 85%", end: "top 25%", scrub: 0.5 } });
+    const say = one(".q-last h2"); if (say) { const s = SplitText.create(say, { type: "words" }); gsap.fromTo(s.words, { opacity: 0.14 }, { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: say, start: "top 82%", end: "bottom 52%", scrub: 0.4 } }); }
+  } else { const h = one("h1"); if (h) gsap.from(words(h).words, { yPercent: 112, rotate: 4, duration: 1.05, stagger: 0.07, ease: "expo.out", delay: 0.1 }); }
+  /* Headlines further down arrive the same way, once. */
+  all("[data-rise]").forEach((el) => gsap.from(words(el).words, { yPercent: 112, rotate: 3, duration: 1, stagger: 0.06, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 86%", once: true } }));
+  all(".q-parts article, .q-where > div").forEach((el) => gsap.from(el, { y: 50, autoAlpha: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
 }

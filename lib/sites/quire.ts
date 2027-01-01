@@ -21,9 +21,10 @@ const finishes: [string, string, string][] = [
 const chapters: [string, string, string, string][] = [
   ["closed", `<h1><span>Quire</span> <span>Book 14</span></h1>`, "A 14-inch notebook that folds down to 15.5 mm. Lift the lid and try the desktop.", `<p class="q-cue">Scroll, and it opens</p>`],
   ["open", `<h2>Opens with<br>one finger.</h2>`, "The weighted hinge keeps the base on the desk. Lift the lid with one finger and it stops where you leave it.", ""],
-  ["keys", `<h2>Keys that go<br>somewhere.</h2>`, "1.1 millimetres of travel and a firm floor under every key. Type on your own keyboard now. This one is listening.", `<p class="q-typed" data-typed aria-live="polite"></p>`],
+  ["keys", `<h2>Keys that go<br>somewhere.</h2>`, "1.1 millimetres of travel and a firm floor under every key. Type on your own keyboard now. This one is listening.", `<p class="q-typed" data-typed></p><div class="q-keysrow"><button class="q-tog" type="button" data-clack aria-pressed="false"><i></i>Key sound</button><output data-wpm></output></div>`],
   ["side", `<h2>Ports,<br>plural.</h2>`, "Power and two USB-C on the left. One more USB-C on the right, a card slot, and a headphone socket for people who still own good headphones. No adapters in a drawer.", ""],
   ["thin", `<h2>15.5 mm.<br>1.36 kg.</h2>`, "Thinner than the notebook next to it, and the notebook has fewer pages. It goes in a bag next to a lunch and nobody gets hurt.", ""],
+  ["colour", `<h2>Your colour.<br>Your name.</h2>`, "Five finishes, dyed into the metal so a scratch is the same colour all the way down. Type a name and it is cut into the lid as you write.", `<label class="q-cut">Engrave the lid<input data-cut maxlength="22" placeholder="If found, please return" autocomplete="off" spellcheck="false"></label>`],
   ["use", `<h2>Go on,<br>use it.</h2>`, "The screen is real. It has a browser with tabs, a notebook that remembers, and a clock that is right. Have a look round. It cannot break.", `<button class="q-go d" type="button" data-use><span>Use the laptop</span></button>`],
 ];
 
@@ -76,15 +77,25 @@ const pages: SitePage[] = [
     <div class="q-hud"><button class="q-lamp" type="button" data-lamp aria-pressed="false"><i></i><span>Lamp</span></button><div class="q-paint" role="radiogroup" aria-label="Colour of the laptop">${finishes.map(([id, n, c], i) => `<button type="button" role="radio" data-paint="${id}" aria-checked="${!i}" aria-label="${n}" title="${n}" style="--c:${c}"></button>`).join("")}</div><p class="q-drag" data-drag>Drag to turn it</p><div class="q-dim" data-dim aria-hidden="true"><i></i><span>15.5 mm</span></div></div>
     <div class="q-using" data-using hidden><button class="q-go" type="button" data-leave><span>Step back</span></button><p>Esc also works</p></div>
   </div>
-  <div class="q-chs">${chapters.map(([id, h, t, extra], i) => `<article class="q-ch${i ? "" : " on"}" data-ch="${id}"><div><p class="q-n">${["i", "ii", "iii", "iv", "v", "vi"][i]}</p>${h}<p>${t}</p>${extra}</div></article>`).join("")}</div>
+  <div class="q-chs">${chapters.map(([id, h, t, extra], i) => `<article class="q-ch${i ? "" : " on"}" data-ch="${id}"><div><p class="q-n">${["i", "ii", "iii", "iv", "v", "vi", "vii"][i]}</p>${h}<p>${t}</p>${extra}</div></article>`).join("")}</div>
 </section>
-<section class="q-facts"><h2>The short version.</h2><dl>${[["18", "hours", "of video on one charge"], ["1.36", "kg", "with the charger left at home"], ["0", "fans", "so it is silent, always"], ["120", "Hz", "on a screen you can read in the sun"]].map(([n, u, t]) => `<div><dd><b>${n}</b> <i>${u}</i></dd><dt>${t}</dt></div>`).join("")}</dl></section>
-<section class="q-more">
-  <a class="q-card" href="${at("inside")}"><span class="q-n">ii</span><h3>Take it apart</h3><p>Seven parts, eight screws, one screwdriver.</p></a>
-  <a class="q-card" href="${at("make")}"><span class="q-n">iii</span><h3>Make yours</h3><p>Five colours, three keyboards, and your name on the lid if you like.</p></a>
-  <a class="q-card" href="${at("compare")}"><span class="q-n">iv</span><h3>Pick a size</h3><p>13, 14 or 16 inches. The keyboard is the same on all three.</p></a>
+<section class="q-facts"><h2 data-rise>The short version.</h2><dl>${[["18", "hours", "of video on one charge"], ["1.36", "kg", "with the charger left at home"], ["0", "fans", "so it is silent, always"], ["120", "Hz", "on a screen you can read in the sun"]].map(([n, u, t]) => `<div><dd><b data-count="${n}">${n}</b> <i>${u}</i></dd><dt>${t}</dt></div>`).join("")}</dl></section>
+<section class="q-lab" data-lab aria-labelledby="lab-h">
+  <header><h2 id="lab-h" data-rise>Test the screen.</h2><div class="q-seg" role="group" aria-label="What to test">${[["smooth", "Smoothness"], ["sun", "Sunlight"], ["sharp", "Sharpness"]].map(([id, n], i) => `<button type="button" data-lab-mode="${id}" aria-pressed="${!i}">${n}</button>`).join("")}</div></header>
+  <div class="q-glass" data-glass><canvas data-lab-canvas role="img" aria-label="A Quire screen beside an ordinary one"></canvas><span data-lab-tag>60 Hz</span><span data-lab-tag>Quire, 120 Hz</span></div>
+  <footer><p data-lab-note></p><label><span data-lab-dial-name>Speed</span><input type="range" min="0" max="1" step="0.01" value="0.5" data-lab-dial></label></footer>
 </section>
-<section class="q-quote"><blockquote><p>We made the laptop we kept borrowing from each other.</p></blockquote><p>The Quire team, Bristol</p></section>`,
+<section class="q-day" data-hours aria-labelledby="day-h"><div class="q-day-pin"><canvas data-day-sky aria-hidden="true"></canvas><i data-day-edge></i>
+  <header><h2 id="day-h" data-rise>Leave the charger at home.</h2><div class="q-seg" role="group" aria-label="What you use it for">${[["write", "Writing"], ["video", "Video"], ["edit", "Editing film"]].map(([id, n]) => `<button type="button" data-day-use="${id}" aria-pressed="${id === "video"}">${n}</button>`).join("")}</div></header>
+  <div class="q-day-now"><p class="q-day-clock" data-day-clock>07:00</p><p class="q-day-log" data-day-log>Lid up, kettle on.</p></div><p class="q-day-pct"><b data-day-pct>100</b><span>% left</span></p>
+</div></section>
+<section class="q-sound" data-sound aria-labelledby="sound-h">
+  <div><h2 id="sound-h" data-rise>Six speakers. Play them.</h2><p>Two for the bass, two for the middle, two small ones for everything that sparkles. Low notes sit on your left, high ones on your right.</p>
+  <div class="q-pads" role="group" aria-label="Notes">${[..."ASDFGHJK"].map((k, i) => `<button type="button" data-note="${i}" aria-label="Note ${i + 1}, key ${k}">${k}</button>`).join("")}</div><button class="q-go" type="button" data-tune><span>Play a tune</span></button></div>
+  <canvas data-sound-canvas role="img" aria-label="The keyboard deck from above, with a speaker on each side"></canvas>
+</section>
+<section class="q-doors" aria-labelledby="doors-h"><h2 id="doors-h" data-rise>Have a proper look.</h2><div>${[["inside", "Take it apart", "Seven parts, eight screws, one screwdriver."], ["make", "Make yours", "Five colours, three keyboards, and your name on the lid."], ["compare", "Pick a size", "13, 14 or 16 inches, side by side on one desk."]].map(([id, h, t]) => `<a class="q-door" href="${at(id)}"><img src="/sites/quire/${id === "inside" ? "apart" : id}.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span><b>${h}</b><i>${t}</i></span></a>`).join("")}</div></section>
+<section class="q-last"><h2>We made the laptop we kept borrowing from each other.</h2><div>${go("make", "Make yours", "d")}${go("visit", "Come and type on one")}</div></section>`,
   },
   {
     path: "inside",
@@ -117,7 +128,8 @@ const pages: SitePage[] = [
     ${choose("Storage", "storage", options.storage, "512")}
     ${choose("Keyboard", "layout", options.layout, "us")}
     <label class="q-engrave">Engraving, under the name on the lid <input name="engrave" maxlength="22" placeholder="If found, please return" autocomplete="off"></label>
-    <div class="q-sum"><ul data-sum></ul><p class="q-tot"><span>Total</span><b data-total>${inr(139900)}</b></p><p class="q-emi" data-emi>No-cost EMI from <b>${emi(139900)}</b> a month for 12 months. As fictional as the bank.</p><button class="q-go d" type="submit"><span>Add to bag</span></button><p role="status" data-status></p></div>
+    <div class="q-sum"><ul data-sum></ul><p class="q-tot"><span>Total</span><b data-total>${inr(139900)}</b></p><p class="q-emi" data-emi>No-cost EMI from <b>${emi(139900)}</b> a month for 12 months. As fictional as the bank.</p><button class="q-go d" type="submit"><span>Add to bag</span></button><div class="q-share"><button type="button" data-share>Copy a link to this build</button><button type="button" data-snap hidden>Save a picture of it</button></div><p role="status" data-share-status></p></div>
+    <div class="q-stick" data-stick><p><span>Your Book</span><b data-total>${inr(139900)}</b></p><button class="q-go d" type="submit"><span>Add to bag</span></button></div>
   </form>
 </section>
 <section class="q-acc" aria-labelledby="acc-h"><header><p class="q-n">Extras</p><h2 id="acc-h">Things that go with it.</h2><p>Tick one and it joins the total. None of them are needed, which is why they are small.</p></header>
@@ -139,6 +151,9 @@ const pages: SitePage[] = [
 <section class="q-cmp">
   <header><p class="q-n">iv</p><h1>Three sizes. One keyboard.</h1><p>Shown here at their real sizes, side by side, on the same desk. Drag to turn all three.</p></header>
   <div class="q-trio">${stage("compare", "Three Quire laptops, 13, 14 and 16 inch, open side by side on an oak desk", "Lining them up")}<div class="q-names" data-names>${models.map((m) => `<button type="button" data-pick="${m.id}" aria-pressed="${m.id === "14"}"><b>${m.id}</b><span>${m.line}</span></button>`).join("")}</div></div>
+  <form class="q-find" data-find aria-labelledby="find-h"><h2 id="find-h" data-rise>Not sure? Three questions.</h2>
+    <div class="q-asks">${([["lives", "Where will it live?", [["bag", "In a bag"], ["both", "Bag and desk"], ["desk", "On a desk"]]], ["work", "What is it mostly for?", [["write", "Writing"], ["pictures", "Pictures"], ["film", "Film and sound"]]], ["spend", "What can you spend?", [["low", `Under ${inr(130000)}`], ["mid", `Under ${inr(180000)}`], ["open", "Whatever it takes"]]]] as [string, string, [string, string][]][]).map(([name, q, list]) => `<fieldset><legend>${q}</legend><div class="q-opts q-col1">${list.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}"><span><b>${l}</b></span></label>`).join("")}</div></fieldset>`).join("")}</div>
+    <div class="q-found" data-found hidden role="status"><p><b data-found-name></b> <span data-found-why></span></p><a class="q-go d" href="${at("make")}" data-found-go><span>Make it yours</span></a></div></form>
   <div class="q-table"><label class="q-tick"><input type="checkbox" data-diff><span>Only show what is different</span></label>
   <table><thead><tr><th scope="col"><span class="sr">Spec</span></th>${models.map((m) => `<th scope="col" data-col="${m.id}">${m.name}</th>`).join("")}</tr></thead><tbody>${rows.map(([k, l]) => { const v = models.map((m) => (k === "price" ? inr(m.price) : String(m[k]))); return `<tr${new Set(v).size === 1 ? " data-same" : ""}><th scope="row">${l}</th>${v.map((x, i) => `<td data-col="${models[i].id}">${x}</td>`).join("")}</tr>`; }).join("")}</tbody></table>
   <p class="q-fine">Every model has the same keyboard, the same trackpad and the same speakers. We tried to make the 13 inch cheaper by making those worse, and could not bring ourselves to do it.</p>${go("make", "Make yours", "d")}</div>
@@ -165,7 +180,7 @@ export const quire: Site = {
   pages,
   shell: ({ path, html }) => `
 <div class="qr" data-page="${path || "home"}">
-  ${path === "visit" ? "" : ["/lib/three-kit.js", "/sites/quire/book.js", "/sites/quire/os.js"].map((h) => `<link rel="modulepreload" href="${h}">`).join("")}
+  ${path === "visit" ? "" : ["/lib/three-kit.js", "/sites/quire/book.js", "/sites/quire/os.js", ...(path ? [] : ["/sites/quire/lab.js"])].map((h) => `<link rel="modulepreload" href="${h}">`).join("")}
   <header class="qr-top"><a class="qr-logo" href="${at()}" aria-label="Quire, home">quire</a><nav class="qr-nav" aria-label="Quire">${contents.map(([p, l, n]) => `<a href="${at(p)}"${p === path ? ' aria-current="page"' : ""}><i>${n}</i><span>${l}</span></a>`).join("")}</nav></header>
   ${html}
   <footer class="qr-foot"><div class="qr-col"><p class="qr-logo">quire</p><p>Laptops for people who write things down.<br>3 Bindery Lane, Bristol.</p></div><nav aria-label="Contents">${contents.map(([p, l, n]) => `<a href="${at(p)}"><i>${n}</i> ${l}</a>`).join("")}</nav><div class="qr-col"><h2>Colophon</h2><p class="fine">Concept design by Tevanza. Quire is a fictional company, the rupee prices are made up, and nothing here is for sale. The laptops are drawn in code; there is no photograph on this site. Desk lamp, plant, notebook, oak and the room light by Poly Haven, CC0.</p></div></footer>

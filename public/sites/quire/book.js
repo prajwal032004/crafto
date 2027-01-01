@@ -5,9 +5,9 @@ import { W as PX, wallpaper } from "/sites/quire/os.js";
 
 const AT = "/sites/quire/";
 export const FINISH = {
-  paper: { name: "Paper", c: "#b9bcc0", r: 0.36, mark: "#8f9398" },
-  pencil: { name: "Pencil", c: "#55575b", r: 0.36, mark: "#9a9ca0" },
-  ink: { name: "Ink", c: "#263040", r: 0.34, mark: "#6b7890" },
+  paper: { name: "Paper", c: "#a2a4a6", r: 0.42, mark: "#63666b" },
+  pencil: { name: "Pencil", c: "#55575b", r: 0.36, mark: "#c9cbcf" },
+  ink: { name: "Ink", c: "#263040", r: 0.34, mark: "#b4c0d8" },
   sage: { name: "Sage", c: "#87937f", r: 0.32, mark: "#c3cbbd" },
   clay: { name: "Clay", c: "#c29a83", r: 0.3, mark: "#ecd3c3" },
 };
@@ -148,9 +148,9 @@ export function book({ size = 14, finish = "paper", layout = "us", inside = fals
     const t = new THREE.CanvasTexture(c), chin = mesh(new THREE.PlaneGeometry(0.03, 0.00375).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#5c5d61", alphaMap: t, transparent: true, depthWrite: false }), panel, false); chin.position.set(0, y0 - 0.0006, zs - sh / 2 - 0.0062);
   }
   const anchor = new THREE.Object3D(); anchor.position.set(0, y0 - 0.0008, zs); anchor.rotation.x = Math.PI / 2; panel.add(anchor);
-  const [mc, mx] = canvas(1024, 512), markTex = new THREE.CanvasTexture(mc), markMat = new THREE.MeshStandardMaterial({ color: FINISH[finish].mark, metalness: 1, roughness: 0.08, alphaMap: markTex, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
+  const [mc, mx] = canvas(1024, 512), markTex = new THREE.CanvasTexture(mc), markMat = new THREE.MeshStandardMaterial({ color: FINISH[finish].mark, metalness: 0.45, roughness: 0.3, alphaMap: markTex, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
   const mark = mesh(new THREE.PlaneGeometry(0.12, 0.06).rotateX(-Math.PI / 2), markMat, shell, false); mark.position.set(0, y0 + TL + 0.00002, L * 0.5);
-  const engrave = (text = "") => { mx.fillStyle = "#000"; mx.fillRect(0, 0, 1024, 512); mx.fillStyle = "#fff"; mx.textAlign = "center"; mx.textBaseline = "middle"; mx.font = `italic 400 120px ${serif}`; mx.fillText("quire", 512, 230); if (text) { mx.font = `400 34px ${sans}`; mx.fillStyle = "#ccc"; mx.fillText(text, 512, 400); } markTex.needsUpdate = true; };
+  const engrave = (text = "") => { mx.fillStyle = "#000"; mx.fillRect(0, 0, 1024, 512); mx.fillStyle = "#fff"; mx.textAlign = "center"; mx.textBaseline = "middle"; mx.font = `italic 400 120px ${serif}`; mx.fillText("quire", 512, 230); if (text) { mx.font = `400 46px ${sans}`; mx.fillStyle = "#fff"; mx.fillText(text, 512, 400); } markTex.needsUpdate = true; };
   engrave();
 
   /* Inside: battery, board, speakers. Only built for the page that opens it up. */
@@ -170,18 +170,19 @@ export function book({ size = 14, finish = "paper", layout = "us", inside = fals
   const parts = { bottom, top, deck, ...inner };
 
   /* Handles. */
+  let coat = null;
   const handle = {
     group: g, base, lid, hingeAt, panel, anchor, face, screenMat, shown, keyMat, w, d, sw, sh, size, angle: 0, parts,
     open(a) { handle.angle = a; hingeAt.rotation.x = -a; },
-    paint(id) { const f = FINISH[id]; skin.color.set(f.c); skin.roughness = f.r; pad.material.color.set(f.c); markMat.color.set(f.mark); },
+    paint(id, now = calm()) { const f = FINISH[id]; coat = { c: new THREE.Color(f.c), r: f.r, m: new THREE.Color(f.mark), t: 0 }; if (now) { skin.color.copy(coat.c); skin.roughness = f.r; pad.material.color.copy(coat.c); markMat.color.copy(coat.m); coat = null; } },
     layout(id) { const [m, e] = legends(list, id, sans); keyMat.map.dispose(); keyMat.emissiveMap.dispose(); keyMat.map = m; keyMat.emissiveMap = e; keyMat.needsUpdate = true; },
     engrave,
-    light(k) { keyMat.emissiveIntensity = k * 0.9; },
+    light(k) { keyMat.emissiveIntensity = k * 1.5; },
     /** Push a key down (or let it up). Codes are the physical ones, so every layout works. */
     press(code, down = true) { const i = index.get(code); if (i === undefined) return false; want[i] = down ? 1 : 0; if (down) press[i] = Math.max(press[i], 0.35); return true; },
     tap(code) { const i = index.get(code); if (i !== undefined) { want[i] = 0; press[i] = 1; } },
     /** Moves the keys towards where they want to be. Returns whether anything moved. */
-    step(dt) { let moved = false; const k = 1 - Math.exp(-dt * 38); for (let i = 0; i < press.length; i++) { const t = want[i], p = press[i]; if (Math.abs(t - p) > 0.002) { press[i] = p + (t - p) * k; moved = true; } else if (p !== t) { press[i] = t; moved = true; } } return moved; },
+    step(dt) { let moved = false; if (coat) { coat.t += dt; const q = coat.t > 1.4 ? 1 : 1 - Math.exp(-dt * 5.5); skin.color.lerp(coat.c, q); pad.material.color.lerp(coat.c, q); markMat.color.lerp(coat.m, q); skin.roughness += (coat.r - skin.roughness) * q; if (q === 1) coat = null; moved = true; } const k = 1 - Math.exp(-dt * 38); for (let i = 0; i < press.length; i++) { const t = want[i], p = press[i]; if (Math.abs(t - p) > 0.002) { press[i] = p + (t - p) * k; moved = true; } else if (p !== t) { press[i] = t; moved = true; } } return moved; },
     keyAt: (code) => { const k = list[index.get(code)]; return k && new THREE.Vector3(k.x - KW / 2, TOP, kz0 + k.z); },
     dims: { TOP, H: TOP + 0.0009 + TL, F, BOT, BODY, PLATE, kz0, KD, KW, tz, TD, TW, L, y0, TL, R, hw },
     /** Lets the CSS screen or a painted wallpaper show on the glass. */
@@ -198,13 +199,13 @@ const mugGeo = () => {
   return new THREE.LatheGeometry(pts, 48);
 };
 /** A desk by a window: oak, a plaster wall, a lamp, a plant, a mug, a notebook and a pencil, in afternoon sun. */
-export async function desk(S, { props = true, wall = "#e8e4dd", top = "#f2ece4", span = 0.75 } = {}) {
+export async function desk(S, { props = true, wall = "#d9d2c7", top = "#b5a08a", span = 0.75 } = {}) {
   const { scene, renderer, small } = S;
   const models = props ? Promise.all([model(`${AT}lamp.glb`), model(`${AT}plant.glb`), model(`${AT}notebook.glb`)]) : null; models?.catch(() => {});
   const [env, oak, oakN, oakR] = await Promise.all([hdr(`${AT}room.hdr`), texture(`${AT}oak.webp`), texture(`${AT}oak-n.webp`, false), texture(`${AT}oak-r.webp`, false)]); scene.environment = env; scene.environmentIntensity = 0.7; scene.environmentRotation.set(0, 2.2, 0);
   scene.background = new THREE.Color(wall).multiplyScalar(0.82); scene.fog = new THREE.Fog(scene.background, 2.4, 5.5);
   for (const t of [oak, oakN, oakR]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3.6, 1.6); }
-  const wood = new THREE.MeshStandardMaterial({ map: oak, normalMap: oakN, normalScale: new THREE.Vector2(0.4, 0.4), roughnessMap: oakR, roughness: 0.72, color: top });
+  const wood = new THREE.MeshStandardMaterial({ map: oak, normalMap: oakN, normalScale: new THREE.Vector2(0.4, 0.4), roughnessMap: oakR, roughness: 1.9, envMapIntensity: 0.55, color: top });
   const table = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.04, 1.15), wood); table.position.set(0, -0.02, -0.02); table.receiveShadow = true; scene.add(table);
   const plaster = new THREE.MeshStandardMaterial({ color: wall, roughness: 0.96 }); const back = new THREE.Mesh(new THREE.PlaneGeometry(6, 3), plaster); back.position.set(0, 1.2, -0.6); back.receiveShadow = true; scene.add(back);
   const under = new THREE.Mesh(new THREE.PlaneGeometry(8, 8).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: "#8d7f70", roughness: 1 })); under.position.y = -0.74; scene.add(under);
@@ -212,7 +213,7 @@ export async function desk(S, { props = true, wall = "#e8e4dd", top = "#f2ece4",
   const sun = new THREE.DirectionalLight("#fff2e2", 2.5); sun.position.set(-1.5, 2.1, 1.25); sun.target.position.set(0.05, 0, -0.1); sun.castShadow = true;
   const sm = small ? 1536 : 2048; sun.shadow.mapSize.set(sm, sm); Object.assign(sun.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 0.3, far: 5 }); sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.006; sun.shadow.radius = 3; sun.shadow.blurSamples = 12;
   scene.add(sun, sun.target);
-  const fill = new THREE.HemisphereLight("#fff4e6", "#a08060", 0.35); scene.add(fill);
+  const fill = new THREE.HemisphereLight("#fff4e6", "#a08060", 0.35); scene.add(fill); sun.intensity = 2.15; scene.environmentIntensity = 0.5; fill.intensity = 0.22;
   const lamp = { bulb: null, spot: null, glass: [] }, things = [];
   if (props) {
     const shadowy = (o) => o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; } });
@@ -233,7 +234,7 @@ export async function desk(S, { props = true, wall = "#e8e4dd", top = "#f2ece4",
     for (const [x, z, sx, sz] of [[-0.44, -0.1, 0.16, 0.16], [0.6, -0.36, 0.42, 0.4], [0.44, 0.13, 0.3, 0.34]]) { const s = patch(sx, sz, 0.5, "35,25,15"); s.position.set(x, 0.0008, z); scene.add(s); }
   }
   /* Day to evening. 1 is the afternoon, 0 is the lamp on and the sun gone. */
-  const day = { k: 1, want: 1, set(k) { day.k = k; const e = 1 - k; sun.intensity = 2.5 * k; scene.environmentIntensity = 0.07 + 0.63 * k; fill.intensity = 0.05 + 0.3 * k; scene.background.set(wall).multiplyScalar(0.16 + 0.66 * k); scene.fog.color.copy(scene.background); if (lamp.spot) lamp.spot.intensity = 7 * e; lamp.glass.forEach((m) => { m.emissive?.set("#ffd9a8"); m.emissiveIntensity = 3 * e; }); },
+  const day = { k: 1, want: 1, set(k) { day.k = k; const e = 1 - k; sun.intensity = 2.15 * k; scene.environmentIntensity = 0.08 + 0.42 * k; fill.intensity = 0.05 + 0.17 * k; scene.background.set(wall).multiplyScalar(0.16 + 0.66 * k); scene.fog.color.copy(scene.background); if (lamp.spot) lamp.spot.intensity = 7 * e; lamp.glass.forEach((m) => { m.emissive?.set("#ffd9a8"); m.emissiveIntensity = 3 * e; }); },
     step(d) { if (Math.abs(day.want - day.k) < 0.003) { if (day.k !== day.want) { day.set(day.want); return true; } return false; } day.set(day.k + (day.want - day.k) * (calm() ? 1 : 1 - Math.exp(-2.4 * d))); return true; } };
   return { sun, fill, lamp, day, table, things };
 }
