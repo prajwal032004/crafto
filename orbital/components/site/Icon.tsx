@@ -1,0 +1,3 @@
+const D = { arrow: 'M3 10h14M12 5l5 5-5 5', out: 'M6 14 14 6M7 6h7v7', down: 'M10 3v14M5 12l5 5 5-5', plus: 'M10 4v12M4 10h12', minus: 'M4 10h12', close: 'M5 5l10 10M15 5 5 15', full: 'M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4', exit: 'M8 4v4H4M16 8h-4V4M12 16v-4h4M4 12h4v4', reset: 'M4.5 10a5.5 5.5 0 1 0 1.8-4.1M4.4 3.4v3h3', spin: 'M17 10c0 1.9-3.1 3.5-7 3.5S3 11.9 3 10s3.1-3.5 7-3.5c2.2 0 4.2.5 5.5 1.300M16 4.800v3.200h-3.200', prev: 'M12.500 4.500 7 10l5.500 5.500', next: 'M7.500 4.500 13 10l-5.500 5.500' };
+export type IconName = keyof typeof D;
+export default function Icon({ n, s = 20 }: { n: IconName; s?: number }) { return <svg width={s} height={s} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d={D[n]} /></svg>; }

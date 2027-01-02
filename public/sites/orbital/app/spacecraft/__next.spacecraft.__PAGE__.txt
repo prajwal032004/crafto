@@ -1,0 +1,57 @@
+1:"$Sreact.fragment"
+2:"/sites/orbital/app/_next/static/chunks/3tyj8r2u4y_r7.js"
+3:"/sites/orbital/app/_next/static/chunks/15p-n-730x6_3.js"
+4:"/sites/orbital/app/_next/static/chunks/1z8ruzv4a1_cj.js"
+5:"/sites/orbital/app/_next/static/chunks/3y-4xig8q9kw-.js"
+6:"/sites/orbital/app/_next/static/chunks/0ysjrz9hmingg.js"
+7:"/sites/orbital/app/_next/static/chunks/2g0k4cud_43z8.js"
+8:I[32988,["$2","$3","$4","$5","$6","$7"],"default"]
+9:I[39756,["$2","$3","$4","$5","$6","$7"],"default"]
+a:"$Sreact.view_transition"
+b:I[37457,["$2","$3","$4","$5","$6","$7"],"default"]
+c:"/sites/orbital/app/_next/static/chunks/0bu8rb7qkxhij.js"
+d:I[22016,["$2","$3","$4","$5","$6","$7","$c"],""]
+e:I[54495,["$2","$3","$4","$5","$6","$7"],"default"]
+15:I[68975,["$2","$3","$4","$5","$6","$7","$c"],"default"]
+16:I[5840,["$2","$3","$4","$5","$6","$7","$c"],"default"]
+1d:"ViewportBoundary"
+1e:I[97367,["$2","$3","$4","$5","$6","$7"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2","$3","$4","$5","$6","$7"],"$1f"]
+21:"$Sreact.suspense"
+:HL["/sites/orbital/app/_next/static/chunks/1pt_dmbyvn706.css","style"]
+10:X
+13:X
+13:C
+14:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L15",null,{"children":[["$","section",null,{"className":"sec flush topsec","children":["$","$L16",null,{"first":"jwst","head":["$","div",null,{"className":"lede","children":[["$","h1",null,{"className":"t-l","children":["$","span",null,{"className":"up","children":["$","span",null,{"children":"Spacecraft"}]}]}],"$L17"]}]}]}],"$L18","$L19"]}],["$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$10"}}]]
+11:[["children",{"s":"spacecraft","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@12","v":"$13","s":"$10"},"c":"$Q14"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/sites/orbital/app/_next/static/chunks/1pt_dmbyvn706.css","precedence":"next"}],["$","script","script-0",{"src":"/sites/orbital/app/_next/static/chunks/3tyj8r2u4y_r7.js","async":true}],["$","script","script-1",{"src":"/sites/orbital/app/_next/static/chunks/15p-n-730x6_3.js","async":true}],["$","script","script-2",{"src":"/sites/orbital/app/_next/static/chunks/1z8ruzv4a1_cj.js","async":true}],["$","script","script-3",{"src":"/sites/orbital/app/_next/static/chunks/3y-4xig8q9kw-.js","async":true}],["$","script","script-4",{"src":"/sites/orbital/app/_next/static/chunks/0ysjrz9hmingg.js","async":true}],["$","script","script-5",{"src":"/sites/orbital/app/_next/static/chunks/2g0k4cud_43z8.js","async":true}]],["$","html",null,{"lang":"en","className":"KyKD2q_variable w8E6FG_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L8",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"style":{"outline":"none"},"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$a",null,{"enter":"page","exit":"page","default":"none","children":["$","div",null,{"children":["$","$Lb",null,{}]}]}],"templateStyles":[],"templateScripts":null,"notFound":[["$","div",null,{"className":"pagehead","style":{"minHeight":"86svh","alignContent":"center","justifyItems":"start"},"children":[["$","h1",null,{"className":"t-xl","children":"Off course"}],["$","p",null,{"className":"lead soft measure","children":"There is nothing at this address."}],["$","$Ld",null,{"className":"btn main","href":"/","children":["Return home ",["$","svg",null,{"width":20,"height":20,"viewBox":"0 0 20 20","fill":"none","stroke":"currentColor","strokeWidth":"1.4","aria-hidden":true,"children":["$","path",null,{"d":"M3 10h14M12 5l5 5-5 5"}]}]]}]]}],[]]}]}],["$","footer",null,{"className":"foot-site","children":[["$","div",null,{"className":"top","children":[["$","p",null,{"className":"lead measure","style":{"maxWidth":"22em"},"children":"Exploring the engineering, science and discoveries shaping humanity’s journey beyond our planet."}],["$","nav",null,{"aria-label":"Organizations","children":["$","ul",null,{"children":[["$","li","isro",{"children":["$","$Ld",null,{"className":"link","href":"/isro","children":"ISRO"}]}],["$","li","nasa",{"children":["$","$Ld",null,{"className":"link","href":"/nasa","children":"NASA"}]}],["$","li","spacex",{"children":["$","$Ld",null,{"className":"link","href":"/spacex","children":"SpaceX"}]}],["$","li","esa",{"children":["$","$Ld",null,{"className":"link","href":"/esa","children":"ESA"}]}]]}]}],["$","nav",null,{"aria-label":"Site","children":["$","ul",null,{"children":[["$","li","/exploration",{"children":["$","$Ld",null,{"className":"link","href":"/exploration","children":"Exploration"}]}],["$","li","/spacecraft",{"children":["$","$Ld",null,{"className":"link","href":"/spacecraft","children":"Spacecraft"}]}],["$","li","/missions",{"children":["$","$Ld",null,{"className":"link","href":"/missions","children":"Missions"}]}],["$","li","/chandrayaan-3",{"children":["$","$Ld",null,{"className":"link","href":"/chandrayaan-3","children":"Chandrayaan-3"}]}],["$","li","/launch",{"children":["$","$Ld",null,{"className":"link","href":"/launch","children":"Launch simulator"}]}],["$","li","/made",{"children":["$","$Ld",null,{"className":"link","href":"/made","children":"Where they are made"}]}],["$","li","/about",{"children":["$","$Ld",null,{"className":"link","href":"/about","children":"About"}]}]]}]}],["$","nav",null,{"aria-label":"Credits","children":["$","ul",null,{"children":[["$","li",null,{"children":["$","$Ld",null,{"className":"link","href":"/about#models","children":"3D model credits"}]}],["$","li",null,{"children":["$","$Ld",null,{"className":"link","href":"/about#images","children":"Image credits"}]}],["$","li",null,{"children":["$","$Ld",null,{"className":"link","href":"/about#accuracy","children":"Accuracy"}]}]]}]}]]}],["$","p",null,{"className":"word","aria-hidden":true,"children":"ORBITAL"}],["$","div",null,{"className":"end small soft","children":[["$","p",null,{"style":{"maxWidth":"46em"},"children":"ORBITAL is an independent showcase. It is not affiliated with, endorsed by or connected to ISRO, NASA, SpaceX or ESA. Their names and marks belong to them."}],["$","p",null,{"children":["© ",2027," ORBITAL"]}]]}]]}],["$","$Le",null,{}]]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#050608"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Spacecraft | ORBITAL"}],["$","meta","1",{"name":"description","content":"PSLV, Webb, Falcon 9 and Juice in interactive 3D."}],"$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c"]}]}],null]}],"$L2d"]}],"p":"$@2e","v":null,"s":"$10"}},"u":"$@2f","b":"86VB2sjA6uN5fo7z2wiZU"}
+30:I[41467,["$2","$3","$4","$5","$6","$7","$c"],"default"]
+31:I[5500,["$2","$3","$4","$5","$6","$7","$c"],"Image"]
+32:I[97367,["$2","$3","$4","$5","$6","$7"],"OutletBoundary"]
+34:I[27201,["$2","$3","$4","$5","$6","$7"],"IconMark"]
+17:["$","p",null,{"className":"lead soft in","children":"Two rockets, an observatory and a probe on its way to Jupiter. Choose one and look around it."}]
+18:["$","section",null,{"className":"sec","children":[["$","div",null,{"className":"wrap","children":["$","h2",null,{"className":"t-l","data-split":true,"children":"How they work"}]}],["$","$L30",null,{}]]}]
+19:["$","section",null,{"className":"sec split","children":["$","div",null,{"className":"wrap","children":[["$","figure",null,{"className":"photo ","style":{"--r":"1.5000"},"children":[["$","div",null,{"children":["$","div",null,{"className":"frame","data-clip":true,"children":["$","$L31",null,{"src":"/img/webb-layers.webp","width":1440,"height":960,"alt":"Side view of the separated layers of the Webb sunshield","sizes":"(max-width: 960px) 100vw, 54vw","placeholder":"blur","blurDataURL":"data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAsAA4BaJQAARbHkBYzlIAD+yeG1K0vfy9pvmiAk2EsPz4SdQvQQUF5Yv54W4DdEskhPPea16+DCbzKLIqx5PU6F/sniyLvNfjEIc7ckAAAA","loading":"lazy","fetchPriority":"auto"}]}]}],["$","figcaption",null,{"children":["$","a",null,{"href":"https://images.nasa.gov/details/GSFC_20171208_Archive_e000189","target":"_blank","rel":"noreferrer","children":["","NASA",""]}]}]]}],["$","div",null,{"className":"stack","children":[["$","h2",null,{"className":"t-l","data-split":true,"children":"Made in many towns"}],["$","p",null,{"className":"lead soft","children":"Webb’s mirrors began as rock in Utah. PSLV’s solid fuel is poured on the island it launches from. Follow each machine from factory to pad."}],["$","div",null,{"className":"go","children":[["$","$Ld",null,{"className":"btn main","href":"/made","children":["Where they are made",["$","svg",null,{"width":20,"height":20,"viewBox":"0 0 20 20","fill":"none","stroke":"currentColor","strokeWidth":"1.4","aria-hidden":true,"children":["$","path",null,{"d":"M3 10h14M12 5l5 5-5 5"}]}]]}],["$","$Ld",null,{"className":"btn","href":"/launch","children":["Launch a rocket",["$","svg",null,{"width":20,"height":20,"viewBox":"0 0 20 20","fill":"none","stroke":"currentColor","strokeWidth":"1.4","aria-hidden":true,"children":["$","path",null,{"d":"M3 10h14M12 5l5 5-5 5"}]}]]}]]}]]}]]}]}]
+1a:["$","script","script-0",{"src":"/sites/orbital/app/_next/static/chunks/0bu8rb7qkxhij.js","async":true}]
+1b:["$","$L32",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@33"}]}]
+22:["$","meta","2",{"name":"robots","content":"noindex"}]
+23:["$","meta","3",{"property":"og:title","content":"ORBITAL. Beyond the limits of Earth."}]
+24:["$","meta","4",{"property":"og:description","content":"Exploring the engineering, science and discoveries shaping humanity’s journey beyond our planet."}]
+25:["$","meta","5",{"property":"og:image","content":"http://localhost:3200/img/limb.webp"}]
+26:["$","meta","6",{"property":"og:type","content":"website"}]
+27:["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}]
+28:["$","meta","8",{"name":"twitter:title","content":"ORBITAL. Beyond the limits of Earth."}]
+29:["$","meta","9",{"name":"twitter:description","content":"Exploring the engineering, science and discoveries shaping humanity’s journey beyond our planet."}]
+2a:["$","meta","10",{"name":"twitter:image","content":"http://localhost:3200/img/limb.webp"}]
+2b:["$","link","11",{"rel":"icon","href":"/sites/orbital/app/icon.svg?icon.2t_op6_fsk6v9.svg","sizes":"any","type":"image/svg+xml"}]
+2c:["$","$L34","12",{}]
+2d:["$","meta",null,{"name":"next-size-adjust","content":""}]
+10:300
+33:null
+2f:true
+10:C
+12:"$undefined"
+f:"$undefined"
+2e:"$undefined"
+1c:"$undefined"

@@ -1,0 +1,2 @@
+import type { Mission } from '@/lib/missions'; import { ORGS } from '@/lib/orgs';
+export default function Log({ items, org }: { items: Mission[]; org?: boolean }) { return <ol className="log">{items.map((m) => <li key={m.id} data-lost={m.outcome === 'lost' || undefined}><time>{m.date}{org ? `, ${ORGS[m.org].name}` : ''}</time><h3>{m.title}</h3><p className="soft">{m.text}</p><a className="link" href={m.source} target="_blank" rel="noreferrer" aria-label={`Source for ${m.title}`}>Source</a></li>)}</ol>; }

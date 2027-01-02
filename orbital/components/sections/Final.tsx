@@ -1,0 +1,2 @@
+import Link from 'next/link'; import Photo from '@/components/site/Photo'; import Icon from '@/components/site/Icon';
+export default function Final() { return <section className="final" aria-label="Continue"><div className="pic" style={{ '--r': 1.7778 } as React.CSSProperties}><Photo id="limb" sizes="100vw" over /></div><div className="shade" /><div className="body"><h2 className="t-xl" data-split>The universe is waiting.</h2><div data-rise><Link className="btn main" href="/missions">Explore the missions <Icon n="arrow" /></Link></div></div></section>; }

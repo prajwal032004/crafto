@@ -1,0 +1,2 @@
+import Link from 'next/link'; import Icon from '@/components/site/Icon';
+export default function NotFound() { return <div className="pagehead" style={{ minHeight: '86svh', alignContent: 'center', justifyItems: 'start' }}><h1 className="t-xl">Off course</h1><p className="lead soft measure">There is nothing at this address.</p><Link className="btn main" href="/">Return home <Icon n="arrow" /></Link></div>; }

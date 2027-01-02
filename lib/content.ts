@@ -233,6 +233,7 @@ export const templatesPage = {
     quire: "A laptop you open and actually use: type on its keys as evening falls, engrave your name, test its screen, play its speakers and drain its battery.",
     saraab: "Fly over Dubai from above at golden hour, from the Palm to the Creek, then follow your own flight into the city.",
     "tevanza-residence": "Walk through a furnished house among the palms, switch day to night, then drive to Tevanza station in time for the train.",
+    orbital: "Count down and fly a rocket to orbit from Sriharikota or Florida, follow Chandrayaan-3 to the Moon, and turn four real spacecraft by hand.",
     aurel: "Fly down to a 78 metre yacht, drift through her cabins, look inside the hull, choose her finish, then take the helm and sail between six islands.",
   } as Record<string, string>,
   note: "Every template is a concept design with a fictional brand.",

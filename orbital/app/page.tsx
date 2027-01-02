@@ -1,0 +1,15 @@
+import Link from 'next/link'; import Flow from '@/components/motion/Flow'; import Hero from '@/components/sections/Hero'; import Partners from '@/components/sections/Partners'; import PartnerIndex from '@/components/sections/PartnerIndex'; import Collection from '@/components/sections/Collection'; import Engineering from '@/components/sections/Engineering'; import Timeline from '@/components/sections/Timeline'; import Gallery from '@/components/sections/Gallery'; import Final from '@/components/sections/Final'; import Photo from '@/components/site/Photo'; import { MISSIONS } from '@/lib/missions';
+export default function Home() {
+  return (<Flow>
+    <Hero />
+    <section className="sec frontier" id="frontier"><div className="wrap"><h2 className="t-xl" data-split>The next frontier</h2><div className="plates"><Photo id="orion" sizes="(max-width: 960px) 100vw, 46vw" clip /><Photo id="earthrise" sizes="(max-width: 960px) 60vw, 34vw" clip /></div>
+      <div className="words stack"><p className="t-s" style={{ fontFamily: 'var(--head)', fontWeight: 500 }} data-split>Every spacecraft is a question with an engine attached.</p><p className="soft" data-rise>How did the first galaxies form? Is there water under the ice of Ganymede? Can a rocket be flown again next week? ORBITAL looks closely at four organizations, the machines they built to find out, and what came back.</p></div></div></section>
+    <section className="sec" aria-labelledby="partners"><div className="wrap"><div className="lede"><h2 className="t-l" id="partners" data-split>Exploration partners</h2><p className="lead soft" data-rise>Four organizations that build, launch and operate at the edge of what is known.</p></div><PartnerIndex /></div></section>
+    <Partners />
+    <section className="sec flush" aria-labelledby="collection"><Collection head={<div className="lede"><h2 className="t-l" id="collection" data-split>Spacecraft collection</h2><p className="lead soft" data-rise>Turn them, move closer, and choose a marker to see what each part does. <Link className="link" href="/made">See where they are made</Link></p></div>} /></section>
+    <section className="sec" aria-labelledby="eng"><div className="wrap"><h2 className="t-l" id="eng" data-split>Engineering behind the journey</h2></div><Engineering /></section>
+    <section aria-labelledby="landmarks"><Timeline items={MISSIONS.filter((m) => m.home)} head={<div className="wrap lede"><h2 className="t-l" id="landmarks">Landmark missions</h2><p className="lead soft"><Link className="link" href="/missions">See all of them</Link>, or <Link className="link" href="/chandrayaan-3">fly to the Moon with Chandrayaan-3</Link></p></div>} /></section>
+    <section className="sec" aria-labelledby="universe"><div className="wrap"><div className="lede"><h2 className="t-l" id="universe" data-split>Our universe</h2><p className="lead soft">Seven places these machines have shown us. Open any picture to see it large.</p></div><Gallery /></div></section>
+    <Final />
+  </Flow>);
+}

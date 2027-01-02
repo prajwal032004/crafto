@@ -1,0 +1,72 @@
+import { SRC, type CraftId, type OrgId } from './crafts'; import type { Pose } from './stage'; import type { PhotoId } from './images';
+export type Step = { title: string; text: string; facts: [string, string][]; pose: Pose };
+export type Org = {
+  id: OrgId; name: string; full: string; craft: CraftId; photo: PhotoId; line: string; summary: string; highlights: [string, string][];
+  hero: { title: string; text: string; pose: Pose }; intro: { title: string; body: string[]; photo: PhotoId }; tour: Step[]; inspect: { title: string; text: string };
+  milestones: string[]; milestonesTitle: string; sources: [string, string][];
+};
+const R = (x: number, y = 0): [number, number] => [x, y];
+export const ORGS: Record<OrgId, Org> = {
+  isro: {
+    id: 'isro', name: 'ISRO', full: 'Indian Space Research Organisation', craft: 'pslv', photo: 'isro-night',
+    line: 'To the Moon, Mars and the Sun on one rocket family.', summary: 'Founded in 1969, ISRO builds its own satellites and the rockets that carry them. Its PSLV has launched Indian missions to the Moon, to Mars and to watch the Sun.',
+    highlights: [['1969', 'ISRO is formed'], ['104', 'satellites on one PSLV flight'], ['2023', 'Chandrayaan-3 lands on the Moon']],
+    hero: { title: 'Built in stages', text: 'ISRO’s Polar Satellite Launch Vehicle, from the pad to the fairing.', pose: { dir: [0.9, -0.1, 1], at: [0.5, 0.7, 0.5], fit: 2.5, shift: R(0.06), m: { shift: R(0.16, -0.06), fit: 2.9 } } },
+    intro: { title: 'From borrowed launch sites to its own way into orbit', photo: 'chandrayaan', body: ['Indian space research began with a committee set up in 1962. It became the Indian Space Research Organisation on 15 August 1969.', 'The country’s first satellite, Aryabhata, went up in 1975. Since then ISRO has sent spacecraft to the Moon, to Mars and to a point between Earth and the Sun, and all three of those first journeys began on a PSLV.'] },
+    tour: [
+      { title: 'Six boosters push first', text: 'On the XL version, six solid strap-on motors surround the core. They help lift the full weight of the vehicle off the pad.', facts: [['Propellant each', '12 t'], ['Thrust each', '719 kN']], pose: { dir: [1, -0.28, 0.8], at: [0.5, 0.13, 0.5], fit: 1.9, shift: R(0.2), m: { shift: R(0, 0.17), fit: 2.2 } } },
+      { title: 'A solid first stage', text: 'The core motor, S139, burns solid propellant. Solid fuel gives great thrust for its size, which matters most in the first minutes.', facts: [['Propellant', '139 t'], ['Maximum thrust', '4,800 kN']], pose: { dir: [0.7, 0, 1], at: [0.5, 0.33, 0.5], fit: 2, shift: R(0.2), m: { shift: R(0, 0.17), fit: 2.3 } } },
+      { title: 'Then a liquid one', text: 'The second stage uses a single Vikas engine. Liquid propellants can be metered, so this stage flies a more exact path.', facts: [['Engine', 'Vikas'], ['Thrust', '799 kN']], pose: { dir: [1, 0.06, 0.6], at: [0.5, 0.56, 0.5], fit: 1.9, shift: R(0.2), m: { shift: R(0, 0.17), fit: 2.2 } } },
+      { title: 'Solid again, above the air', text: 'The third stage is a compact solid motor. By now most of the atmosphere is below.', facts: [['Motor', 'S7'], ['Maximum thrust', '240 kN']], pose: { dir: [0.5, 0.1, 1], at: [0.5, 0.71, 0.5], fit: 1.8, shift: R(0.2), m: { shift: R(0, 0.17), fit: 2.1 } } },
+      { title: 'Two small engines finish', text: 'The fourth stage has two liquid engines. It can set satellites down one after another, each in the orbit it needs.', facts: [['Engines', '2'], ['Thrust each', '7.3 kN']], pose: { dir: [1, 0.3, 0.9], at: [0.5, 0.86, 0.5], fit: 2.1, shift: R(0.2), m: { shift: R(0, 0.17), fit: 2.4 } } },
+    ],
+    inspect: { title: 'Look around the PSLV', text: 'Drag to turn it. Choose a marker to move closer.' }, milestonesTitle: 'Flights that made its name, and two that failed', milestones: ['aryabhata', 'pslv-d2', 'chandrayaan-1', 'mom', 'c37', 'chandrayaan-3', 'aditya', 'spadex', 'c61', 'c62'],
+    sources: [['PSLV vehicle page', SRC.pslv], ['List of PSLV launches', SRC.pslvList], ['PSLV-C37', 'https://www.isro.gov.in/mission_PSLV_C37.html'], ['Third-stage ground test, November 2026', 'https://www.isro.gov.in/Ground_test_of_third_stage_of_PSLV_PS3.html'], ['ISRO genesis', 'https://www.isro.gov.in/genesis.html'], ['Chandrayaan-3', 'https://www.isro.gov.in/Chandrayaan3.html']],
+  },
+  nasa: {
+    id: 'nasa', name: 'NASA', full: 'National Aeronautics and Space Administration', craft: 'jwst', photo: 'webb-mirror',
+    line: 'Seeing the first galaxies by their heat.', summary: 'NASA leads the James Webb Space Telescope with ESA and the Canadian Space Agency. It has confirmed a galaxy seen as it was 280 million years after the big bang.',
+    highlights: [['6.5 m', 'primary mirror'], ['5', 'sunshield layers'], ['14.44', 'redshift of the farthest galaxy confirmed']],
+    hero: { title: 'A cold eye on the early universe', text: 'The James Webb Space Telescope sees in infrared, where the oldest light now lies.', pose: { dir: [0.5, 0.22, 1], fit: 0.8, shift: R(0.17, -0.02), m: { shift: R(0, 0.1), fit: 0.95 } } },
+    intro: { title: 'Light stretches as it travels. Webb was built for what arrives.', photo: 'webb-mirror-top', body: ['The universe is expanding, and it stretches the light crossing it. What left the first galaxies as visible or ultraviolet light reaches us as infrared.', 'Infrared is also heat. A warm telescope would be blinded by its own glow, so Webb works far from Earth, in the shade, below 50 kelvin.'] },
+    tour: [
+      { title: 'Eighteen mirrors, one surface', text: 'No rocket could hold a rigid mirror this wide. Webb’s is made of eighteen hexagons that folded for launch and were then aligned in space. The gold coating is there because gold reflects infrared so well.', facts: [['Across', '6.5 m'], ['Each segment', '1.32 m'], ['Collecting area', '25 m²']], pose: { dir: [0.18, 0.02, 1], part: ['primary-mirror'], fit: 1.35, shift: R(0.2), m: { shift: R(0, 0.17), fit: 1.35 } } },
+      { title: 'A second mirror, out in front', text: 'Three struts hold the small secondary mirror ahead of the large one. It folds the light path back through the centre, into the instruments.', facts: [['Mirror material', 'Beryllium'], ['Coating', 'Gold']], pose: { dir: [1, 0.15, 0.35], part: ['secondary-mirror', 'primary-mirror'], fit: 1.25, shift: R(0.2), m: { shift: R(0, 0.17), fit: 1.3 } } },
+      { title: 'Shade the size of a tennis court', text: 'Five separate sheets, with gaps between them. Heat that gets through one layer escapes sideways before it reaches the next.', facts: [['Size', '21.2 × 14.2 m'], ['Layers', '5, coated Kapton']], pose: { dir: [0.9, 0.75, 0.7], part: ['sunshield-1', 'sunshield-5'], fit: 0.95, shift: R(0.18), m: { shift: R(0, 0.16), fit: 1.05 } } },
+      { title: 'The warm side does the chores', text: 'Solar power, radio and pointing sit below the shield in constant sunlight, while the telescope above stays cold.', facts: [['Hot side', 'about 85 °C'], ['Cold side', 'about −233 °C']], pose: { dir: [0.8, -0.55, -0.9], part: ['spacecraft-bus', 'sunshield-1'], fit: 0.95, shift: R(0.18), m: { shift: R(0, 0.16), fit: 1.05 } } },
+    ],
+    inspect: { title: 'Take a closer look at Webb', text: 'Drag to turn it. Hover over a component to light it up, then choose it to read more.' }, milestonesTitle: 'From launch to first light', milestones: [],
+    sources: [['Webb fact sheet', SRC.webb], ['Telescope overview', SRC.telescope], ['Webb’s sunshield', SRC.shield], ['Arrival at L2', 'https://science.nasa.gov/blogs/webb/2022/01/24/orbital-insertion-burn-a-success-webb-arrives-at-l2/'], ['MoM-z14', 'https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang/'], ['WASP-39 b', 'https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/'], ['K2-18 b', 'https://science.nasa.gov/missions/webb/webb-discovers-methane-carbon-dioxide-in-atmosphere-of-k2-18-b/']],
+  },
+  spacex: {
+    id: 'spacex', name: 'SpaceX', full: 'Space Exploration Technologies Corp.', craft: 'falcon9', photo: 'f9-landing',
+    line: 'Rockets that land and fly again.', summary: 'SpaceX recovers the largest and costliest part of its Falcon 9, the first stage, and flies it again. In August 2026 one booster made its 37th flight.',
+    highlights: [['9', 'Merlin engines at lift-off'], ['2015', 'first booster landing'], ['37', 'flights by a single booster']],
+    hero: { title: 'Up, over and back', text: 'Falcon 9 launches, separates, turns around and lands.', pose: { dir: [0.15, 0.12, 1], fit: 0.98, shift: R(0, -0.13), m: { dir: [-0.9, 0.2, 0.55], shift: R(0.02, 0.02), fit: 0.7 } } },
+    intro: { title: 'Most rockets are used once. This one was designed not to be.', photo: 'f9-heavy', body: ['Falcon 9 burns liquid oxygen and rocket-grade kerosene in both of its stages. Using the same propellants and closely related engines throughout keeps the vehicle simple.', 'What sets it apart happens after the first stage has done its work. It falls back through the atmosphere, steers itself with four fins and restarts its engines to land.'] },
+    tour: [
+      { title: 'Nine engines at the base', text: 'Eight Merlins form a ring around a ninth. Together they lift more than half a million kilograms.', facts: [['Thrust each, sea level', 'up to 845 kN'], ['All nine', '7,605 kN']], pose: { dir: [-1, 0.25, 0.55], part: ['merlin-engines'], fit: 1.7, shift: R(0.2), m: { shift: R(0, 0.17), fit: 1.7 } } },
+      { title: 'The first stage', text: 'Two tanks of aluminium-lithium alloy make up most of the rocket’s length. This is the stage that returns.', facts: [['Propellants', 'Liquid oxygen, RP-1'], ['Landing legs', '4']], pose: { dir: [-0.35, 0.3, 1], part: ['first-stage'], fit: 1.25, shift: R(0.16, -0.1), m: { shift: R(0, 0.17), fit: 1.15 } } },
+      { title: 'Fins for the way down', text: 'Four grid fins sit folded near the top of the booster. Opened at high speed, they turn and steer like a dart’s feathers.', facts: [['Grid fins', '4'], ['Interstage', 'Composite']], pose: { dir: [0.35, 0.6, 1], part: ['grid-fins'], fit: 2.3, shift: R(0.2), m: { shift: R(0, 0.17), fit: 2.2 } } },
+      { title: 'One engine to orbit', text: 'After separation a single Merlin with a much wider nozzle, shaped for vacuum, carries the payload the rest of the way.', facts: [['Engine', 'Merlin Vacuum'], ['Thrust in vacuum', '981 kN']], pose: { dir: [0.5, 0.15, 1], part: ['second-stage', 'fairing'], fit: 1.25, shift: R(0.16, -0.06), m: { shift: R(0, 0.17), fit: 1.15 } } },
+    ],
+    inspect: { title: 'Walk around a Falcon 9', text: 'Drag to turn it. Hover over a component to light it up, then choose it to read more.' }, milestonesTitle: 'Sixteen years of Falcon', milestones: ['falcon-first', 'dragon', 'first-landing', 'reflight', 'demo2'],
+    sources: [['Falcon user’s guide, May 2025 (PDF)', SRC.guide], ['Falcon 9', SRC.falcon], ['SpaceX updates', 'https://www.spacex.com/updates'], ['SpaceX launches', 'https://www.spacex.com/launches']],
+  },
+  esa: {
+    id: 'esa', name: 'ESA', full: 'European Space Agency', craft: 'juice', photo: 'malargue',
+    line: 'Looking for oceans under Jupiter’s ice.', summary: 'ESA has met a comet, mapped two billion objects and is now on the way to Jupiter. Juice will be the first spacecraft to orbit a moon in the outer Solar System.',
+    highlights: [['2031', 'arrival at Jupiter'], ['35', 'flybys of icy moons'], ['85 m²', 'of solar array']],
+    hero: { title: 'Wings for a faint sun', text: 'Juice is crossing the Solar System to study three moons that may hide oceans.', pose: { dir: [-1, 0.16, 0.28], fit: 0.84, shift: R(0, -0.1), m: { shift: R(0, 0.06), fit: 0.95, dir: [-0.8, 0.4, 0.9] } } },
+    intro: { title: 'Jupiter keeps its most interesting places under ice', photo: 'jupiter', body: ['Europa, Ganymede and Callisto are each thought to hold liquid water below a frozen crust. That makes them some of the best places to ask where life could exist.', 'Juice will study all three, and Jupiter itself, as a model for the giant planets found around other stars.'] },
+    tour: [
+      { title: 'Two wings, ten panels', text: 'Jupiter is about five times farther from the Sun than Earth is, so sunlight there is roughly 25 times weaker. Juice answers with area.', facts: [['Total area', 'about 85 m²'], ['Each panel', 'about 2.5 × 3.5 m']], pose: { dir: [-1, 0.45, -0.5], part: ['solar-array-py'], fit: 1.1, shift: R(0.17), m: { shift: R(0, 0.17), fit: 1.05 } } },
+      { title: 'A dish that doubles as shade', text: 'The high-gain antenna sends data back to Earth. Early in the journey, when the Sun is strong, it also helps protect the spacecraft from heat.', facts: [['Diameter', '2.5 m']], pose: { dir: [-1, 0.1, 0.5], part: ['bus'], fit: 1.35, shift: R(0.2), m: { shift: R(0, 0.17), fit: 1.3 } } },
+      { title: 'Ten instruments', text: 'A camera, spectrometers and a laser altimeter look outward from one deck. Radar, magnetic and particle sensors work around them.', facts: [['Instruments', '10'], ['Plus', 'PRIDE, a radio experiment']], pose: { dir: [1, 0.75, 0.55], part: ['bus'], fit: 1.15, shift: R(0.2), m: { shift: R(0, 0.17), fit: 1.15 } } },
+      { title: 'Radar that reads the ice', text: 'RIME’s long antenna sends radio waves into the crust and listens for what comes back from below.', facts: [['Antenna', '16 m'], ['Reach in ice', 'down to 9 km']], pose: { dir: [0.35, 0.4, 1], part: ['rimepx', 'rimemx'], fit: 1.05, shift: R(0.16), m: { shift: R(0, 0.17), fit: 1.05 } } },
+    ],
+    inspect: { title: 'Look over Juice', text: 'Drag to turn it. Hover over a component to light it up, then choose it to read more.' }, milestonesTitle: 'Before Juice, and so far', milestones: ['giotto', 'philae', 'juice', 'lega', 'juice-earth'],
+    sources: [['Juice factsheet', SRC.juice], ['Juice instruments', SRC.payload], ['September 2026 Earth flyby', 'https://www.esa.int/Science_Exploration/Space_Science/Juice/Successful_Earth_flyby_improves_Juice_s_course_to_Jupiter'], ['Juice’s journey and Jupiter tour', 'https://www.esa.int/media/juice-s-journey-and-jupiter-system-tour-en-361511'], ['Gaia’s last observations', 'https://www.esa.int/Science_Exploration/Space_Science/Gaia/Last_starlight_for_ground-breaking_Gaia'], ['ESA history, key dates', 'https://www.esa.int/About_Us/ESA_history/Key_dates_1960-2026']],
+  },
+};
+export const ORG_LIST: OrgId[] = ['isro', 'nasa', 'spacex', 'esa'];

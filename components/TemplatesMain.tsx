@@ -15,15 +15,33 @@ export function TemplatesMain({ children }: { children: ReactNode }) {
         ease: "none",
         scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.5 },
       });
+      // The wall turns a little towards the pointer.
+      const events = new AbortController();
+      const slope = hero!.querySelector(".wall-slope");
+      const turn = gsap.quickTo(slope, "--turn", { duration: 1.4, ease: "power3.out" });
+      const tip = gsap.quickTo(slope, "--tip", { duration: 1.4, ease: "power3.out" });
+      hero!.addEventListener("pointermove", (e) => {
+        const { clientX, clientY, pointerType } = e as PointerEvent;
+        if (pointerType !== "mouse") return;
+        turn((clientX / innerWidth - 0.5) * 7);
+        tip((clientY / innerHeight - 0.5) * -5);
+      }, { signal: events.signal });
       for (const section of root.current!.querySelectorAll("[data-category]")) {
-        const windows = section.querySelectorAll(".template-window");
-        gsap.from(windows, {
-          clipPath: "inset(0 0 24% 0)",
+        gsap.from(section.querySelector(".ct-window"), {
+          clipPath: "inset(0 0 46% 0 round 14px)",
           ease: "power2.out",
-          stagger: 0.05,
-          scrollTrigger: { trigger: section, start: "top 95%", end: "top 32%", scrub: 0.35 },
+          scrollTrigger: { trigger: section, start: "top 92%", end: "top 30%", scrub: 0.35 },
+        });
+        gsap.from(section.querySelectorAll(".ct-list li"), {
+          opacity: 0,
+          y: 26,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: section, start: "top 58%" },
         });
       }
+      return () => events.abort();
     });
     return () => media.revert();
   });

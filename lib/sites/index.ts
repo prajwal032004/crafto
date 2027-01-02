@@ -17,6 +17,7 @@ import { kindroom } from "./kindroom";
 import { kickfold } from "./kickfold";
 import { longSunday } from "./long-sunday";
 import { maisonNoor } from "./maison-noor";
+import { orbital } from "./orbital";
 import { palisadeSecurity } from "./palisade-security";
 import { petrichorHouse } from "./petrichor-house";
 import { parley } from "./parley";
@@ -59,6 +60,7 @@ export const sites: Record<string, Site> = {
   "tevanza-residence": tevanzaResidence,
   tillo,
   darkfield,
+  orbital,
   "palisade-security": palisadeSecurity,
   "tiny-orchard": tinyOrchard,
 };
