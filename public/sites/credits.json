@@ -967,5 +967,37 @@
    "source": "Tevanza",
    "licence": "Concept"
   }
+ },
+ "samvaad": {
+  "chai": {
+   "title": "File:New Delhi, India (Unsplash BppxrV1fo4s).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:New_Delhi,_India_(Unsplash_BppxrV1fo4s).jpg",
+   "licence": "CC0"
+  },
+  "kettles": {
+   "title": "File:New Delhi, India (Unsplash 9LPCy51oFnQ).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:New_Delhi,_India_(Unsplash_9LPCy51oFnQ).jpg",
+   "licence": "CC0"
+  },
+  "auto": {
+   "title": "File:New Delhi, India (Unsplash EvoHdyfmVEc).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:New_Delhi,_India_(Unsplash_EvoHdyfmVEc).jpg",
+   "licence": "CC0"
+  },
+  "road": {
+   "title": "File:Foggy Afternoons (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Foggy_Afternoons_(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "books": {
+   "title": "File:Its in the name. (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Its_in_the_name._(Unsplash).jpg",
+   "licence": "CC0"
+  },
+  "anek": {
+   "title": "Anek Devanagari, Kannada, Tamil, Telugu, Bangla, Malayalam, Gujarati, Gurmukhi by Ek Type",
+   "source": "https://fonts.google.com/?query=anek",
+   "licence": "OFL-1.1"
+  }
  }
 }

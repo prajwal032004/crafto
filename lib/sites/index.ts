@@ -23,6 +23,7 @@ import { petrichorHouse } from "./petrichor-house";
 import { parley } from "./parley";
 import { popsmith } from "./popsmith";
 import { saffronTable } from "./saffron-table";
+import { samvaad } from "./samvaad";
 import { saraab } from "./saraab";
 import { slowWater } from "./slow-water";
 import { sevrin } from "./sevrin";
@@ -52,6 +53,7 @@ export const sites: Record<string, Site> = {
   sevrin,
   "slow-water": slowWater,
   quire,
+  samvaad,
   saraab,
   fluxboard,
   popsmith,
