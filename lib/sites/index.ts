@@ -28,6 +28,7 @@ import { saraab } from "./saraab";
 import { slowWater } from "./slow-water";
 import { sevrin } from "./sevrin";
 import { quire } from "./quire";
+import { staticBloom } from "./static-bloom";
 import { studioFerro } from "./studio-ferro";
 import { tevanzaResidence } from "./tevanza-residence";
 import { tillo } from "./tillo";
@@ -52,6 +53,7 @@ export const sites: Record<string, Site> = {
   "long-sunday": longSunday,
   sevrin,
   "slow-water": slowWater,
+  "static-bloom": staticBloom,
   quire,
   samvaad,
   saraab,

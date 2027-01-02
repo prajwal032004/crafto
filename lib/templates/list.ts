@@ -116,7 +116,7 @@ export const categories: Category[] = [
       t("long-take", "Long Take", "Film production", "Cinematic, stark"),
       t("halflight", "Halflight", "Photography", "Gallery, oversized"),
       t("pheras-and-co", "Pheras & Co", "Wedding planner", "Festive, rich"),
-      t("static-bloom", "Static Bloom", "Music festival", "Neon, loud"),
+      t("static-bloom", "Static Bloom", "Flower guide and florist", "Botanical, colourful"),
       t("kitchen-table-radio", "Kitchen Table Radio", "Podcast", "Homely, retro"),
     ],
   },

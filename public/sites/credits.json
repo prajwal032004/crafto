@@ -784,15 +784,260 @@
   }
  },
  "static-bloom": {
-  "tent": {
-   "title": "File:Green tent on a snow covered mountain (Unsplash).jpg",
-   "source": "https://commons.wikimedia.org/wiki/File:Green_tent_on_a_snow_covered_mountain_(Unsplash).jpg",
+  "cut/rose": {
+   "title": "File:Red Rose with Water drops.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Red_Rose_with_Water_drops.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "cut/marigold": {
+   "title": "File:Brilliant orange flowers within flowers.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Brilliant_orange_flowers_within_flowers.jpg",
+   "licence": "Public domain"
+  },
+  "cut/jasmine": {
+   "title": "File:Jasminum sambac (33847754554).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Jasminum_sambac_(33847754554).jpg",
+   "licence": "Public domain"
+  },
+  "cut/lotus": {
+   "title": "File:Fleur de lotus sacré.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Fleur_de_lotus_sacré.jpg",
+   "licence": "CC BY 4.0"
+  },
+  "cut/hibiscus": {
+   "title": "File:Hawaiian hibiscus (Hibiscus x rosa-sinensis) flower (Niue).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Hawaiian_hibiscus_(Hibiscus_x_rosa-sinensis)_flower_(Niue).jpg",
+   "licence": "Public domain"
+  },
+  "cut/sunflower": {
+   "title": "File:Common sunflower (54795945855).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Common_sunflower_(54795945855).jpg",
+   "licence": "Public domain"
+  },
+  "cut/tulip": {
+   "title": "File:1 Red Tulip.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:1_Red_Tulip.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "cut/orchid": {
+   "title": "File:500px photo (49648020).jpeg",
+   "source": "https://commons.wikimedia.org/wiki/File:500px_photo_(49648020).jpeg",
+   "licence": "CC BY 3.0"
+  },
+  "cut/lily": {
+   "title": "File:Blüten roter Lilie.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Blüten_roter_Lilie.jpg",
+   "licence": "CC BY 4.0"
+  },
+  "cut/chrysanthemum": {
+   "title": "File:White Chrysanthemum Flower (213142179).jpeg",
+   "source": "https://commons.wikimedia.org/wiki/File:White_Chrysanthemum_Flower_(213142179).jpeg",
+   "licence": "CC BY 3.0"
+  },
+  "cut/carnation": {
+   "title": "File:Boutonniere in buttonhole.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Boutonniere_in_buttonhole.jpg",
    "licence": "CC0"
   },
-  "lake": {
-   "title": "File:Desert Camping (Unsplash).jpg",
-   "source": "https://commons.wikimedia.org/wiki/File:Desert_Camping_(Unsplash).jpg",
+  "cut/dahlia": {
+   "title": "File:Big red and white flower.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Big_red_and_white_flower.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "cut/gerbera": {
+   "title": "File:First One (1860111118).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:First_One_(1860111118).jpg",
+   "licence": "CC BY 2.0"
+  },
+  "cut/anthurium": {
+   "title": "File:Anthurium - Flickr - gailhampshire.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Anthurium_-_Flickr_-_gailhampshire.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "cut/strelitzia": {
+   "title": "File:Al Mahalah Al Kubra (Part 2), Al Mahalah Al Kubra, Gharbia Governorate, Egypt - panoramio - youssef alam (3).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Al_Mahalah_Al_Kubra_(Part_2),_Al_Mahalah_Al_Kubra,_Gharbia_Governorate,_Egypt_-_panoramio_-_youssef_alam_(3).jpg",
+   "licence": "CC BY 3.0"
+  },
+  "cut/tuberose": {
+   "title": "File:Tuberose - Flickr - Swami Stream.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tuberose_-_Flickr_-_Swami_Stream.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "cut/bougainvillea": {
+   "title": "File:Bougainvillea Flowers, Location- Jorhat, Assam.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Bougainvillea_Flowers,_Location-_Jorhat,_Assam.jpg",
+   "licence": "CC BY 4.0"
+  },
+  "cut/plumeria": {
+   "title": "File:Chempakam.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Chempakam.jpg",
+   "licence": "CC BY 3.0"
+  },
+  "cut/peony": {
+   "title": "File:Flower 4197.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Flower_4197.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "cut/hydrangea": {
+   "title": "File:Hydrangea 1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Hydrangea_1.jpg",
    "licence": "CC0"
+  },
+  "cut/lavender": {
+   "title": "File:20151019Lavandula angustifolia2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:20151019Lavandula_angustifolia2.jpg",
+   "licence": "CC0"
+  },
+  "cut/iris": {
+   "title": "File:Purple-Iris pn.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Purple-Iris_pn.jpg",
+   "licence": "Public domain"
+  },
+  "cut/poppy": {
+   "title": "File:20180518Papaver rhoeas2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:20180518Papaver_rhoeas2.jpg",
+   "licence": "CC0"
+  },
+  "cut/daffodil": {
+   "title": "File:2014-03-10 12-26-14 jonquille.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:2014-03-10_12-26-14_jonquille.jpg",
+   "licence": "CC BY 3.0"
+  },
+  "cut/leaf": {
+   "title": "File:Frangipani rust (caused by Coleosporium plumeriae) on Plumeria rubra.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Frangipani_rust_(caused_by_Coleosporium_plumeriae)_on_Plumeria_rubra.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/rose": {
+   "title": "File:Funchal - Jardim Santa Catarina DSC 0049 (24492008478).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Funchal_-_Jardim_Santa_Catarina_DSC_0049_(24492008478).jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/marigold": {
+   "title": "File:African marigold tagetes erecta.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:African_marigold_tagetes_erecta.jpg",
+   "licence": "Public domain"
+  },
+  "photo/jasmine": {
+   "title": "File:2018-09-01 03-47-56 - Flickr - Paola GzzP.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:2018-09-01_03-47-56_-_Flickr_-_Paola_GzzP.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/lotus": {
+   "title": "File:4Y1A1092 Bangkok (33534886166).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:4Y1A1092_Bangkok_(33534886166).jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/hibiscus": {
+   "title": "File:China Rose -2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:China_Rose_-2.jpg",
+   "licence": "CC BY 4.0"
+  },
+  "photo/sunflower": {
+   "title": "File:Sunflower head 2015 G4.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Sunflower_head_2015_G4.jpg",
+   "licence": "Public domain"
+  },
+  "photo/tulip": {
+   "title": "File:20090501-03 Tulpenweekend Nederland (0316).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:20090501-03_Tulpenweekend_Nederland_(0316).jpg",
+   "licence": "CC BY 3.0"
+  },
+  "photo/orchid": {
+   "title": "File:Angers - Terra Botanica en automne 092.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Angers_-_Terra_Botanica_en_automne_092.jpg",
+   "licence": "CC0"
+  },
+  "photo/lily": {
+   "title": "File:Blüten einer Lilie.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Blüten_einer_Lilie.jpg",
+   "licence": "CC BY 4.0"
+  },
+  "photo/chrysanthemum": {
+   "title": "File:Chrysanthemum,kiku,katori-city,japan.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Chrysanthemum,kiku,katori-city,japan.JPG",
+   "licence": "CC BY 3.0"
+  },
+  "photo/carnation": {
+   "title": "File:Bouquet of pink carnations.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Bouquet_of_pink_carnations.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/dahlia": {
+   "title": "File:Carl Sandburg Home National Historic Site (0781d8a7-949a-4a49-b009-609360162762).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Carl_Sandburg_Home_National_Historic_Site_(0781d8a7-949a-4a49-b009-609360162762).jpg",
+   "licence": "Public domain"
+  },
+  "photo/gerbera": {
+   "title": "File:Flowers (49064146046).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Flowers_(49064146046).jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/anthurium": {
+   "title": "File:Anthurium andraeanum 2022 3 13.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Anthurium_andraeanum_2022_3_13.jpg",
+   "licence": "CC BY 4.0"
+  },
+  "photo/strelitzia": {
+   "title": "File:Ave-do-paraíso, Strelitzia reginae, em Bagé, Rio Grande do Sul, Brasil - 55211233587.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Ave-do-paraíso,_Strelitzia_reginae,_em_Bagé,_Rio_Grande_do_Sul,_Brasil_-_55211233587.jpg",
+   "licence": "CC BY 4.0"
+  },
+  "photo/tuberose": {
+   "title": "File:Starr 070906-9086 Polianthes tuberosa.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Starr_070906-9086_Polianthes_tuberosa.jpg",
+   "licence": "CC BY 3.0"
+  },
+  "photo/bougainvillea": {
+   "title": "File:Andratx, Balearic Islands, Spain - panoramio - georama (20).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Andratx,_Balearic_Islands,_Spain_-_panoramio_-_georama_(20).jpg",
+   "licence": "CC BY 3.0"
+  },
+  "photo/plumeria": {
+   "title": "File:Fleurs de Frangipanier (Île de la Réunion) (4125134278).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Fleurs_de_Frangipanier_(Île_de_la_Réunion)_(4125134278).jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/peony": {
+   "title": "File:Apple Blossom Peony, Close-Up.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Apple_Blossom_Peony,_Close-Up.jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/hydrangea": {
+   "title": "File:Hydrangea purple blue hydrangea macrophylla.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Hydrangea_purple_blue_hydrangea_macrophylla.jpg",
+   "licence": "Public domain"
+  },
+  "photo/lavender": {
+   "title": "File:Echter Lavendel (Lavandula angustifolia) (9480872504).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Echter_Lavendel_(Lavandula_angustifolia)_(9480872504).jpg",
+   "licence": "CC BY 2.0"
+  },
+  "photo/iris": {
+   "title": "File:Iris × germanica - March 2025 - Sarah Stierch.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Iris_×_germanica_-_March_2025_-_Sarah_Stierch.jpg",
+   "licence": "CC0"
+  },
+  "photo/poppy": {
+   "title": "File:20160606Papaver rhoeas1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:20160606Papaver_rhoeas1.jpg",
+   "licence": "CC0"
+  },
+  "photo/daffodil": {
+   "title": "File:20150317Narcissus pseudonarcissus1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:20150317Narcissus_pseudonarcissus1.jpg",
+   "licence": "CC0"
+  },
+  "photo/inside": {
+   "title": "File:03601jfHibiscus rosa sinensis Philippinesfvf 04.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:03601jfHibiscus_rosa_sinensis_Philippinesfvf_04.JPG",
+   "licence": "Public domain"
+  },
+  "rose (film)": {
+   "title": "File:Time-lapse of opening red rose isolated on black background.Blooming red roses flower buds.webm",
+   "source": "https://commons.wikimedia.org/wiki/File:Time-lapse_of_opening_red_rose_isolated_on_black_background.Blooming_red_roses_flower_buds.webm",
+   "licence": "CC BY 3.0"
   }
  },
  "kitchen-table-radio": {

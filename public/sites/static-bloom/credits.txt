@@ -1,0 +1,159 @@
+Static Bloom, a concept website by Tevanza.
+Every photograph comes from Wikimedia Commons. Flowers in the cut folder were lifted off their backgrounds by Tevanza, and all files were resized.
+
+cut/rose: Red Rose with Water drops.jpg
+  by t-mizo, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Red_Rose_with_Water_drops.jpg
+cut/marigold: Brilliant orange flowers within flowers.jpg
+  by Leon Brooks, Public domain
+  https://commons.wikimedia.org/wiki/File:Brilliant_orange_flowers_within_flowers.jpg
+cut/jasmine: Jasminum sambac (33847754554).jpg
+  by Le Anh Tuan, Public domain
+  https://commons.wikimedia.org/wiki/File:Jasminum_sambac_(33847754554).jpg
+cut/lotus: Fleur de lotus sacré.jpg
+  by FreCha, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Fleur_de_lotus_sacré.jpg
+cut/hibiscus: Hawaiian hibiscus (Hibiscus x rosa-sinensis) flower (Niue).jpg
+  by Pseudopanax at English Wikipedia, Public domain
+  https://commons.wikimedia.org/wiki/File:Hawaiian_hibiscus_(Hibiscus_x_rosa-sinensis)_flower_(Niue).jpg
+cut/sunflower: Common sunflower (54795945855).jpg
+  by U.S. Fish and Wildlife Service - Midwest Region, Public domain
+  https://commons.wikimedia.org/wiki/File:Common_sunflower_(54795945855).jpg
+cut/tulip: 1 Red Tulip.jpg
+  by Dennis Wong, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:1_Red_Tulip.jpg
+cut/orchid: 500px photo (49648020).jpeg
+  by S D, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:500px_photo_(49648020).jpeg
+cut/lily: Blüten roter Lilie.jpg
+  by Karel Stipek Austria, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Blüten_roter_Lilie.jpg
+cut/chrysanthemum: White Chrysanthemum Flower (213142179).jpeg
+  by 
+Aleksei Belta, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:White_Chrysanthemum_Flower_(213142179).jpeg
+cut/carnation: Boutonniere in buttonhole.jpg
+  by Nbarth, CC0
+  https://commons.wikimedia.org/wiki/File:Boutonniere_in_buttonhole.jpg
+cut/dahlia: Big red and white flower.jpg
+  by Jay Erickson, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Big_red_and_white_flower.jpg
+cut/gerbera: First One (1860111118).jpg
+  by Anderson Mancini from Sao Paulo, Brazil, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:First_One_(1860111118).jpg
+cut/anthurium: Anthurium - Flickr - gailhampshire.jpg
+  by gailhampshire from Cradley, Malvern, U.K, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Anthurium_-_Flickr_-_gailhampshire.jpg
+cut/strelitzia: Al Mahalah Al Kubra (Part 2), Al Mahalah Al Kubra, Gharbia Governorate, Egypt - panoramio - youssef alam (3).jpg
+  by youssef_alam, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Al_Mahalah_Al_Kubra_(Part_2),_Al_Mahalah_Al_Kubra,_Gharbia_Governorate,_Egypt_-_panoramio_-_youssef_alam_(3).jpg
+cut/tuberose: Tuberose - Flickr - Swami Stream.jpg
+  by Swaminathan from Gurgaon, India, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Tuberose_-_Flickr_-_Swami_Stream.jpg
+cut/bougainvillea: Bougainvillea Flowers, Location- Jorhat, Assam.jpg
+  by BhuyanBhaskar, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Bougainvillea_Flowers,_Location-_Jorhat,_Assam.jpg
+cut/plumeria: Chempakam.jpg
+  by ShajiA at ml.wikipedia, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Chempakam.jpg
+cut/peony: Flower 4197.jpg
+  by Bengt Nyman, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Flower_4197.jpg
+cut/hydrangea: Hydrangea 1.jpg
+  by Dinkum, CC0
+  https://commons.wikimedia.org/wiki/File:Hydrangea_1.jpg
+cut/lavender: 20151019Lavandula angustifolia2.jpg
+  by AnRo0002, CC0
+  https://commons.wikimedia.org/wiki/File:20151019Lavandula_angustifolia2.jpg
+cut/iris: Purple-Iris pn.jpg
+  by penubag, Public domain
+  https://commons.wikimedia.org/wiki/File:Purple-Iris_pn.jpg
+cut/poppy: 20180518Papaver rhoeas2.jpg
+  by AnRo0002, CC0
+  https://commons.wikimedia.org/wiki/File:20180518Papaver_rhoeas2.jpg
+cut/daffodil: 2014-03-10 12-26-14 jonquille.jpg
+  by Thomas Bresson, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:2014-03-10_12-26-14_jonquille.jpg
+cut/leaf: Frangipani rust (caused by Coleosporium plumeriae) on Plumeria rubra.jpg
+  by Sam Fraser-Smith from Brisbane, Australia, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Frangipani_rust_(caused_by_Coleosporium_plumeriae)_on_Plumeria_rubra.jpg
+photo/rose: Funchal - Jardim Santa Catarina DSC 0049 (24492008478).jpg
+  by Michael Gaylard from Horsham, UK, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Funchal_-_Jardim_Santa_Catarina_DSC_0049_(24492008478).jpg
+photo/marigold: African marigold tagetes erecta.jpg
+  by Luke, Public domain
+  https://commons.wikimedia.org/wiki/File:African_marigold_tagetes_erecta.jpg
+photo/jasmine: 2018-09-01 03-47-56 - Flickr - Paola GzzP.jpg
+  by Paola Gonzalez from México, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:2018-09-01_03-47-56_-_Flickr_-_Paola_GzzP.jpg
+photo/lotus: 4Y1A1092 Bangkok (33534886166).jpg
+  by Ninara from Helsinki, Finland, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:4Y1A1092_Bangkok_(33534886166).jpg
+photo/hibiscus: China Rose -2.jpg
+  by কুমুদ ঘোষ, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:China_Rose_-2.jpg
+photo/sunflower: Sunflower head 2015 G4.jpg
+  by George Chernilevsky, Public domain
+  https://commons.wikimedia.org/wiki/File:Sunflower_head_2015_G4.jpg
+photo/tulip: 20090501-03 Tulpenweekend Nederland (0316).jpg
+  by Donar Reiskoffer, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:20090501-03_Tulpenweekend_Nederland_(0316).jpg
+photo/orchid: Angers - Terra Botanica en automne 092.jpg
+  by Fab5669, CC0
+  https://commons.wikimedia.org/wiki/File:Angers_-_Terra_Botanica_en_automne_092.jpg
+photo/lily: Blüten einer Lilie.jpg
+  by Karel Stipek Austria, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Blüten_einer_Lilie.jpg
+photo/chrysanthemum: Chrysanthemum,kiku,katori-city,japan.JPG
+  by katorisi, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Chrysanthemum,kiku,katori-city,japan.JPG
+photo/carnation: Bouquet of pink carnations.jpg
+  by Kain Kalju, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Bouquet_of_pink_carnations.jpg
+photo/dahlia: Carl Sandburg Home National Historic Site (0781d8a7-949a-4a49-b009-609360162762).jpg
+  by Victoria Stauffenberg, Public domain
+  https://commons.wikimedia.org/wiki/File:Carl_Sandburg_Home_National_Historic_Site_(0781d8a7-949a-4a49-b009-609360162762).jpg
+photo/gerbera: Flowers (49064146046).jpg
+  by oatsy40, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Flowers_(49064146046).jpg
+photo/anthurium: Anthurium andraeanum 2022 3 13.jpg
+  by Nesnad, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Anthurium_andraeanum_2022_3_13.jpg
+photo/strelitzia: Ave-do-paraíso, Strelitzia reginae, em Bagé, Rio Grande do Sul, Brasil - 55211233587.jpg
+  by Gabriel Collares, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Ave-do-paraíso,_Strelitzia_reginae,_em_Bagé,_Rio_Grande_do_Sul,_Brasil_-_55211233587.jpg
+photo/tuberose: Starr 070906-9086 Polianthes tuberosa.jpg
+  by Forest &amp; Kim Starr, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Starr_070906-9086_Polianthes_tuberosa.jpg
+photo/bougainvillea: Andratx, Balearic Islands, Spain - panoramio - georama (20).jpg
+  by georama, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Andratx,_Balearic_Islands,_Spain_-_panoramio_-_georama_(20).jpg
+photo/plumeria: Fleurs de Frangipanier (Île de la Réunion) (4125134278).jpg
+  by Jean-Pierre Dalbéra from Paris, France, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Fleurs_de_Frangipanier_(Île_de_la_Réunion)_(4125134278).jpg
+photo/peony: Apple Blossom Peony, Close-Up.jpg
+  by Deb Nystrom, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Apple_Blossom_Peony,_Close-Up.jpg
+photo/hydrangea: Hydrangea purple blue hydrangea macrophylla.jpg
+  by Titus Tscharntke, Public domain
+  https://commons.wikimedia.org/wiki/File:Hydrangea_purple_blue_hydrangea_macrophylla.jpg
+photo/lavender: Echter Lavendel (Lavandula angustifolia) (9480872504).jpg
+  by Maja Dumat from Deutschland (Germany), CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Echter_Lavendel_(Lavandula_angustifolia)_(9480872504).jpg
+photo/iris: Iris × germanica - March 2025 - Sarah Stierch.jpg
+  by Missvain, CC0
+  https://commons.wikimedia.org/wiki/File:Iris_×_germanica_-_March_2025_-_Sarah_Stierch.jpg
+photo/poppy: 20160606Papaver rhoeas1.jpg
+  by AnRo0002, CC0
+  https://commons.wikimedia.org/wiki/File:20160606Papaver_rhoeas1.jpg
+photo/daffodil: 20150317Narcissus pseudonarcissus1.jpg
+  by AnRo0002, CC0
+  https://commons.wikimedia.org/wiki/File:20150317Narcissus_pseudonarcissus1.jpg
+photo/inside: 03601jfHibiscus rosa sinensis Philippinesfvf 04.JPG
+  by Judgefloro, Public domain
+  https://commons.wikimedia.org/wiki/File:03601jfHibiscus_rosa_sinensis_Philippinesfvf_04.JPG
+rose (film): Time-lapse of opening red rose isolated on black background.Blooming red roses flower buds.webm
+  by Alex Tr, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Time-lapse_of_opening_red_rose_isolated_on_black_background.Blooming_red_roses_flower_buds.webm
+
+Licences: https://creativecommons.org/licenses/by/2.0/ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/licenses/by/4.0/ https://creativecommons.org/publicdomain/zero/1.0/
