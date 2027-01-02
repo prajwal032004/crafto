@@ -15,6 +15,7 @@ import { hotelParasol } from "./hotel-parasol";
 import { karvane } from "./karvane";
 import { kindroom } from "./kindroom";
 import { kickfold } from "./kickfold";
+import { loom } from "./loom-and-lintel";
 import { longSunday } from "./long-sunday";
 import { maisonNoor } from "./maison-noor";
 import { orbital } from "./orbital";
@@ -50,6 +51,7 @@ export const sites: Record<string, Site> = {
   kickfold,
   kindroom,
   karvane,
+  "loom-and-lintel": loom,
   "long-sunday": longSunday,
   sevrin,
   "slow-water": slowWater,
