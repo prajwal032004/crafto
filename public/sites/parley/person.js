@@ -74,7 +74,7 @@ export async function person(box, { signal, view = () => ({ size: 0.5, x: 0, y: 
   for (const [k, a] of Object.entries(acts)) { a.play(); a.setEffectiveWeight(load[k]); } acts.talk.time = 3; acts.warm.time = 6;
   const nod = clip("listen_accept_01"); nod.setLoop(T.LoopOnce); 
 
-  const say = { on: false, t: () => 0, marks: [], beats: [], i: 0 }, mood = { smile: 0.6, brow: 0, tilt: 0 }; let goal = { smile: 0.72, brow: 0, tilt: 0 }, state = "idle";
+  const say = { on: false, t: () => 0, marks: [], beats: [], i: 0 }, mood = { smile: 0.28, brow: 0, tilt: 0 }; let goal = { smile: 0.28, brow: 0, tilt: 0 }, state = "idle";
   let gliding = false, blink = 1.6, lid = 0, glance = { x: 0, y: 0, until: 0 }, look = { x: 0, y: 0 }, aim = { x: 0, y: 0 }, pulse = 0, mode = "talk";
 
   /** The mouth at one moment: the sound being made, already leaning into the next one. */
@@ -110,12 +110,12 @@ export async function person(box, { signal, view = () => ({ size: 0.5, x: 0, y: 
     for (const k in mood) mood[k] = ease(mood[k], goal[k], 3, d);
 
     // Keep him facing the visitor: undo most of the head turn that came with the recording of his body
-    root.updateMatrixWorld(true); bone.Head.getWorldQuaternion(hq); f.copy(faceOut).applyQuaternion(hq); const yaw = Math.atan2(f.x, f.z), pitch = Math.asin(Math.max(-1, Math.min(1, f.y)));
+    root.updateMatrixWorld(true); bone.Head.getWorldQuaternion(hq); f.copy(faceOut).applyQuaternion(hq); g.set(1, 0, 0).applyQuaternion(restHead.clone().invert()).applyQuaternion(hq); const lean = Math.atan2(g.y, g.x), yaw = Math.atan2(f.x, f.z), pitch = Math.asin(Math.max(-1, Math.min(1, f.y)));
     look.x = ease(look.x, aim.x * 0.1, 2.4, d); look.y = ease(look.y, aim.y * 0.05, 2.4, d);
     while (talking && say.beats.length && say.beats[0] <= t) { say.beats.shift(); pulse = 1; } pulse = ease(pulse, 0, 7, d);
     g.copy(camera.position).sub(rest); const to = Math.atan2(g.x, g.z);
     turnBone(bone.Neck, (to + look.x - yaw) * 0.35, (pitch * 0.35)); bone.Neck.updateMatrixWorld(true);
-    turnBone(bone.Head, (to + look.x - yaw) * 0.45, pitch * 0.4 + look.y + pulse * 0.022 - mood.brow * 0.02, mood.tilt * 0.07); bone.Head.updateMatrixWorld(true);
+    turnBone(bone.Head, (to + look.x - yaw) * 0.45, pitch * 0.4 + look.y + pulse * 0.022 - mood.brow * 0.02, mood.tilt * 0.07 - lean * 0.85); bone.Head.updateMatrixWorld(true);
 
     // Eyes hold contact, with the small jumps that real eyes make
     if (time > glance.until) { const away = Math.random() < (talking ? 0.3 : 0.14); glance = { x: (Math.random() - 0.5) * (away ? 0.34 : 0.05), y: (Math.random() - 0.5) * (away ? 0.14 : 0.03), until: time + (away ? 0.3 + Math.random() * 0.6 : 0.7 + Math.random() * 2) }; if (away && Math.random() < 0.5) blink = 0; }
@@ -127,13 +127,13 @@ export async function person(box, { signal, view = () => ({ size: 0.5, x: 0, y: 
     mouth(t + 0.045); for (const k of SHAPES) { now[k] = ease(now[k] ?? 0, want[k] ?? 0, k === "PP" || k === "FF" ? 42 : 27, still ? 1 : d); shape(k, now[k]); }
     const open = (now.aa + now.O + now.E) || 0;
     shape("EyeBlinkLeft", Math.max(shut, 0.05 + Math.max(0, ep) * 0.9)); shape("EyeBlinkRight", Math.max(shut, 0.05 + Math.max(0, ep) * 0.9));
-    const sm = mood.smile * (1 - Math.min(0.6, open * 0.5)); shape("MouthSmileLeft", sm); shape("MouthSmileRight", sm * (say.on ? 1.35 : 2.7 - Math.min(1, open) * 1.3)); shape("MouthDimpleLeft", sm * 0.4); shape("MouthDimpleRight", sm * 0.5); shape("CheekSquintLeft", sm * 0.6); shape("CheekSquintRight", sm * 0.6); shape("EyeSquintLeft", sm * 0.35); shape("EyeSquintRight", sm * 0.35);
+    const sm = mood.smile * (1 - Math.min(0.6, open * 0.5)); shape("MouthSmileLeft", sm * 0.85); shape("MouthSmileRight", sm); shape("CheekSquintLeft", sm); shape("CheekSquintRight", sm); shape("EyeSquintLeft", sm * 0.7); shape("EyeSquintRight", sm * 0.7);
     const br = mood.brow + pulse * 0.28; shape("BrowInnerUp", 0.25 + Math.max(0, br) * 0.7); shape("BrowOuterUpLeft", 0.38 + Math.max(0, br) * 0.5); shape("BrowOuterUpRight", 0.38 + Math.max(0, br) * 0.42); shape("BrowDownLeft", Math.max(0, -mood.brow) * 0.5); shape("BrowDownRight", Math.max(0, -mood.brow) * 0.5);
     return !still || say.on || gliding || s.dirty;
   };
   await s.go(); s.fresh();
 
-  const moods = { idle: { smile: 0.72, brow: 0, tilt: 0 }, listen: { smile: 0.55, brow: 0.3, tilt: 0.9 }, think: { smile: 0.04, brow: -0.35, tilt: -0.5 }, talk: { smile: 0.45, brow: 0.05, tilt: 0.1 }, warm: { smile: 0.8, brow: 0.15, tilt: 0.5 }, sorry: { smile: 0, brow: 0.75, tilt: 0.7 } };
+  const moods = { idle: { smile: 0.28, brow: 0, tilt: 0 }, listen: { smile: 0.24, brow: 0.3, tilt: 0.9 }, think: { smile: 0.04, brow: -0.35, tilt: -0.5 }, talk: { smile: 0.2, brow: 0.05, tilt: 0.1 }, warm: { smile: 0.32, brow: 0.15, tilt: 0.5 }, sorry: { smile: 0, brow: 0.75, tilt: 0.7 } };
   return {
     stage: s, spell,
     /** `marks` are [second, mouth shape, strength]; `clock` gives the second being heard. */

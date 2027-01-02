@@ -1,5 +1,6 @@
 import type { Site, SitePage } from "./types";
-import { chat, docs, lines, studio, unsure } from "./parley-words";
+import { facts } from "./parley-facts";
+import { chat, common, docs, lines, studio, unsure } from "./parley-words";
 
 const at = (page = "") => `/templates/parley/${page && `${page}/`}`;
 const file = (name: string) => `/sites/parley/neel/${name}`;
@@ -32,12 +33,12 @@ const pages: SitePage[] = [
 <section class="hero room">${neel("", true)}<div class="w"><div class="say">
   <h1 data-in>Your customers ask. Neel answers.</h1>
   <p class="lead" data-in>An AI assistant with a face and a voice. He learns from your help pages and shows the line behind each answer.</p>
-  <div data-in class="talk" data-talk>${ask("q-home", "Ask about a lamp, a parcel, a refund")}
-    <div class="under"><div class="chips" data-chips><button type="button" class="chip hi" data-say="welcome">${play}Hear him say hello</button>${["Where is my parcel?", "My lamp arrived broken", "Are you a real person?"].map((q) => `<button type="button" class="chip" data-q="${q}">${q}</button>`).join("")}</div>
+  <div data-in class="talk" data-talk>${ask("q-home", "Ask about a lamp, a date, a sum or a fact")}
+    <div class="under"><div class="chips" data-chips><button type="button" class="chip hi" data-say="welcome">${play}Hear him say hello</button>${["Where is my parcel?", "What time is it?", "What is 12 × 15?"].map((q) => `<button type="button" class="chip" data-q="${q}">${q}</button>`).join("")}<button type="button" class="chip" data-quiz>Surprise me</button></div>
     <div class="reply" data-reply hidden><p class="cap" data-cap aria-live="polite"></p><p class="from" data-from></p><button type="button" class="chip" data-again>Ask something else</button></div></div></div>
 </div></div><button type="button" class="snd" data-sound aria-pressed="true">${sound}<span>Sound on</span></button></section>
 
-<section class="w one src"><div class="hd"><h2>He can point to the line he used</h2><p>Nothing in your pages, no answer. He says so and asks a person.</p></div>
+<section class="w one src"><div class="hd"><h2>He can point to the line he used</h2><p>If your pages don't answer a question about your shop, he says so and asks a person.</p></div>
   <div class="srcs" data-src><div class="qs" role="group" aria-label="Questions">${[["delivery", "How long will my order take?"], ["returns", "When do I get my refund?"], ["bulb", "Which bulb do I buy?"], ["clean", "Can I wash the shade?"], ["", "Do you sell chairs?"]].map(([id, q], i) => `<button type="button" data-id="${id}" aria-pressed="${!i}"><span>${q}</span>${arrow}</button>`).join("")}</div>
   <div class="paper" data-paper aria-live="polite">${sheet(doc("delivery"), 1)}</div>
   <div class="said"><p data-srep>${doc("delivery").replies[1][0]}</p><button type="button" class="b2" data-shear="delivery-1">${play}<span>Hear it</span></button></div></div></section>
@@ -121,7 +122,7 @@ Gift wrapping costs ₹60 and comes with a handwritten card.</textarea><div clas
 
 const nav = [["try", "Call him"], ["teach", "Teach him"], ["inbox", "Inbox"], ["pricing", "Pricing"]];
 const logo = `<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 5h24v16H14l-7 6v-6H3z"/><path class="m" d="M8 13h14"/></svg>`;
-const data = JSON.stringify({ docs: docs.map(({ id, title, words, page, line, mood, replies }) => ({ id, title, words, page, line, mood, replies: replies.map((r) => r[0]) })), unsure: unsure.map((r) => r[0]), studio: studio.map(({ reply, ...s }) => ({ ...s, text: reply[0] })), chat: chat.map(([id, m, mood, r]) => [id, m, mood, r[0]]), lines: Object.fromEntries(Object.entries(lines).map(([k, [m, r]]) => [k, [m, r[0]]])) }).replace(/</g, "\\u003c");
+const data = JSON.stringify({ docs: docs.map(({ id, title, words, page, line, mood, replies }) => ({ id, title, words, page, line, mood, replies: replies.map((r) => r[0]) })), unsure: unsure.map((r) => r[0]), studio: studio.map(({ reply, ...s }) => ({ ...s, text: reply[0] })), chat: chat.map(([id, m, mood, r]) => [id, m, mood, r[0]]), common: [...facts.map(([id, , m, r]) => [id, m, "talk", r[0], 1]), ...common.map(([id, m, mood, r, fact]) => [id, m, mood, r[0], fact ?? 0])], quiz: facts.map((f) => f[1]), lines: Object.fromEntries(Object.entries(lines).map(([k, [m, r]]) => [k, [m, r[0]]])) }).replace(/</g, "\\u003c");
 
 export const parley: Site = {
   pages,

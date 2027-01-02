@@ -14,7 +14,7 @@ export const docs: { id: string; title: string; words: string; page: string[]; l
   },
   {
     id: "returns", title: "Returns and refunds", mood: "warm", line: 0,
-    words: "return returns refund refunds money back send exchange changed change mind wrong cancel cancelled",
+    words: "return returns refund refunds money back send exchange changed change mind wrong",
     page: ["Send anything back within 30 days, lit or unlit.", "Refunds reach your account in five working days.", "We pay for the return label."],
     replies: [["You have 30 days. The refund takes five working days.", "You have thirty days. The refund takes five working days."], ["You can send anything back within 30 days, even if you have used it. The refund reaches you in five working days.", "You can send anything back within thirty days, even if you have used it. The refund reaches you in five working days."], ["Of course, no hard feelings. You have 30 days, even if you have switched it on, and we pay for the label.", "Of course, no hard feelings. You have thirty days, even if you have switched it on, and we pay for the label."]],
   },
@@ -38,7 +38,7 @@ export const docs: { id: string; title: string; words: string; page: string[]; l
   },
   {
     id: "hours", title: "The shop", mood: "warm", line: 0,
-    words: "open opening hours shop visit store time sunday monday close closed address today tomorrow weekend",
+    words: "open opening hours shop visit store time sunday monday close closed today tomorrow weekend",
     page: ["Open 11 to 7, Tuesday to Sunday.", "Mondays are for mending.", "Bring an old lamp and we will rewire it."],
     replies: [["11 to 7, Tuesday to Sunday.", "Eleven to seven, Tuesday to Sunday."], ["The shop is open from 11 to 7, Tuesday to Sunday. We are closed on Mondays.", "The shop is open from eleven to seven, Tuesday to Sunday. We are closed on Mondays."], ["We'd love to see you. We're open 11 to 7, Tuesday to Sunday. Bring an old lamp along and we'll rewire it.", "We'd love to see you. We're open eleven to seven, Tuesday to Sunday. Bring an old lamp along and we'll rewire it."]],
   },
@@ -47,6 +47,36 @@ export const docs: { id: string; title: string; words: string; page: string[]; l
     words: "heron price cost much reading desk brass black tall height size lamp buy colour color recommend guarantee guaranteed warranty",
     page: ["The Heron is a reading lamp in brass or black, ₹3,400.", "It is 42 cm tall and the neck turns all the way round.", "It is guaranteed for five years."],
     replies: [["₹3,400, in brass or black.", "Three thousand four hundred rupees, in brass or black."], ["The Heron is our reading lamp. It is ₹3,400, in brass or black, and guaranteed for five years.", "The Heron is our reading lamp. It is three thousand four hundred rupees, in brass or black, and guaranteed for five years."], ["Good taste! The Heron is our reading lamp. It comes in brass or black, the neck turns all the way round, and it's guaranteed for five years."]],
+  },
+  {
+    id: "pay", title: "Paying", mood: "talk", line: 0,
+    words: "pay paying payment payments upi card cards cash cod credit debit emi instalments netbanking wallet gpay phonepe",
+    page: ["Pay by UPI, card or net banking.", "Cash on delivery is open up to ₹5,000.", "We never ask for a PIN or a one-time code."],
+    replies: [["UPI, card or net banking. Cash on delivery up to ₹5,000.", "U P I, card or net banking. Cash on delivery up to five thousand rupees."], ["You can pay by UPI, card or net banking. Cash on delivery works for orders up to ₹5,000.", "You can pay by U P I, card or net banking. Cash on delivery works for orders up to five thousand rupees."], ["Whichever is easiest for you. UPI, card, net banking, or cash on delivery up to ₹5,000. And we never ask for your PIN.", "Whichever is easiest for you. U P I, card, net banking, or cash on delivery up to five thousand rupees. And we never ask for your pin."]],
+  },
+  {
+    id: "cancel", title: "Cancelling an order", mood: "talk", line: 0,
+    words: "cancel cancelled cancelling cancellation stop order",
+    page: ["Cancel free of charge until the parcel leaves.", "Parcels leave at 2 PM on working days.", "After that, send it back within 30 days."],
+    replies: [["Free until the parcel leaves. After that, return it."], ["You can cancel free of charge until the parcel leaves. After that, you can send it back within 30 days.", "You can cancel free of charge until the parcel leaves. After that, you can send it back within thirty days."], ["No problem at all. If it hasn't left yet, cancelling is free. If it has, just send it back within 30 days.", "No problem at all. If it hasn't left yet, cancelling is free. If it has, just send it back within thirty days."]],
+  },
+  {
+    id: "moved", title: "Changing the address", mood: "talk", line: 0,
+    words: "address change changed moved moving house pincode wrong number edit update",
+    page: ["Change the address until the parcel leaves.", "Reply to your order message with the new one.", "Once it has left, the courier can redirect it."],
+    replies: [["Reply to your order message before it leaves."], ["You can change the address until the parcel leaves. Reply to your order message with the new one."], ["Easily done. Reply to your order message with the new address. If it has already left, the courier can still redirect it."]],
+  },
+  {
+    id: "abroad", title: "Sending abroad", mood: "sorry", line: 0,
+    words: "abroad international internationally overseas country countries worldwide usa america uk dubai export foreign outside",
+    page: ["We deliver inside India only.", "Glass travels badly on long journeys."],
+    replies: [["India only, sorry."], ["We only deliver inside India for now. Glass travels badly on long journeys."], ["I wish I could say yes. We only deliver inside India, because glass doesn't enjoy long journeys."]],
+  },
+  {
+    id: "offers", title: "Offers", mood: "talk", line: 0,
+    words: "discount discounts offer offers sale coupon coupons code promo deal deals cheaper student",
+    page: ["Delivery is free over ₹2,000.", "We hold one sale a year, at Diwali.", "There are no coupon codes."],
+    replies: [["Free delivery over ₹2,000. One sale a year, at Diwali.", "Free delivery over two thousand rupees. One sale a year, at Diwali."], ["Delivery is free over ₹2,000, and we hold one sale a year, at Diwali. There are no coupon codes.", "Delivery is free over two thousand rupees, and we hold one sale a year, at Diwali. There are no coupon codes."], ["I like how you think. Delivery is free over ₹2,000, and the one big sale of the year is at Diwali.", "I like how you think. Delivery is free over two thousand rupees, and the one big sale of the year is at Diwali."]],
   },
 ];
 
@@ -95,4 +125,47 @@ export const studio: { id: string; title: string; words: string; page: string[];
   { id: "s-after", title: "After a Tevanza launch", mood: "talk", line: 0, words: "support after launch maintenance fix fixes bugs bug handover warranty guarantee guaranteed", go: ["See what is included", "/services/"], page: ["Defects are covered for 30 days after going live.", "You get a handover with the documentation you need."], reply: ["After launch, defects are covered for 30 days, and you get a proper handover with the documentation you need.", "After launch, defects are covered for thirty days, and you get a proper handover with the documentation you need."] },
   { id: "s-why", title: "Why people choose Tevanza", mood: "warm", line: 0, words: "why choose better best different good special trust reliable", go: ["Read why", "/#about"], page: ["You work directly with the founders who build it.", "The plan, the progress and the deadline stay clear."], reply: ["Because you talk to the two people doing the work. The steps are agreed first, you hear how it is going, and if something changes the date, they tell you."] },
   { id: "s-name", title: "What Tevanza means", mood: "warm", line: 0, words: "mean means meaning name stand stands motto slogan", go: ["Visit Tevanza", "/"], page: ["Tevanza means the tech that moves your business ahead."], reply: ["The studio puts it like this. Tevanza means the tech that moves your business ahead."] },
+];
+
+/**
+ * Everyday questions that have nothing to do with the shop: id, words to match, mood, reply, and whether it is a fact.
+ * The time, the date and sums are worked out in site.js, and spoken from the short recordings in voice/p.
+ */
+export const common: [id: string, match: string, mood: "talk" | "warm" | "sorry", reply: Reply, fact?: 1][] = [
+  ["c-how", "how are you|how('s| is) it going|how do you do|what'?s up|how are things|kaise ho", "warm", ["Very well, thank you. Every lamp is lit and nobody is shouting. How can I help?"]],
+  ["c-age", "how old are you|your age|your birthday|when were you (born|made)", "warm", ["I'm software, so I don't have birthdays. It does save a lot on cake."]],
+  ["c-from", "where are you( from| now|$)|where do you (live|stay)|are you indian", "warm", ["I live in your browser, so right now I'm wherever you are. The studio that made me is in Bengaluru."]],
+  ["c-lang", "(speak|know|talk|understand|reply|answer).*(hindi|kannada|tamil|telugu|marathi|bengali|malayalam|urdu|french|spanish|language)|^hindi|which languages?|what languages?", "sorry", ["Only English here, I'm afraid. A real set-up could be recorded in other languages too."]],
+  ["c-joke", "joke|make me laugh|something funny", "warm", ["Why did the lamp fail its exam? It wasn't very bright."]],
+  ["c-dunno", "", "sorry", ["I don't know that one, and I won't make something up. Ask me about the shop, the time, a sum, or another fact."]],
+  ["c-joke2", "", "warm", ["How do lamps say goodbye? They just switch off."]],
+  ["c-weather", "weather|raining|will it rain|how hot|how cold|temperature (today|outside|now)|umbrella", "sorry", ["I can't see outside from here, so I won't guess the weather. Your phone will know."]],
+  ["c-news", "prime minister|president|chief minister|who won|cricket|score|election|latest news|^news|stock price|share price|gold (price|rate)|petrol", "sorry", ["That changes, and I'm not connected to the news. I'd rather not tell you something old."]],
+  ["c-love", "i love you|marry me|are you (married|single)|girlfriend|do you have (a )?(wife|family|friends|kids)", "warm", ["That's kind of you. I'm software, so I'm happily married to my work."]],
+  ["c-hear", "can you (hear|see) me|are you there|is this working|^test(ing)?$|mic (check|test)", "talk", ["Yes, I'm here, and your question reached me. I can't see you, though. There is no camera."]],
+  ["c-ask", "what (can|should|do) i ask|^help$|^help me$|what do you know|how does this work", "talk", ["Ask about delivery, returns, paying, bulbs or opening times. I can also tell you the time, the date, or do a sum."]],
+  ["c-sing", "\\bsing\\b|dance|tell me a (story|poem)", "warm", ["You don't want that. I've heard myself try. Shall we stick to lamps?"]],
+  ["c-rude", "stupid|idiot|useless|shut up|\\bdumb\\b|you'?re (bad|wrong|terrible)|that'?s wrong|not helpful", "sorry", ["I'm sorry, I clearly missed the point. Ask me another way, or say you want a person and I'll fetch one."]],
+  ["c-night", "good ?night|sweet dreams", "warm", ["Good night. I'll keep the lights on."]],
+  ["c-wish", "happy (new year|diwali|birthday|holi|eid|christmas)|merry christmas", "warm", ["Thank you, and the same to you and everyone at home."]],
+  ["c-safe", "(save|store|record|share|keep).*(data|details|chat|voice|conversation)|privacy|is (this|it) safe|are you (listening|recording)", "talk", ["What you type stays on your device. If you use the microphone, your browser turns your speech into text, and may send it to the company that makes the browser."]],
+  ["c-week", "days?.*\\bin (a|one) week", "talk", ["Seven days in a week."], 1],
+  ["c-month", "days?.*\\bin (a|one|each|every) month", "talk", ["Between 28 and 31. Seven months have 31 days, four have 30, and February has 28, or 29 in a leap year.", "Between twenty eight and thirty one. Seven months have thirty one days, four have thirty, and February has twenty eight, or twenty nine in a leap year."], 1],
+  ["c-year", "days?.*\\bin (a|one) year", "talk", ["365 days, or 366 in a leap year.", "Three hundred and sixty five days, or three hundred and sixty six in a leap year."], 1],
+  ["c-weeks", "weeks?.*\\bin (a|one) year", "talk", ["52 weeks, and one day left over.", "Fifty two weeks, and one day left over."], 1],
+  ["c-months", "months?.*\\bin (a|one) year", "talk", ["Twelve months."], 1],
+  ["c-hours", "hours?.*\\bin (a|one) day", "talk", ["24 hours.", "Twenty four hours."], 1],
+  ["c-mins", "minutes?.*\\bin (an?|one) hour", "talk", ["60 minutes.", "Sixty minutes."], 1],
+  ["c-secs", "seconds?.*\\bin (an?|one) (minute|hour|day)", "talk", ["60 in a minute, 3,600 in an hour, and 86,400 in a day.", "Sixty in a minute, three thousand six hundred in an hour, and eighty six thousand four hundred in a day."], 1],
+  ["c-india", "capital (city )?of india|india('?s)? capital", "talk", ["New Delhi."], 1],
+  ["c-karnataka", "capital (city )?of karnataka|karnataka('?s)? capital", "talk", ["Bengaluru, which is also where the studio that made me works."], 1],
+  ["c-free", "independence|when did india (become|get)", "talk", ["India became independent on 15 August 1947.", "India became independent on the fifteenth of August, nineteen forty seven."], 1],
+  ["c-animal", "national (animal|bird|flower)", "talk", ["India's national animal is the tiger, the national bird is the peacock, and the national flower is the lotus."], 1],
+  ["c-everest", "(tallest|highest|biggest) mountain|mount everest|height of everest", "talk", ["Mount Everest, at 8,849 metres.", "Mount Everest, at eight thousand eight hundred and forty nine metres."], 1],
+  ["c-planet", "(largest|biggest) planet|how many planets", "talk", ["There are eight planets, and Jupiter is the largest."], 1],
+  ["c-moon", "(far|distance).*\\bmoon", "talk", ["On average, about 384,000 kilometres.", "On average, about three hundred and eighty four thousand kilometres."], 1],
+  ["c-sun", "(far|distance).*\\bsun\\b", "talk", ["About 150 million kilometres. Its light takes a little over eight minutes to arrive.", "About one hundred and fifty million kilometres. Its light takes a little over eight minutes to arrive."], 1],
+  ["c-light", "speed of light", "talk", ["Almost 300,000 kilometres every second.", "Almost three hundred thousand kilometres every second."], 1],
+  ["c-boil", "water boil|boiling point", "talk", ["100 degrees Celsius at sea level.", "One hundred degrees Celsius at sea level."], 1],
+  ["c-edison", "(invented|invent|made) (the )?(first )?(light ?)?(bulb|lamp)", "talk", ["Thomas Edison usually gets the credit, but Joseph Swan was making them in England at about the same time."], 1],
 ];

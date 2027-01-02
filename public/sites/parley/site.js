@@ -2,6 +2,8 @@
  * Parley: a man who answers out loud. Recordings, mouth shapes and the word matching all run in the visitor's browser.
  * Nothing here talks to a server, apart from the browser's own speech service when somebody presses the microphone.
  */
+import { clock } from "/sites/parley/clock.js";
+
 const $ = (s, r) => r.querySelector(s), $$ = (s, r) => [...r.querySelectorAll(s)];
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -10,7 +12,7 @@ const TONES = ["Brisk", "Plain", "Warm"];
 const at = (f) => `/sites/parley/voice/${f}`;
 
 /* ---------- Finding the answer ---------- */
-const COMMON = new Set("when long where much time light warm order today tomorrow cost price late arriving water size is there work".split(" "));
+const COMMON = new Set("when long where much time light warm order today tomorrow cost price late arriving water size is there work delivery ship shipping".split(" "));
 const near = (a, b) => { // one slip of the finger in a longer word still counts
   if (a === b) return true; if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1) return false;
   let i = 0, j = 0, off = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; } else { if (++off > 1) return false; if (a.length >= b.length) i++; if (b.length >= a.length) j++; } } return off + (a.length - i) + (b.length - j) <= 1;
@@ -20,23 +22,36 @@ const apart = (a, b) => { let row = [...Array(b.length + 1).keys()]; for (let i 
 /** The studio and its founders, however they are spelled, and however a microphone hears them. */
 const NAMES = { tevanza: [["tevanza", 2], ["keivanza", 1], ["kevanza", 1], ["tevansa", 1]], prajwal: [["prajval", 2], ["prajol", 1]], pratik: [["pratik", 1], ["prateek", 1], ["pratheek", 1], ["pratick", 1]] };
 const named = (words) => { const w = words.map((x) => x.replace(/'s$/, "")), try1 = [...w, ...w.slice(1).map((x, i) => w[i] + x), ...w.slice(2).map((x, i) => w[i] + w[i + 1] + x)].map((x) => x.replace(/w/g, "v").replace(/y/g, "i")); return Object.keys(NAMES).filter((n) => try1.some((x) => x.length > 4 && x.length < 11 && NAMES[n].some(([y, d]) => x[0] === y[0] && apart(x, y) <= d))); };
-const thinker = (W) => { let about = false; return (text, tone = 1) => {
+/** Puts right small spelling slips, such as "captial" or "invnted", using the words the facts are made of. */
+const speller = (W) => { const known = new Set(`${W.quiz.join(" ")} ${W.common.map((c) => c[1]).join(" ").replace(/\\b/g, " ")} what which where when does time date today tomorrow month year many much minus plus times divided`.toLowerCase().match(/[a-z]{3,}/g)), list = [...known].filter((w) => w.length > 2), sorted = (w) => [...w].sort().join(""); return (q) => q.replace(/[a-z]{3,}/g, (w) => { if (known.has(w)) return w; let best = w, least = w.length > 7 ? 3 : 2; for (const k of list) { if (k[0] !== w[0] || Math.abs(k.length - w.length) > 2) continue; const d = sorted(k) === sorted(w) ? 1 : apart(w, k); if (d < least || (d === least && best !== w && k.length > best.length)) { least = d; best = k; } } return best; }); };
+const SHOP = /\b(you|your|yours|my|mine|i|i'm|we|us|our|me|arjun|orders?|parcels?|sell|selling|buy|price|cost|lamps?|shades?|bulbs?|heron|gift|wrap|shop|store|stock|available|deliver\w*|refund\w*|returns?|warranty|guarantee|discount)\b/;
+const thinker = (W) => { let about = false, jokes = 0; const mend = speller(W); return (text, tone = 1) => {
   const q = text.toLowerCase().replace(/[’]/g, "'").trim(), words = q.replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean);
   const talk = (id) => { const c = W.chat.find((x) => x[0] === id); return { id, clip: id, mood: c[2], text: c[3], human: id === "human" }; }, says = (id) => new RegExp(W.chat.find((x) => x[0] === id)[1]).test(q);
   const score = (d) => { const has = d.words.split(" "); let n = 0; for (const w of new Set(words)) if (has.some((h) => near(w, h))) n += COMMON.has(w) ? 0.5 : 1; return n; };
+  /** The time, a sum, a fact or a little small talk. None of it comes from the shop's pages, and the answer says so. */
+  const everyday = (said = q) => {
+    const now = clock(said.replace(/[?!]+$/g, "").trim()); if (now) return now;
+    const c = W.common.find(([, m]) => m && new RegExp(m).test(said)); if (!c) return null; const x = c[0] === "c-joke" && jokes++ % 2 ? W.common.find((y) => y[0] === "c-joke2") : c;
+    return { id: x[0], clip: x[0], mood: x[2], text: x[3], note: x[4] ? "General knowledge" : "", common: true };
+  };
   const who = named(words), made = /who (made|built|designed|created|developed) (you|this|the (site|website|page))/.test(q);
   if (who.length || made || about) {
     const pick = (id) => { const s = W.studio.find((x) => x.id === id); about = true; return { id, clip: id, mood: s.mood, text: s.text, doc: s }; }, top = W.studio.map((s) => [score(s), s.id]).sort((a, b) => b[0] - a[0])[0];
     if (who.includes("prajwal") && who.includes("pratik")) return pick("s-founders"); if (who.includes("prajwal")) return pick("s-prajwal"); if (who.includes("pratik")) return pick("s-pratik");
     if (made) return pick("s-about"); if (who.length) return pick(/^(who|whose)\b/.test(q) && /\b(who|whose) (runs?|owns?|started|founded|is behind|are|made)/.test(q) && !/who (is|are) \S+$/.test(q) ? "s-founders" : top[0] >= 0.5 ? top[1] : "s-about");
+    const day = everyday(); if (day) return day;
     // Still on the same subject: "how much do they charge?"
     if (top[0] >= 0.5 && (/\b(they|them|their|he|his|studio|founders?|agency)\b/.test(q) || top[0] > Math.max(0, ...W.docs.map(score)))) return pick(top[1]);
   }
-  about = false;
+  about = false; const day = everyday(); if (day) return day;
   for (const id of ["person", "human", "who"]) if (says(id)) return talk(id);
+  const mended = mend(q); if (mended !== q) { const fixed = everyday(mended); if (fixed?.note) return fixed; }
   let best = null, top = 0; for (const d of W.docs) { const n = score(d); if (n > top) { top = n; best = d; } }
   if (best) return { id: best.id, clip: `${best.id}-${tone}`, mood: best.mood, text: best.replies[tone], doc: best };
   for (const id of ["hello", "thanks", "yes", "bye"]) if (says(id)) return talk(id);
+  // A question about the world is not one for the shop's staff
+  if (!SHOP.test(q.replace(/\b(can you |could you |please )?(tell|show|teach) me\b|\bdo you know\b|\bi want to know\b/g, ""))) { const d = W.common.find((c) => c[0] === "c-dunno"); return { id: d[0], clip: d[0], mood: d[2], text: d[3], lost: true }; }
   return { id: "unsure", clip: `unsure-${tone}`, mood: "sorry", text: W.unsure[tone], unsure: true };
 }; };
 const door = (d) => (d.go ? `<a class="door" href="${esc(d.go[1])}" target="_blank" rel="noopener">${esc(d.go[0])}</a>` : "");
@@ -44,23 +59,31 @@ const sheet = (d) => `<h3>${esc(d.title)}</h3>${d.page.map((l, i) => `<p>${i ===
 const redraw = (el, html) => { el.innerHTML = html; el.classList.remove("draw"); void el.offsetWidth; el.classList.add("draw"); };
 
 /* ---------- His voice ---------- */
-let marks; const clips = new Map();
+let marks, pieces; const clips = new Map();
 function speaker(signal) {
   let ctx, gain, now = null, on = true;
   const open = () => { if (!ctx) { ctx = new AudioContext(); gain = ctx.createGain(); gain.gain.value = on ? 1 : 0; gain.connect(ctx.destination); } if (ctx.state === "suspended") ctx.resume().catch(() => {}); return ctx; };
   const clip = (id) => { if (!clips.has(id)) clips.set(id, fetch(at(`${id}.mp3`)).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch((e) => { clips.delete(id); throw e; })); return clips.get(id); };
   const times = () => (marks ??= fetch(at("marks.json")).then((r) => r.json()).catch((e) => { marks = null; throw e; }));
+  const bits = () => (pieces ??= fetch(at("p/marks.json")).then((r) => r.json()).catch((e) => { pieces = null; throw e; }));
+  /** One recording, or several short ones laid end to end, with the mouth and the words moved along to match. */
+  const load = async (id) => {
+    const ids = [id].flat(), m = ids[0].startsWith("p/") ? await bits() : await times(), bufs = await Promise.all(ids.map(async (x) => ctx.decodeAudioData((await clip(x)).slice(0)))), ms = ids.map((x) => m[x.replace("p/", "")]); if (ids.length === 1) return [ms[0], bufs[0]];
+    const rate = bufs[0].sampleRate, all = ctx.createBuffer(1, Math.ceil((ms.reduce((t, x) => t + x.d, 0) + 0.02) * rate), rate), out = all.getChannelData(0), mark = { d: 0, m: [], b: [], w: [] };
+    bufs.forEach((b, i) => { const from = Math.round(mark.d * rate), d = b.getChannelData(0), n = Math.min(d.length, Math.ceil(ms[i].d * rate), out.length - from); for (let k = 0; k < n; k++) out[from + k] += d[k]; const move = (t) => t + mark.d; mark.m.push(...ms[i].m.map(([t, ...r]) => [move(t), ...r])); mark.b.push(...ms[i].b.map(move)); mark.w.push(...ms[i].w.map(move)); mark.d += ms[i].d; });
+    mark.m = [[0, "", 0], ...mark.m.filter((x) => x[0] > 0), [mark.d, "", 0]]; return [mark, all];
+  };
   const self = {
     get on() { return on; }, open, times,
-    ready: (id) => { times().catch(() => {}); clip(id).catch(() => {}); },
+    ready: (id) => { for (const x of [id].flat()) { (x.startsWith("p/") ? bits() : times()).catch(() => {}); clip(x).catch(() => {}); } },
     set(v) { on = v; if (gain) gain.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, 0.02); if (!v) speechSynthesis?.cancel?.(); },
     stop() { const n = now; now = null; if (!n) return; n.end(true); try { n.src?.stop(); } catch { /* it had already ended */ } },
     /** Plays one recording. `tick(t, mark)` runs every frame, `done(cut)` once at the end. Resolves when it starts. */
     async play(id, { tick, start, done } = {}) {
       self.stop(); open(); const me = (now = { end: (cut) => { if (me.over) return; me.over = true; cancelAnimationFrame(me.raf); clearTimeout(me.timer); if (now === me) now = null; done?.(cut); } });
       try {
-        const [m, raw] = await Promise.all([times(), clip(id)]), buf = await ctx.decodeAudioData(raw.slice(0)); if (now !== me || signal.aborted) return;
-        const mark = m[id], src = ctx.createBufferSource(); src.buffer = buf; src.connect(gain); const from = ctx.currentTime + 0.06; src.start(from); me.src = src;
+        const [mark, buf] = await load(id); if (now !== me || signal.aborted) return;
+        const src = ctx.createBufferSource(); src.buffer = buf; src.connect(gain); const from = ctx.currentTime + 0.06; src.start(from); me.src = src;
         // The clock follows the sound card, and counts on by itself where a browser keeps the sound card asleep
         const wall = performance.now(), late = Math.min(0.25, ctx.outputLatency || ctx.baseLatency || 0), t = () => (ctx.state === "running" ? ctx.currentTime - from - late : (performance.now() - wall) / 1000);
         start?.(mark, t); const step = () => { const s = t(); tick?.(Math.max(0, s), mark); if (s > mark.d + 0.1) return me.end(false); me.raf = requestAnimationFrame(step); }; step();
@@ -125,13 +148,13 @@ export function controls({ root, page, signal }) {
   const talk = $("[data-talk]", root);
   if (talk) {
     const chips = $("[data-chips]", talk), reply = $("[data-reply]", talk), cap = $("[data-cap]", talk), from = $("[data-from]", talk), input = $("input", talk); let turn = 0;
-    const answer = async (r) => { const me = ++turn; chips.hidden = true; reply.hidden = false; from.innerHTML = ""; await say(r.clip, r.text, r.mood, cap, () => { if (me === turn && r.doc) from.innerHTML = `<b>${esc(r.doc.title)}</b><mark>${esc(r.doc.page[r.doc.line])}</mark>${door(r.doc)}`; }); if (me === turn) be("idle"); };
+    const answer = async (r) => { const me = ++turn; chips.hidden = true; reply.hidden = false; from.innerHTML = ""; await say(r.clip, r.text, r.mood, cap, () => { if (me === turn && r.note) from.innerHTML = `<b>${esc(r.note)}</b>`; if (me === turn && r.doc) from.innerHTML = `<b>${esc(r.doc.title)}</b><mark>${esc(r.doc.page[r.doc.line])}</mark>${door(r.doc)}`; }); if (me === turn) be("idle"); };
     const ask = (q) => { input.value = ""; be("think"); answer(think(q)); };
     on($("form", talk), "submit", (e) => { e.preventDefault(); const q = input.value.trim(); if (q) ask(q); });
-    on(chips, "click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.say) answer({ clip: "welcome", text: W.lines.welcome[1], mood: "warm" }); else ask(b.dataset.q); });
+    on(chips, "click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.say) answer({ clip: "welcome", text: W.lines.welcome[1], mood: "warm" }); else if ("quiz" in b.dataset) { const q = W.quiz[Math.floor(Math.random() * W.quiz.length)]; be("think"); answer({ ...think(q), note: q }); } else ask(b.dataset.q); });
     on($("[data-again]", talk), "click", () => { turn++; voice.stop(); chips.hidden = false; reply.hidden = true; input.focus(); });
     on(input, "focus", () => be("listen")); on(input, "blur", () => mood === "listen" && be("idle"));
-    ear($("[data-mic]", talk), { signal, heard: ask, state: (s, t) => { voice.stop(); be(s === "listen" || s === "hearing" ? "listen" : "idle"); input.value = s === "hearing" ? t : ""; input.placeholder = s === "listen" || s === "hearing" ? "Listening" : "Ask about a lamp, a parcel, a refund"; if (MIC[s]) { chips.hidden = true; reply.hidden = false; cap.textContent = MIC[s]; from.innerHTML = ""; } } });
+    ear($("[data-mic]", talk), { signal, heard: ask, state: (s, t) => { voice.stop(); be(s === "listen" || s === "hearing" ? "listen" : "idle"); input.value = s === "hearing" ? t : ""; input.placeholder = s === "listen" || s === "hearing" ? "Listening" : "Ask about a lamp, a date, a sum or a fact"; if (MIC[s]) { chips.hidden = true; reply.hidden = false; cap.textContent = MIC[s]; from.innerHTML = ""; } } });
     setTimeout(() => alive() && voice.ready("welcome"), 2500);
   }
 
@@ -167,7 +190,7 @@ export function controls({ root, page, signal }) {
     const to = (s) => { call.dataset.state = s; neel?.move(); state.textContent = WORDS[s]; be({ think: "think", listen: "listen" }[s] ?? "idle"); }, toneNow = () => +$("[data-tones] :checked", call).value;
     const put = (who, text) => { $(".empty", log)?.remove(); const p = document.createElement("p"); p.className = who; p.textContent = text; log.append(p); log.scrollTop = log.scrollHeight; if (who !== "ev") lines.push([mmss((Date.now() - begun) / 1000), who === "me" ? "Customer" : "Neel", text]); };
     const wait = (ms) => new Promise((r) => setTimeout(r, calm() ? 60 : ms));
-    const answer = async (r) => { const me = ++turn; to("think"); cap.textContent = ""; voice.ready(r.clip); await wait(520); if (me !== turn || !live || !alive()) return; put("he", r.text); if (r.doc) { used.add(r.doc.title); right++; redraw(paper, sheet(r.doc)); log.scrollTop = log.scrollHeight; } if (r.unsure || r.human) { passed++; redraw(paper, `<h3>${r.human ? "Handed to Arjun" : "Not in any page"}</h3><p class="empty">${r.human ? "With the transcript, so you never repeat yourself." : "So he says that, and asks Arjun."}</p>`); put("ev", "Passed to Arjun"); } to("talk"); await say(r.clip, r.text, r.mood, cap); if (me === turn && live) { to("listen"); cap.textContent = ""; } };
+    const answer = async (r) => { const me = ++turn; to("think"); cap.textContent = ""; voice.ready(r.clip); await wait(520); if (me !== turn || !live || !alive()) return; put("he", r.text); if (r.doc) { used.add(r.doc.title); right++; redraw(paper, sheet(r.doc)); log.scrollTop = log.scrollHeight; } if (r.note) redraw(paper, `<h3>${esc(r.note)}</h3><p class="empty">Everyday things like this do not need one of the shop's pages.</p>`); if (r.lost) redraw(paper, `<h3>Not something he knows</h3><p class="empty">It is not about the shop either, so nobody was asked.</p>`); if (r.unsure || r.human) { passed++; redraw(paper, `<h3>${r.human ? "Handed to Arjun" : "Not in any page"}</h3><p class="empty">${r.human ? "With the transcript, so you never repeat yourself." : "So he says that, and asks Arjun."}</p>`); put("ev", "Passed to Arjun"); } to("talk"); await say(r.clip, r.text, r.mood, cap); if (me === turn && live) { to("listen"); cap.textContent = ""; } };
     const ask = (q) => { q = q.trim().slice(0, 140); if (!q) return; if (!live) { begin(q); return; } voice.stop(); input.value = ""; put("me", q); answer(think(q, toneNow())); };
     async function begin(q) { if (live) return; live = true; begun = Date.now(); turn++; lines = []; used = new Set(); right = passed = 0; voice.open(); log.innerHTML = ""; paper.innerHTML = '<p class="empty">The page he answers from opens here.</p>'; intro.hidden = over.hidden = true; finish.disabled = false; $$("[data-q]", call).forEach((b) => (b.disabled = false)); time.textContent = "0:00"; clearInterval(timer); timer = setInterval(() => (time.textContent = mmss((Date.now() - begun) / 1000)), 500); if (q) return ask(q); to("ring"); await answer({ clip: "call", text: W.lines.call[1], mood: "warm" }); if (live && alive() && matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); }
     const end = () => { if (!live) return; live = false; turn++; listen.stop(); voice.stop(); clearInterval(timer); to("over"); cap.textContent = ""; finish.disabled = true; $$("[data-q]", call).forEach((b) => (b.disabled = true)); $("[data-sum]", call).innerHTML = [["Length", time.textContent], ["Answered from a page", right], ["Passed to Arjun", passed], ["Pages used", used.size]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(""); over.hidden = false; $("h2", over).focus({ preventScroll: true }); };
@@ -201,7 +224,7 @@ export function controls({ root, page, signal }) {
       let talking = !!v, said = false; const step = () => { const c = clock(); fill(plan.filter((p) => p <= c).length / plan.length); if (c > t + 0.3 && (!talking || said)) return me.end(); if (c > t + 14) return me.end(); me.raf = requestAnimationFrame(step); }; step();
       if (v) { const u = new SpeechSynthesisUtterance(text.replace(/₹\s*([\d,]+)/g, "$1 rupees")); u.voice = v; u.lang = v.lang; u.rate = 1; u.onboundary = (e) => { if (e.name === "sentence") return; const i = words.findIndex((w, k) => (words[k + 1]?.index ?? 1e9) > e.charIndex); if (i >= 0 && !me.over) shift += plan[i] - clock(); }; u.onend = u.onerror = () => { said = true; me.end(); }; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); }
     };
-    const ask = (q) => { if (!known) learn(true); if (!S.length) return; input.value = ""; if (named(q.toLowerCase().split(/[^a-z']+/)).length) { const r = think(q); paint(); say(r.clip, r.text, r.mood, cap); return; } const k = keys(q), df = (w) => S.filter((s) => s.k.some((x) => near(x, w))).length; let hit = -1, top = 0; S.forEach((s, i) => { let n = 0; for (const w of k) if (s.k.some((x) => near(x, w))) n += 1 + Math.log(S.length / df(w)); if (/how long|when|how (much|many)/i.test(q) && Object.keys(facts(s.text)).length) n *= 1.25; if (/when.*(open|clos)|hours/i.test(q) && /\d.*(to|-).*\d/.test(s.text)) n *= 1.2; if (n > top) { top = n; hit = i; } }); const strong = k.filter((w) => S.some((s) => s.k.some((x) => near(x, w)))).length / Math.max(1, k.length); if (hit < 0 || strong < 0.34 || top < 1) { paint(); say("unsure-1", W.unsure[1], "sorry", cap); return; } paint(hit); const row = bad.find((b) => b.includes(hit)); aloud(S[hit].text + (row ? " But another line says something different." : ""), row ? "sorry" : "talk"); };
+    const ask = (q) => { if (!known) learn(true); if (!S.length) return; input.value = ""; if (named(q.toLowerCase().split(/[^a-z']+/)).length) { const r = think(q); paint(); say(r.clip, r.text, r.mood, cap); return; } const k = keys(q), df = (w) => S.filter((s) => s.k.some((x) => near(x, w))).length; let hit = -1, top = 0; S.forEach((s, i) => { let n = 0; for (const w of k) if (s.k.some((x) => near(x, w))) n += 1 + Math.log(S.length / df(w)); if (/how long|when|how (much|many)/i.test(q) && Object.keys(facts(s.text)).length) n *= 1.25; if (/when.*(open|clos)|hours/i.test(q) && /\d.*(to|-).*\d/.test(s.text)) n *= 1.2; if (n > top) { top = n; hit = i; } }); const strong = k.filter((w) => S.some((s) => s.k.some((x) => near(x, w)))).length / Math.max(1, k.length); if (hit < 0 || strong < 0.34 || top < 1) { paint(); const r = think(q); if (r.common || r.id === "clock") { say(r.clip, r.text, r.mood, cap); return; } say("unsure-1", W.unsure[1], "sorry", cap); return; } paint(hit); const row = bad.find((b) => b.includes(hit)); aloud(S[hit].text + (row ? " But another line says something different." : ""), row ? "sorry" : "talk"); };
     on(read, "click", () => learn()); on(edit, "click", change); on(own, "input", count); on(form, "submit", (e) => { e.preventDefault(); const q = input.value.trim(); if (q) { voice.open(); ask(q); } }); on(chips, "click", (e) => { const b = e.target.closest("button"); if (b) ask(b.textContent); }); on(input, "focus", () => be("listen")); on(input, "blur", () => be("idle"));
     on($("[data-clash]", teach), "click", (e) => { const b = e.target.closest("[data-drop]"); if (!b) return; const s = S[+b.dataset.drop], was = own.value; own.value = (was.slice(0, s.i) + was.slice(s.i + s.text.length)).replace(/[ \t]+\n/g, "\n").replace(/\n{2,}/g, "\n").trim(); learn(true); cap.textContent = "Thank you. I will only use the line you kept."; toast("The other line was taken out", () => { own.value = was; learn(true); }); });
     on($("[data-file]", teach), "change", async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; if (f.size > 200000) return toast("That file is too large. Keep it under 200 KB."); const text = (await f.text()).replace(/\r/g, ""); if (/\u0000/.test(text)) return toast("That does not look like a text file."); own.value = text.slice(0, 20000); change(); count(); toast(`${f.name} is open`); }); count();
