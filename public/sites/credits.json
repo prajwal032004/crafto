@@ -999,5 +999,27 @@
    "source": "https://fonts.google.com/?query=anek",
    "licence": "OFL-1.1"
   }
+ },
+ "parley": {
+  "neel": {
+   "title": "Business_Male_05 and motion capture, Microsoft Rocketbox",
+   "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+   "licence": "MIT"
+  },
+  "voice": {
+   "title": "Kokoro speech model, voice am_michael",
+   "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+   "licence": "Apache 2.0"
+  },
+  "loft": {
+   "title": "Photo Studio Loft Hall",
+   "source": "https://polyhaven.com/a/photo_studio_loft_hall",
+   "licence": "CC0"
+  },
+  "lamp": {
+   "title": "File:Laptop and lamp on table (Unsplash).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Laptop_and_lamp_on_table_(Unsplash).jpg",
+   "licence": "CC0"
+  }
  }
 }

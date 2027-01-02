@@ -1,93 +1,134 @@
 import type { Site, SitePage } from "./types";
+import { chat, docs, lines, studio, unsure } from "./parley-words";
 
 const at = (page = "") => `/templates/parley/${page && `${page}/`}`;
-const ic = (d: string) => `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
-const spark = ic("M10 2c.6 4.600 3.400 7.400 8 8-4.600.6-7.400 3.400-8 8-.6-4.600-3.400-7.400-8-8 4.600-.6 7.400-3.400 8-8z");
+const file = (name: string) => `/sites/parley/neel/${name}`;
+const ic = (d: string, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const arrow = ic('<path d="M5 12h14M13 6l6 6-6 6"/>');
+const mic = ic('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');
+const play = ic('<path d="M8 5.5v13l10.500-6.500z" fill="currentColor"/>', "play");
+const sound = ic('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>');
+const send = ic('<path d="M12 19V5M6 11l6-6 6 6"/>');
 
-/** The help pages of an invented lamp shop. The demo answers from these and from nothing else. */
-const docs: [string, string, string, string, string, string][] = [
-  ["delivery", "Where is my parcel", "where parcel order late deliver delivery arrive track tracking shipped shipping", "Orders leave the same day if placed before 2 PM. Metro cities take two days and everywhere else takes four.", "Two days to a metro city, four anywhere else. It leaves today if you order before 2 PM.", "Nearly there! Parcels take two days to the big cities and four to everywhere else, and anything ordered before 2 PM leaves the same day. Want me to look up yours?"],
-  ["returns", "Returns", "return returns refund money back send exchange changed mind wrong", "Send anything back within 30 days, lit or unlit. Refunds reach your account in five working days.", "You have 30 days. The refund takes five working days.", "Of course, no hard feelings. You have 30 days, even if you have switched it on, and the money is back with you in five working days. Shall I send you a label?"],
-  ["broken", "Something arrived broken", "broken crack cracked smashed damaged damage arrived shattered glass", "If glass breaks on the way, we replace it. Send one photo. No need to return the pieces.", "Send one photo. A new one leaves tomorrow.", "Oh no, I'm sorry. Send me one photo and a new one leaves tomorrow. Please don't post the pieces back, glass is nasty stuff."],
-  ["bulb", "Which bulb do I need", "bulb bulbs led watt fit light warm dim dimmable socket holder", "Every lamp takes an E27 bulb up to 9 watts. Only the Heron can be dimmed.", "E27, up to 9 watts. Only the Heron dims.", "Easy one. Any E27 bulb up to 9 watts will fit, and a warm white looks best through the paper shades. If you'd like to dim it, that's just the Heron."],
-  ["clean", "Cleaning a paper shade", "clean cleaning dust wash stain paper shade dirty wipe", "Use a dry, soft brush. Never water. Stains do not come out, but shades can be bought on their own for ₹900.", "Dry brush, never water. New shades are ₹900.", "Gently does it: a dry, soft brush and never any water. If it's past saving, a new shade is ₹900 and takes a minute to swap."],
-  ["hours", "When are you open", "open hours shop visit store time sunday close closed address", "The shop is open 11 to 7, Tuesday to Sunday. Mondays are for mending.", "11 to 7, Tuesday to Sunday.", "We'd love to see you. We're open 11 to 7, Tuesday to Sunday. Mondays we sit in the back and mend things."],
+/** Where Neel stands. The still picture is there first; the moving one replaces it once it has loaded. */
+const neel = (cls = "", eager = false) => `<div class="st ${cls}" data-neel role="img" aria-label="Neel, a 3D man in a dark checked suit and white shirt"><img class="still" src="${file("neel.webp")}" width="1200" height="1200" alt="" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`;
+const ask = (id: string, place: string, mics = true) => `<form class="ask" data-ask><label class="vh" for="${id}">Your question</label><input id="${id}" name="q" autocomplete="off" maxlength="140" required placeholder="${place}">${mics ? `<button class="rb" type="button" data-mic aria-label="Ask with your microphone" aria-pressed="false">${mic}</button>` : ""}<button class="rb go" type="submit" aria-label="Ask">${send}</button></form>`;
+const tones = (name: string) => `<fieldset class="seg" data-tones><legend class="vh">How he talks</legend>${["Brisk", "Plain", "Warm"].map((t, i) => `<label><input type="radio" name="${name}" value="${i}" ${i === 1 ? "checked" : ""}><span>${t}</span></label>`).join("")}</fieldset>`;
+const sheet = (d: (typeof docs)[number], on = -1) => `<h3>${d.title}</h3>${d.page.map((l, i) => `<p>${i === on ? `<mark>${l}</mark>` : l}</p>`).join("")}`;
+const doc = (id: string) => docs.find((d) => d.id === id)!;
+const wave = `<span class="wave" aria-hidden="true">${"<i></i>".repeat(48)}</span>`;
+
+const night: [time: number, who: string, text: string, about: string][] = [
+  [21.2, "Farah", "Which bulb fits the Heron?", "Bulbs"], [21.6, "Joseph", "Where is my parcel?", "Delivery"], [22.1, "Ishaan", "Are you open on Sunday?", "The shop"], [22.4, "Kabir", "How do I dust a paper shade?", "Cleaning"],
+  [22.9, "Dev", "Can I return it if I have used it?", "Returns"], [23.3, "Omar", "My shade came cracked", "Broken"], [23.8, "Vikram", "When do refunds arrive?", "Returns"], [24.7, "Sahil", "Is the Heron dimmable?", "Bulbs"],
+  [25.4, "Arnav", "Can I have 40 lamps for a restaurant?", ""], [26.1, "Rohan", "How tall is the Heron?", "The Heron"], [27.1, "Nikhil", "The glass broke on the way", "Broken"], [28.3, "Tariq", "Do you post to small towns?", "Delivery"], [29.5, "Aditya", "Can you rewire my old lamp?", "The shop"], [30.6, "Manav", "How long is the guarantee?", "The Heron"],
 ];
-
-const feats: [string, string, string][] = [
-  ["Reads what you already have", "Point it at your help pages, or paste an old email. It learns in about the time it takes to make tea.", "12 pages read. 3 of them disagree about refunds."],
-  ["Sounds like you", "It copies your greetings, your full stops and how often you say sorry.", "You say 'no worries' a lot. Keep that?"],
-  ["Shows where an answer came from", "Every reply carries the line it was based on, so you can fix the line and not the reply.", "From Returns, second paragraph"],
-  ["Knows when to stop", "If the answer is not in your pages, it says so and fetches a person.", "I'm not sure about this one. Asking Meera."],
-  ["Hands over politely", "You get the whole conversation in three lines. Nobody has to explain it twice.", "Cracked shade, wants a refund, has been very patient."],
-  ["Works while you sleep", "Most questions come after dinner. Most answers were written months ago.", "3:07 AM. Answered in 4 seconds."],
-  ["Tells you what to write next", "On Fridays you get the five questions nobody could answer.", "Nine people asked about gift wrap."],
-];
-
-const mock = `
-<div class="lap" data-lap><div class="screen"><div class="win"><aside><b>Inbox</b>${[["Lamp arrived cracked", "now", 1], ["Is the Heron dimmable?", "2:51", 0], ["Refund?", "2:20", 0], ["Open on Sunday?", "1:48", 0]].map(([t, w, on]) => `<p class="${on ? "on" : ""}"><span>${t}</span><small>${w}</small></p>`).join("")}</aside>
-<div class="conv" data-conv aria-live="off"><p class="them">Hi, my lamp came today and the shade is cracked :(</p><p class="us">Oh no, I'm sorry. Send me one photo and a new one leaves tomorrow.</p><p class="src">${spark}From "Something arrived broken"</p></div></div></div><div class="base"></div></div>`;
 
 const pages: SitePage[] = [
   {
     path: "",
-    title: "Home",
+    title: "An assistant who answers out loud",
     html: `
-<section class="hero"><canvas data-dusk aria-hidden="true"></canvas><div class="w"><div class="txt"><h1><span data-in>Answers in your voice, at 3 AM</span></h1><ul class="pts">${[["M3 5h14v9H8l-4 3v-3H3z", "Replies to customers from your own help pages"], ["M4 10l4 4 8-9", "Shows the line each answer came from"], ["M10 4v12M4 10h12", "Joins email, website chat and texts"], ["M10 3a7 7 0 1 0 7 7M10 6v4l3 2", "Wakes you only when it should"]].map(([d, t]) => `<li>${ic(d)}${t}</li>`).join("")}</ul><div class="acts"><a class="cta" href="${at("try")}">Talk to it</a><a class="gh" href="${at("start")}">Set it up</a></div></div>${mock}</div></section>
-<section class="w sec"><h2>What Parley takes off your hands</h2><div class="acc" data-acc>${feats.map(([t, d, q], i) => `<div class="row"><h3><button type="button" aria-expanded="${!i}" aria-controls="f${i}"><span>${t}</span><i>0${i + 1}</i></button></h3><div class="pan" id="f${i}" ${i ? "inert" : ""}><div><p>${d}</p><p class="bub">${q}</p></div></div></div>`).join("")}</div></section>
-<section class="tone"><div class="w"><div class="glass"><div class="tl"><h2>How do you talk?</h2><p>Drag it until it sounds like you.</p><input type="range" min="0" max="2" step="1" value="1" data-tone aria-label="Tone of voice"><div class="ends"><span>Brisk</span><span>Plain</span><span>Warm</span></div></div><div class="say"><p class="them">my lamp arrived with a crack in it</p><p class="us" data-said aria-live="polite">${docs[2][3]}</p></div></div></div></section>
-<section class="w sec night"><p class="clock" data-clock>3:07</p><div><h2>You were asleep. It went fine.</h2><p>In the morning there is one short note: what was asked, what was answered, and the one thing that needs you.</p><div class="note"><p><b>Good morning.</b> 14 conversations overnight, 13 finished.</p><p>One person wants 40 lamps for a restaurant. I said you would write back before noon.</p></div></div></section>
-<section class="w sec joins"><h2>Sits inside what you use</h2><ul>${["Email", "Website chat", "Text messages", "Shop orders", "Help pages", "Spreadsheets", "Calendar", "Phone, soon"].map((x) => `<li>${x}</li>`).join("")}</ul></section>`,
+<section class="hero room">${neel("", true)}<div class="w"><div class="say">
+  <h1 data-in>Your customers ask. Neel answers.</h1>
+  <p class="lead" data-in>An AI assistant with a face and a voice. He learns from your help pages and shows the line behind each answer.</p>
+  <div data-in class="talk" data-talk>${ask("q-home", "Ask about a lamp, a parcel, a refund")}
+    <div class="under"><div class="chips" data-chips><button type="button" class="chip hi" data-say="welcome">${play}Hear him say hello</button>${["Where is my parcel?", "My lamp arrived broken", "Are you a real person?"].map((q) => `<button type="button" class="chip" data-q="${q}">${q}</button>`).join("")}</div>
+    <div class="reply" data-reply hidden><p class="cap" data-cap aria-live="polite"></p><p class="from" data-from></p><button type="button" class="chip" data-again>Ask something else</button></div></div></div>
+</div></div><button type="button" class="snd" data-sound aria-pressed="true">${sound}<span>Sound on</span></button></section>
+
+<section class="w one src"><div class="hd"><h2>He can point to the line he used</h2><p>Nothing in your pages, no answer. He says so and asks a person.</p></div>
+  <div class="srcs" data-src><div class="qs" role="group" aria-label="Questions">${[["delivery", "How long will my order take?"], ["returns", "When do I get my refund?"], ["bulb", "Which bulb do I buy?"], ["clean", "Can I wash the shade?"], ["", "Do you sell chairs?"]].map(([id, q], i) => `<button type="button" data-id="${id}" aria-pressed="${!i}"><span>${q}</span>${arrow}</button>`).join("")}</div>
+  <div class="paper" data-paper aria-live="polite">${sheet(doc("delivery"), 1)}</div>
+  <div class="said"><p data-srep>${doc("delivery").replies[1][0]}</p><button type="button" class="b2" data-shear="delivery-1">${play}<span>Hear it</span></button></div></div></section>
+
+<section class="tone"><div class="w one"><div class="tl"><h2>Same answer, your manners</h2><p class="lead">Move from brisk to warm and listen to the difference.</p>
+  <div class="pick" data-topics role="group" aria-label="Situation">${[["broken", "Arrived broken"], ["returns", "Wants a refund"], ["hours", "Opening times"]].map(([id, t], i) => `<button type="button" class="chip" data-id="${id}" aria-pressed="${!i}">${t}</button>`).join("")}</div>
+  <div class="sl"><input type="range" min="0" max="2" step="1" value="2" data-tone aria-label="Tone of voice" aria-valuetext="Warm"><div class="ends" aria-hidden="true"><span>Brisk</span><span>Plain</span><span>Warm</span></div></div></div>
+  <div class="tr"><blockquote data-said aria-live="polite">${doc("broken").replies[2][0]}</blockquote><button type="button" class="player" data-hear aria-label="Play this answer"><span class="pb">${play}</span>${wave}<output data-len>0:07</output></button></div></div></section>
+
+<section class="w one night" data-night><div class="nl"><h2>You were asleep. It went fine.</h2><p class="lead">Drag the clock through one night at the shop.</p><p class="clock" aria-hidden="true"><b data-clock>7:00</b><span data-ampm>AM</span></p><input type="range" min="21" max="31" step="0.1" value="31" data-hours aria-label="Time of night" aria-valuetext="7:00 AM"><div class="ends" aria-hidden="true"><span>9 PM</span><span>2 AM</span><span>7 AM</span></div></div>
+  <div class="nr"><p class="sum"><b data-ndone>13</b> finished without you <span data-nyou>and 1 waiting for you</span></p><ol data-nlist>${night.map(([t, who, text, about]) => `<li data-t="${t}" ${about ? "" : 'class="you"'}><time>${((Math.floor(t) + 11) % 12) + 1}:${String(Math.round((t % 1) * 60)).padStart(2, "0")}</time><p><b>${who}</b> ${text}</p><span>${about ? "Answered" : "Yours"}</span></li>`).join("")}</ol><button type="button" class="b2" data-say2="night">${play}<span>Hear the morning note</span></button></div></section>
+
+<section class="duo"><div class="w one"><h2>Two places where you stay in charge</h2><div class="cards">
+  <a class="card" href="${at("teach")}"><div class="mini paper"><p>Refunds take <mark>3 days</mark>.</p><p>Refunds reach you in <mark>5 working days</mark>.</p><small>Two lines disagree</small></div><h3>Teach him your pages ${arrow}</h3><p>Paste your own text. He finds what is missing and what clashes, then answers from it.</p></a>
+  <a class="card" href="${at("inbox")}"><div class="mini mail"><p><b>Omar</b> My shade came cracked</p><p class="dr">I'm sorry about that. Send us one photo and a new one leaves the next day.</p><span class="fk"><i>Send</i><i>Edit</i><i>Pass to Arjun</i></span></div><h3>Approve before he sends ${arrow}</h3><p>Start with drafts only. Let him finish a subject alone when you trust him with it.</p></a></div></div></section>
+
+<section class="end"><div class="w one"><h2>₹4 for a finished conversation. Nothing if a person had to step in.</h2><div class="acts"><a class="b1 ink" href="${at("start")}">Set up your Neel</a><a class="b2 dk" href="${at("pricing")}">Work out your bill</a></div></div></section>`,
   },
   {
     path: "try",
-    title: "Talk to it",
+    title: "Call Neel",
     html: `
-<section class="w trytop"><h1 data-in>Be a customer for a minute</h1><p class="lead">Parley has read the help pages of a lamp shop that does not exist. Ask it something. Then ask it something it cannot know.</p></section>
-<section class="w lab"><div class="chat glass"><div class="feed" data-feed role="log" aria-label="Conversation"><p class="us">Hello! Ask me about a lamp, a parcel or a bulb.</p></div><div class="sug" data-sug>${["Where is my parcel?", "Can I return it?", "Which bulb fits?", "Do you sell chairs?"].map((x) => `<button type="button" class="gh sm">${x}</button>`).join("")}</div><form data-ask><input name="q" autocomplete="off" required maxlength="140" aria-label="Your question" placeholder="Type a question"><button class="cta" type="submit">Ask</button></form><div class="mini"><label for="tone2">Tone</label><input id="tone2" type="range" min="0" max="2" step="1" value="1" data-tone2><output data-tonen>Plain</output></div></div>
-  <div class="pagesd"><h2>What it has read</h2>${docs.map(([id, t, , d]) => `<article data-doc="${id}"><h3>${t}</h3><p>${d}</p></article>`).join("")}</div></section>
-<p class="w fineprint">This is a scripted demonstration that matches words on your own device. It is not a live AI model, and nothing you type is sent anywhere.</p>`,
+<section class="call" data-call data-state="ready"><div class="scr room">${neel("", true)}<div class="top"><p class="stt"><i></i><span data-state-text aria-live="polite">Ready</span><time data-time>0:00</time></p><button type="button" class="snd" data-sound aria-pressed="true">${sound}<span>Sound on</span></button></div>
+  <div class="intro" data-intro><h1>Call a shop that never closes</h1><p class="lead">You are a customer of Lantern Lane, an invented lamp shop. Neel picks up.</p><button type="button" class="b1" data-begin>Start the call</button></div>
+  <p class="cap big" data-cap aria-live="polite"></p>
+  <div class="over" data-over hidden><h2 tabindex="-1">Call ended</h2><dl data-sum></dl><div class="acts"><button type="button" class="b1" data-redo>Call again</button><button type="button" class="b2" data-save>Save the transcript</button></div></div></div>
+  <div class="side"><div class="read"><h2>What he is reading</h2><div class="paper" data-paper><p class="empty">The page he answers from opens here.</p></div></div><div class="log" data-log role="log" aria-label="Transcript" tabindex="0"><p class="empty">The transcript starts when he picks up.</p></div>
+  <div class="ctl"><div class="chips" data-chips>${["How long will delivery take?", "Can I return it?", "Do you gift wrap?", "I want to talk to a person"].map((q) => `<button type="button" class="chip" data-q="${q}" disabled>${q}</button>`).join("")}</div>${ask("q-call", "Say or type something")}<div class="row">${tones("t-call")}<button type="button" class="b3" data-finish disabled>End call</button></div><p class="fine" data-note>This is a scripted demonstration. What you type stays on your device. The microphone uses your browser's own speech service, which may send audio to the company that makes the browser.</p></div></div></section>`,
   },
   {
-    path: "product",
-    title: "How it works",
+    path: "teach",
+    title: "Teach him",
     html: `
-<section class="w trytop"><h1 data-in>From a pile of old emails to a calm inbox</h1></section>
-<section class="w steps">${([
-      ["Read", "It reads, once", "Help pages, past replies, the PDF with the warranty. It marks every place where two pages disagree, and asks you which one is right.", `<div class="dis"><p><s>Refunds take 3 days</s></p><p><mark>Refunds take 5 working days</mark></p><span>Your pages say both. Which one?</span></div>`],
-      ["Draft", "It drafts, you watch", "For the first week it only suggests. You press send, or you fix it. Every fix is remembered.", `<div class="dis"><p>We are sorry for <s>any inconvenience caused</s> <mark>the mess</mark>.</p><span>Noted: you never say "inconvenience".</span></div>`],
-      ["Answer", "It answers, with limits", "You choose which subjects it may finish on its own. Everything else waits for a person.", `<div class="lims" data-lims>${[["Delivery", 1], ["Returns", 1], ["Bulbs and care", 1], ["Complaints", 0], ["Anything with the word 'lawyer'", 0]].map(([n, v]) => `<label><span>${n}</span><input type="checkbox" role="switch" ${v ? "checked" : ""}></label>`).join("")}<span data-limn aria-live="polite">3 of 5 subjects answered without you</span></div>`],
-      ["Tell", "It tells you what is missing", "Each Friday: the questions it could not answer, sorted by how many people asked.", `<ol class="ask5">${[["Do you gift wrap?", 9], ["Can I hang it outside?", 6], ["Is the cord cotton?", 4], ["Do you ship to Nepal?", 2]].map(([q, n]) => `<li><i style="width:${(n as number) * 11}%"></i><span>${q}</span><b>${n}</b></li>`).join("")}</ol>`],
-    ] as const).map(([k, h, d, v], i) => `<article><div><p class="num">0${i + 1}<span>${k}</span></p><h2>${h}</h2><p>${d}</p></div><div class="glass vis">${v}</div></article>`).join("")}</section>
-<section class="w sec safe"><h2>What it will not do</h2><ul>${[["Guess", "No source, no answer."], ["Pretend", "If someone asks whether it is a person, it says no."], ["Learn from others", "Your pages stay yours. They are never mixed with another shop's."], ["Keep things", "Delete a conversation and it is gone in a day."]].map(([a, b]) => `<li><b>${a}</b><p>${b}</p></li>`).join("")}</ul></section>`,
+<section class="w bench" data-teach><div class="ed"><div class="eh"><h1>Teach Neel something</h1><p>Paste your own help page, or keep this one. It is read on your device and sent nowhere.</p></div>
+  <div class="page"><label class="vh" for="own">Your text</label><textarea id="own" data-own spellcheck="false">We deliver across India. Orders reach metro cities in 2 days and other towns in 4 days.
+You can return anything within 30 days of buying it.
+Refunds take 3 days once we have the parcel.
+Every lamp comes with a five year guarantee.
+We are open from 11 to 7, Tuesday to Sunday.
+Refunds reach your account in 5 working days.
+Gift wrapping costs ₹60 and comes with a handwritten card.</textarea><div class="marked" data-marked hidden tabindex="0" aria-label="Your text, as he read it"></div></div>
+  <div class="acts"><button type="button" class="b1 ink" data-read>Let him read it</button><button type="button" class="b2 dk" data-edit hidden>Change the text</button><label class="b2 dk up"><input type="file" accept=".txt,.md,text/plain" data-file>Open a text file</label><span class="cnt" data-cnt></span></div></div>
+  <div class="rt"><div class="tst room">${neel("mid", true)}<p class="cap" data-cap aria-live="polite">Give me something to read and I will answer from it.</p></div>
+  <div class="tq">${ask("q-teach", "Ask about your text", false)}<div class="chips" data-chips></div></div>
+  <div class="chk" data-chk><div><h2>Lines that disagree</h2><div data-clash><p class="empty">He checks this when he reads.</p></div></div><div><h2>What customers will also ask</h2><ul data-gaps><li class="empty">He checks this too.</li></ul></div></div></div></section>
+<p class="w fine bt">Your words are read aloud by a voice already on your device. His recorded voice is used everywhere else. Finding lines and clashes is done by word matching, not by a live AI model.</p>`,
+  },
+  {
+    path: "inbox",
+    title: "Inbox",
+    html: `
+<section class="w ibx" data-inbox><div class="ih"><h1>This morning's inbox</h1><p class="tally" data-tally aria-live="polite"></p></div>
+  <div class="ig"><div class="il"><div class="tabs" role="group" aria-label="Show"><button type="button" data-tab="wait" aria-pressed="true">Waiting <b></b></button><button type="button" data-tab="done" aria-pressed="false">Done <b></b></button></div><ul data-list></ul></div>
+  <article class="iv" data-view aria-live="polite"></article>
+  <aside class="ir"><h2>Subjects he finishes alone</h2><div data-rules>${[["delivery", "Delivery", 1], ["hours", "Opening times", 1], ["bulb", "Bulbs", 0], ["clean", "Cleaning", 0], ["returns", "Returns and refunds", 0], ["broken", "Broken on arrival", 0]].map(([id, n, on]) => `<label class="sw"><span>${n}</span><input type="checkbox" role="switch" value="${id}" ${on ? "checked" : ""}></label>`).join("")}</div><p>Large orders, complaints and anything he cannot find always wait for a person.</p></aside></div></section>`,
   },
   {
     path: "pricing",
     title: "Pricing",
     html: `
-<section class="w trytop"><h1 data-in>Pay for finished conversations</h1><p class="lead">If a person had to step in, it is free. The first 200 each month are free as well.</p></section>
-<section class="w calc"><div class="glass"><label for="n">Conversations a month</label><output for="n" data-n>1,200</output><input id="n" type="range" min="0" max="100" value="40" data-conv2><div class="ends"><span>50</span><span>20,000</span></div></div><div class="bill"><p><b data-cost>₹3,200</b> a month</p><dl><div><dt>Finished by Parley</dt><dd data-done></dd></div><div><dt>Passed to you, free</dt><dd data-pass></dd></div><div><dt>Free each month</dt><dd>200</dd></div><div><dt>Each one after that</dt><dd>₹4</dd></div></dl><a class="cta" href="${at("start")}">Start with 200 free</a><p class="small">Worked out on five in six being finished without you. Yours will differ.</p></div></section>
-<section class="w sec"><h2>Things people ask us</h2><div class="acc" data-acc>${([["Is there a contract?", "No. Turn it off on any day and you pay for what was finished up to then."], ["How many languages?", "Eleven, including Hindi, Marathi, Tamil and Bengali. It replies in whichever one it was asked in."], ["Does it cost more for more people?", "No. Invite everyone, including your accountant."], ["What if it gets something wrong?", "Press 'that's wrong'. It writes to the customer, says sorry, and shows you the line that misled it."]]).map(([q, a], i) => `<div class="row"><h3><button type="button" aria-expanded="${!i}" aria-controls="q${i}"><span>${q}</span><i>0${i + 1}</i></button></h3><div class="pan" id="q${i}" ${i ? "inert" : ""}><div><p>${a}</p></div></div></div>`).join("")}</div></section>`,
+<section class="w one pri"><div class="pl1"><h1 data-in>Pay when he finishes the job</h1><p class="lead">₹4 for each conversation finished without you. The first 200 a month are free, and so is any chat a person had to join.</p></div>
+  <div class="calc"><div class="cl"><label for="n">Conversations a month <output for="n" data-n>1,200</output></label><input id="n" type="range" min="0" max="100" step="1" value="53" data-vol><div class="ends" aria-hidden="true"><span>50</span><span>20,000</span></div>
+  <label for="f">Finished by Neel <output for="f" data-f>83%</output></label><input id="f" type="range" min="40" max="95" step="1" value="83" data-fin><div class="ends" aria-hidden="true"><span>40%</span><span>95%</span></div>
+  <label for="m">Minutes one takes you <output for="m" data-m>6</output></label><input id="m" type="range" min="2" max="15" step="1" value="6" data-min><div class="ends" aria-hidden="true"><span>2</span><span>15</span></div></div>
+  <div class="bill" aria-live="polite"><p class="tot"><b data-cost></b><span>a month</span></p><div class="split" data-split aria-hidden="true"><i></i><i></i><i></i></div><dl><div><dt>Free each month</dt><dd data-free></dd></div><div><dt>Paid, ₹4 each</dt><dd data-paid></dd></div><div><dt>Passed to you, free</dt><dd data-pass></dd></div><div class="tm"><dt>Your time back</dt><dd data-time></dd></div></dl><a class="b1" href="${at("start")}">Start with 200 free</a></div></div></section>
+<section class="faqs"><div class="w one"><h2>Before you ask him</h2><div class="faq">${([["Is there a contract?", "No. Turn him off on any day and you pay for what was finished up to then."], ["What counts as finished?", "The customer got an answer and did not write again about it for two days. If they do, that conversation is free."], ["Will he say he is a person?", "Never. Ask him on the call page and hear what he says."], ["What if he gets something wrong?", "Press 'that is wrong' on the reply. He writes to the customer, says sorry, and shows you the line that misled him."], ["Does it cost more for a bigger team?", "No. Invite everyone who answers customers."]]).map(([q, a], i) => `<details name="faq" ${i ? "" : "open"}><summary>${q}<i></i></summary><p>${a}</p></details>`).join("")}</div></div></section>`,
   },
   {
     path: "start",
-    title: "Set it up",
+    title: "Set him up",
     html: `
-<section class="w trytop"><h1 data-in>Paste one thing you wrote</h1><p class="lead">An old reply to a customer is perfect. We will show you what Parley notices about it.</p></section>
-<section class="w setup"><form data-setup class="glass"><label for="paste">Your writing</label><textarea id="paste" rows="9" data-paste>Hi Anil, so sorry about the wait! The lamp left us this morning and should be with you by Thursday. Shout if it isn't. Thanks, Meera</textarea><label for="em">Where should we send it?</label><input id="em" type="email" name="email" required autocomplete="email" placeholder="you@yourshop.in"><button class="cta" type="submit">Make my Parley</button><p role="status"></p></form>
-  <div class="reads"><h2>What it notices</h2><dl data-reads aria-live="polite"></dl></div></section>`,
+<section class="w bld" data-build><form class="bf" data-form><h1>Put Neel on your site</h1>
+  <div class="two"><label class="f"><span>Your shop's name</span><input name="shop" maxlength="28" value="Lantern Lane" autocomplete="organization"></label><fieldset class="f"><legend>Colour</legend><div class="sws">${[["#14503f", "Pine"], ["#1f3fae", "Ink blue"], ["#a5341f", "Brick"], ["#17181a", "Black"]].map(([c, n], i) => `<label style="--c:${c}"><input type="radio" name="colour" value="${c}" ${i ? "" : "checked"}><i></i><span class="vh">${n}</span></label>`).join("")}</div></fieldset></div>
+  <fieldset class="f gre"><legend>His first line</legend>${["hi1", "hi2", "hi3"].map((k, i) => `<label><input type="radio" name="hi" value="${k}" ${i ? "" : "checked"}><span>${lines[k][1][0]}</span><button type="button" class="rb" data-hi="${k}" aria-label="Hear this line">${play}</button></label>`).join("")}</fieldset>
+  <div class="three"><div class="f"><span>How he talks</span>${tones("t-build")}</div><label class="f"><span>He answers</span><select name="hours"><option value="always">Day and night</option><option value="closed">When closed</option></select></label><label class="f"><span>He sits</span><select name="side"><option value="right">Bottom right</option><option value="left">Bottom left</option></select></label></div>
+  <div class="code"><pre tabindex="0" aria-label="Your settings"><code data-code></code></pre><div class="acts"><button type="button" class="b1 ink" data-copy>Copy the settings</button><button type="button" class="b2 dk" data-down>Save as a file</button></div></div><p class="fine">Parley is a concept, so there is no account to open and nothing is created.</p></form>
+  <div class="bp"><div class="br"><div class="ub" aria-hidden="true"><i></i><i></i><i></i><span data-url>lanternlane.example</span></div><div class="sh"><div class="shn"><b data-shop>Lantern Lane</b><span aria-hidden="true">Lamps</span><span aria-hidden="true">Care</span></div><img src="/sites/parley/lamp.webp" alt="A reading lamp beside a chair" width="1100" height="733" loading="lazy"></div>
+  <div class="wid" data-wid><div class="wh"><img src="${file("face-s.webp")}" width="120" height="120" alt=""><p><b>Neel</b><span data-wsub>Answers in seconds</span></p></div><div class="wl" data-log role="log" aria-label="Preview conversation" tabindex="0"></div>${ask("q-wid", "Try it as a customer", false)}</div></div></div></section>`,
   },
 ];
 
-const nav = [["product", "How it works"], ["try", "Try it"], ["pricing", "Pricing"]];
-const mark = `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 4h20v14H13l-6 6v-6H4z"/><circle cx="10" cy="11" r="1.500"/><circle cx="18" cy="11" r="1.500"/></svg>`;
+const nav = [["try", "Call him"], ["teach", "Teach him"], ["inbox", "Inbox"], ["pricing", "Pricing"]];
+const logo = `<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 5h24v16H14l-7 6v-6H3z"/><path class="m" d="M8 13h14"/></svg>`;
+const data = JSON.stringify({ docs: docs.map(({ id, title, words, page, line, mood, replies }) => ({ id, title, words, page, line, mood, replies: replies.map((r) => r[0]) })), unsure: unsure.map((r) => r[0]), studio: studio.map(({ reply, ...s }) => ({ ...s, text: reply[0] })), chat: chat.map(([id, m, mood, r]) => [id, m, mood, r[0]]), lines: Object.fromEntries(Object.entries(lines).map(([k, [m, r]]) => [k, [m, r[0]]])) }).replace(/</g, "\\u003c");
 
 export const parley: Site = {
   pages,
   shell: ({ path, html }) => `
-<div class="pl" data-page="${path || "home"}"><script type="application/json" data-docs>${JSON.stringify(docs)}</script>
-  <header class="dock"><a class="lg" href="${at()}" aria-label="Parley home">${mark}<span>Parley</span></a><nav aria-label="Parley">${nav.map(([p, l]) => `<a href="${at(p)}">${l}</a>`).join("")}</nav><a class="cta" href="${at("start")}">Start</a></header>
-  ${html}
-  <footer class="pl-foot"><div class="w"><a class="word" href="${at()}" aria-label="Parley home">Parley</a><nav aria-label="Footer, Parley">${[...nav, ["start", "Set it up"]].map(([p, l]) => `<a href="${at(p)}">${l}</a>`).join("")}</nav><p>Concept design by Tevanza. A fictional product with invented conversations. It is not connected to any AI service.</p></div></footer>
+<div class="pl" data-page="${path || "home"}"><script type="application/json" data-words>${data}</script>
+  <header class="nv"><div class="w"><a class="lg" href="${at()}" aria-label="Parley home">${logo}<span>Parley</span></a><button type="button" class="mb" data-menu aria-expanded="false" aria-controls="pl-nav"><span class="vh">Menu</span><i></i><i></i></button><nav id="pl-nav" aria-label="Parley">${nav.map(([p, l]) => `<a href="${at(p)}" ${p === path ? 'aria-current="page"' : ""}>${l}</a>`).join("")}<a class="b1" href="${at("start")}" ${path === "start" ? 'aria-current="page"' : ""}>Set him up</a></nav></div></header>
+  <div class="mainy">${html}</div>
+  <footer class="ft"><div class="w"><a class="word" href="${at()}" aria-label="Parley home">Parley</a><nav aria-label="Footer, Parley">${[...nav, ["start", "Set him up"]].map(([p, l]) => `<a href="${at(p)}">${l}</a>`).join("")}</nav><p>A concept by Tevanza. Parley, Lantern Lane and everyone here are invented, and no AI service is connected. Neel's figure is from Microsoft Rocketbox (MIT), his voice was made with Kokoro (Apache 2.0), and the room is by Poly Haven (CC0). <a href="/sites/parley/licences.txt">Licences</a></p></div></footer>
 </div>`,
 };

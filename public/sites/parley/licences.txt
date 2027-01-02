@@ -1,0 +1,40 @@
+Parley, a concept website by Tevanza. Third-party material used here:
+
+1. Neel's 3D figure, his photographic textures and his body movements
+   "Business_Male_05" and motion capture from Microsoft Rocketbox
+   https://github.com/microsoft/Microsoft-Rocketbox
+   Changed by Tevanza: legs removed, surface smoothed, shirt recoloured, files compressed.
+
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Neel's recorded voice
+   Made with the Kokoro speech model (voice "am_michael"), https://huggingface.co/hexgrad/Kokoro-82M
+   Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+   It is a computer voice, not a recording of a person.
+
+3. The room
+   "Photo Studio Loft Hall" from Poly Haven, https://polyhaven.com/a/photo_studio_loft_hall, CC0
+
+4. The lamp photograph on the set-up page
+   "Laptop and lamp on table (Unsplash)" from Wikimedia Commons, CC0
+   https://commons.wikimedia.org/wiki/File:Laptop_and_lamp_on_table_(Unsplash).jpg
